@@ -22,6 +22,7 @@ Cette question vise à déterminer si les modèles de prévision des rendements 
 L'étude consiste notamment à comparer les performances des modèles et des stratégies pendant deux régimes de marché :
 
 Régime de faible volatilité : périodes caractérisées par des fluctuations relativement faibles des rendements.
+
 Régime de forte volatilité : périodes caractérisées par des fluctuations plus importantes et une incertitude accrue.
 
 L'objectif est d'évaluer la robustesse des prévisions et leur capacité à produire des signaux de trading exploitables dans différentes conditions de marché.
@@ -81,8 +82,6 @@ Les règles de simulation sont les suivantes :
 Capital initial virtuel : 100 000 $.
 
 Positionnement : long ou cash uniquement.
-
-Aucune vente à découvert.
 
 Frais de transaction : 0,05 % par transaction.
 
