@@ -1,12 +1,7 @@
-# quant-lab-b02-iwm
-Application de trading quantitatif sur IWM – Projet Trading Intelligent B02
-
 # QUANT LAB – Trading Intelligent B02
 ## 1. Présentation du projet
 Ce projet consiste à développer une application Web de trading quantitatif permettant d'analyser les données financières réelles, de construire des modèles de prévision et de simuler des stratégies de trading.
-
 L'application utilise des méthodes statistiques, économétriques et d'intelligence artificielle pour prévoir les rendements et les risques d'un actif financier, puis transformer ces prévisions en décisions de trading.
-
 Le développement est réalisé avec Python et Streamlit.
 ## 2. Identification du projet
 - **Module :** Trading Intelligent
@@ -20,47 +15,78 @@ Le développement est réalisé avec Python et Streamlit.
 ## 3. Membres du binôme
 - Étudiant 1 : Sokaina Achbani
 - Étudiant 2 : Meryem Iazza
-## 4. Problématique
+## 4. Question Scientifique
 Une prévision de rendement exploitable survit-elle aux épisodes de turbulence des petites capitalisations ?
-## 5. Objectifs
-- Collecter et analyser les données historiques de IWM et SPY.
-- Étudier les rendements et la volatilité du marché.
-- Construire et comparer plusieurs modèles de prévision.
-- Estimer le risque à l'aide de modèles économétriques.
-- Développer une stratégie de trading fondée sur les prévisions.
-- Évaluer la stratégie par backtesting.
-- Simuler des opérations avec un capital virtuel.
-- Comparer les résultats dans les périodes de faible et de forte volatilité.
-## 6. Méthodologie
-Le projet suit les étapes suivantes :
+Cette question vise à déterminer si les modèles de prévision des rendements de l'actif IWM restent pertinents lorsque le marché connaît des périodes de forte volatilité.
+L'étude consiste notamment à comparer les performances des modèles et des stratégies pendant deux régimes de marché :
+Régime de faible volatilité : périodes caractérisées par des fluctuations relativement faibles des rendements.
+Régime de forte volatilité : périodes caractérisées par des fluctuations plus importantes et une incertitude accrue.
+L'objectif est d'évaluer la robustesse des prévisions et leur capacité à produire des signaux de trading exploitables dans différentes conditions de marché.
+## 5. Actifs financiers étudiés
+Le projet utilise deux actifs financiers :
+**IWM (iShares Russell 2000 ETF)** : actif principal de l'étude. Cet ETF suit l'indice Russell 2000, composé principalement de petites entreprises américaines (small caps).
+**SPY (SPDR S&P 500 ETF)** : actif de référence utilisé pour comparer les performances de IWM avec celles du marché américain des grandes capitalisations.
+Les données étudiées comprennent les prix d'ouverture (Open), de clôture (Close), les plus hauts (High), les plus bas (Low) et les volumes échangés (Volume), à une fréquence quotidienne.
+## 6. Objectifs du projet
+Les principaux objectifs sont :
 
-1. Collecte et préparation des données financières.
-2. Analyse exploratoire des prix et des rendements.
-3. Construction des modèles statistiques et économétriques.
-4. Développement des modèles Machine Learning et Deep Learning.
-5. Estimation de la volatilité et mesure du risque.
-6. Construction de la stratégie de trading.
-7. Backtesting et évaluation des performances.
-8. Paper Trading et suivi du portefeuille simulé.
-## 7. Technologies utilisées
-- Python
-- Streamlit
-- Pandas et NumPy
-- Matplotlib et Plotly
-- Statsmodels et ARCH
-- Scikit-learn
-- PyTorch
-- Git et GitHub
-## 8. Organisation de l'application
-L'application comporte six espaces :
-1. Market Data
-2. Model Laboratory
-3. Risk Management
-4. Trading Strategy
-5. Backtesting
-6. Paper Trading
-## 9. Résultat attendu
-Une application Web fonctionnelle permettant d'analyser IWM, de comparer plusieurs modèles de prévision, d'évaluer les risques et de simuler une stratégie de trading quantitative sans utiliser d'argent réel.
-## 10. Statut du projet
-
-Projet en cours de développement.
+1. Collecter et préparer les données historiques de IWM et SPY.
+2. Réaliser une analyse exploratoire des données financières.
+3. Étudier les rendements et la volatilité des actifs.
+4. Développer et comparer plusieurs modèles de prévision.
+5. Construire des stratégies de trading à partir des prévisions obtenues.
+6. Évaluer les stratégies à l'aide du backtesting.
+7. Mettre en place un environnement de paper trading.
+8. Comparer les résultats selon les régimes de volatilité.
+## 7. Modélisation et prévision
+Le projet consiste à construire et comparer plusieurs familles de modèles afin de prévoir les rendements de l'actif IWM et d'évaluer le risque associé.
+| Famille | Modèles retenus | Objectif |
+|---|---|---|
+| Références simples | Buy-and-Hold, Cash, Naïf, Moyenne historique, Moyenne mobile | Établir des stratégies et prévisions de référence. |
+| Économétrie de la moyenne | ARIMA, SARIMA, SARIMAX | Prévoir le rendement journalier futur et étudier l'apport d'une éventuelle saisonnalité et des variables explicatives retardées. |
+| Économétrie du risque | Test ARCH, GARCH(1,1) | Détecter les effets ARCH et prévoir la volatilité conditionnelle de IWM. |
+| Machine Learning | Ridge Regression, Random Forest | Prévoir les rendements à partir des informations financières passées. |
+| Deep Learning | MLP compact | Prévoir les rendements à l'aide d'un réseau de neurones entraîné selon un protocole temporel. |
+| Approfondissement facultatif | LSTM ou TCN | Explorer des architectures avancées pour les séries temporelles. |
+## 8. Technologies et outils
+Les technologies envisagées pour la réalisation du projet sont :
+| Rôle | Technologie à utiliser |
+|---|---|
+| Langage et environnement | Python 3.11+ ; VS Code ; Jupyter Notebook ; venv |
+| Interface Web | Streamlit |
+| Tableaux et calculs | Pandas, NumPy, SciPy |
+| Graphiques | Plotly |
+| Économétrie | Statsmodels, ARCH |
+| Machine Learning | Scikit-learn |
+| Deep Learning | PyTorch (LSTM) |
+| Conservation des données | CSV |
+| Versionnement et tests | GitHub, Pytest, requirements.txt |
+| Marché historique | yfinance |
+| Trading simulé | Moteur local Python |
+| Déploiement SaaS | Streamlit Community Cloud |
+## 9. Stratégie de trading et gestion du risque
+La stratégie repose sur deux positions possibles :
+-Long : investir dans l'actif lorsque le signal est favorable.
+-Cash : conserver le capital en dehors du marché lorsque le signal n'est pas favorable.
+Les règles de simulation sont les suivantes :
+Capital initial virtuel : 100 000 $.
+Positionnement : long ou cash uniquement.
+Aucune vente à découvert.
+Frais de transaction : 0,05 % par transaction.
+Slippage : 0,05 % par transaction.
+Coût total prévu : 0,10 % par côté.
+Une analyse de sensibilité sera réalisée avec des coûts doublés.
+Les performances seront étudiées en tenant compte des coûts de transaction, du risque et du nombre de transactions.
+## 10. Répartition des tâches du binôme
+| Livrable | Description | Responsable |
+|---|---|---|
+| D01 | Cadrage et dépôt | Étudiante 1 |
+| D02 | Données et audit | Étudiante 2 |
+| D03 | Économétrie de la moyenne | Étudiante 1 |
+| D04 | Module de risque | Étudiante 2 |
+| D05 | Machine Learning et Deep Learning | Étudiante 1 |
+| D06 | Stratégie et backtest | Étudiante 2 |
+| D07 | Application Web | Étudiante 1 |
+| D08 | Paper trading | Étudiante 2 |
+| D09 | Reproductibilité et tests | Étudiante 1 |
+| D10 | Rapport et défense | Les deux Étudiante |
