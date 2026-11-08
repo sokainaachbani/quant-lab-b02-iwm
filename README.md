@@ -18,9 +18,12 @@ Le développement est réalisé avec Python et Streamlit.
 ## 4. Question Scientifique
 Une prévision de rendement exploitable survit-elle aux épisodes de turbulence des petites capitalisations ?
 Cette question vise à déterminer si les modèles de prévision des rendements de l'actif IWM restent pertinents lorsque le marché connaît des périodes de forte volatilité.
+
 L'étude consiste notamment à comparer les performances des modèles et des stratégies pendant deux régimes de marché :
+
 Régime de faible volatilité : périodes caractérisées par des fluctuations relativement faibles des rendements.
 Régime de forte volatilité : périodes caractérisées par des fluctuations plus importantes et une incertitude accrue.
+
 L'objectif est d'évaluer la robustesse des prévisions et leur capacité à produire des signaux de trading exploitables dans différentes conditions de marché.
 ## 5. Actifs financiers étudiés
 Le projet utilise deux actifs financiers :
@@ -92,3 +95,28 @@ Les performances seront étudiées en tenant compte des coûts de transaction, d
 | D08 | Paper trading | Étudiante 2 |
 | D09 | Reproductibilité et tests | Étudiante 1 |
 | D10 | Rapport et défense | Les deux Étudiante |
+
+flowchart TD
+    A["Collecte des données IWM<br/>yfinance"]
+    B["Préparation des données<br/>Pandas et NumPy"]
+    C["Analyse des rendements et volatilité"]
+    D["Modélisation"]
+    D1["Économétrie<br/>ARIMA / SARIMA / SARIMAX"]
+    D2["Risque<br/>ARCH / GARCH"]
+    D3["Machine Learning<br/>Scikit-learn"]
+    D4["Deep Learning<br/>PyTorch / LSTM"]
+    E["Évaluation et comparaison"]
+    F["Backtesting et trading simulé"]
+    G["Application Web<br/>Streamlit et Plotly"]
+    H["Résultats et journal exportable"]
+
+    A --> B --> C --> D
+    D --> D1
+    D --> D2
+    D --> D3
+    D --> D4
+    D1 --> E
+    D2 --> E
+    D3 --> E
+    D4 --> E
+    E --> F --> G --> H
