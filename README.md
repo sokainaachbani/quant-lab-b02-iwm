@@ -73,16 +73,25 @@ Les technologies envisagées pour la réalisation du projet sont :
 La stratégie repose sur deux positions possibles :
 
 -Long : investir dans l'actif lorsque le signal est favorable.
+
 -Cash : conserver le capital en dehors du marché lorsque le signal n'est pas favorable.
 
 Les règles de simulation sont les suivantes :
+
 Capital initial virtuel : 100 000 $.
+
 Positionnement : long ou cash uniquement.
+
 Aucune vente à découvert.
+
 Frais de transaction : 0,05 % par transaction.
+
 Slippage : 0,05 % par transaction.
+
 Coût total prévu : 0,10 % par côté.
+
 Une analyse de sensibilité sera réalisée avec des coûts doublés.
+
 Les performances seront étudiées en tenant compte des coûts de transaction, du risque et du nombre de transactions.
 ## 10. Répartition des tâches du binôme
 | Livrable | Description | Responsable |
