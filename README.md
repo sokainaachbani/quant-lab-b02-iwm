@@ -63,7 +63,7 @@ Les technologies envisagées pour la réalisation du projet sont :
 | Graphiques | Plotly |
 | Économétrie | Statsmodels, ARCH |
 | Machine Learning | Scikit-learn |
-| Deep Learning | PyTorch (LSTM) |
+| Deep Learning | PyTorch (MLP,LSTM) |
 | Conservation des données | CSV |
 | Versionnement et tests | GitHub, Pytest, requirements.txt |
 | Marché historique | yfinance |
@@ -88,7 +88,7 @@ Frais de transaction : 0,05 % par transaction.
 
 Slippage : 0,05 % par transaction.
 
-Coût total prévu : 0,10 % par côté.
+Coût total prévu : 0,10 % à l'achat et 0,10 % à la vente.
 
 Une analyse de sensibilité sera réalisée avec des coûts doublés.
 
