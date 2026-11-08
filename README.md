@@ -24,7 +24,9 @@ Régime de forte volatilité : périodes caractérisées par des fluctuations pl
 L'objectif est d'évaluer la robustesse des prévisions et leur capacité à produire des signaux de trading exploitables dans différentes conditions de marché.
 ## 5. Actifs financiers étudiés
 Le projet utilise deux actifs financiers :
+
 **IWM (iShares Russell 2000 ETF)** : actif principal de l'étude. Cet ETF suit l'indice Russell 2000, composé principalement de petites entreprises américaines (small caps).
+
 **SPY (SPDR S&P 500 ETF)** : actif de référence utilisé pour comparer les performances de IWM avec celles du marché américain des grandes capitalisations.
 Les données étudiées comprennent les prix d'ouverture (Open), de clôture (Close), les plus hauts (High), les plus bas (Low) et les volumes échangés (Volume), à une fréquence quotidienne.
 ## 6. Objectifs du projet
