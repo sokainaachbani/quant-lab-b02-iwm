@@ -92,17 +92,4 @@ Coût total prévu : 0,10 % à l'achat et 0,10 % à la vente.
 Une analyse de sensibilité sera réalisée avec des coûts doublés.
 
 Les performances seront étudiées en tenant compte des coûts de transaction, du risque et du nombre de transactions.
-## 10. Répartition des tâches du binôme
-| Livrable | Description | Responsable |
-|---|---|---|
-| D01 | Cadrage et dépôt | Étudiante 1 |
-| D02 | Données et audit | Étudiante 2 |
-| D03 | Économétrie de la moyenne | Étudiante 1 |
-| D04 | Module de risque | Étudiante 2 |
-| D05 | Machine Learning et Deep Learning | Étudiante 1 |
-| D06 | Stratégie et backtest | Étudiante 2 |
-| D07 | Application Web | Étudiante 1 |
-| D08 | Paper trading | Étudiante 2 |
-| D09 | Reproductibilité et tests | Étudiante 1 |
-| D10 | Rapport et défense | Les deux Étudiante |
 
