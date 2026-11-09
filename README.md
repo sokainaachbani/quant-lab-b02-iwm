@@ -93,3 +93,30 @@ Une analyse de sensibilité sera réalisée avec des coûts doublés.
 
 Les performances seront étudiées en tenant compte des coûts de transaction, du risque et du nombre de transactions.
 
+## 4. Répartition des tâches
+
+Le travail est réparti entre les deux membres du binôme selon leurs responsabilités techniques, tout en assurant une collaboration lors de l'intégration et de l'évaluation finale.
+
+### Étudiant 1 : Sokaina Achbani
+**Data Analysis & Économétrie**
+- Collecte et préparation des données financières (IWM et SPY).
+- Analyse exploratoire des données (EDA) et étude de la volatilité.
+- Développement des modèles de référence (Buy-and-Hold, Cash, Naïf, Moyenne historique et Moyenne mobile).
+- Implémentation des modèles économétriques (ARIMA, SARIMA, SARIMAX et GARCH).
+- Développement de la partie visualisation et analyse des données dans Streamlit.
+
+### Étudiant 2 : Meryem Iazza
+**Intelligence Artificielle & Trading**
+- Feature Engineering et préparation des variables explicatives.
+- Développement des modèles Machine Learning (Ridge Regression et Random Forest).
+- Développement du modèle Deep Learning (MLP).
+- Implémentation des stratégies de trading et du moteur de Backtesting.
+- Développement du module de Paper Trading et de la visualisation des performances.
+
+### Travail collaboratif
+Les deux membres participent conjointement à :
+- La comparaison et l'évaluation des modèles.
+- L'étude des performances selon les régimes de volatilité.
+- L'intégration finale de l'application Streamlit.
+- Les tests, la validation des résultats et la rédaction du rapport.
+
