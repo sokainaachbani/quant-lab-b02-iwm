@@ -93,7 +93,7 @@ Une analyse de sensibilité sera réalisée avec des coûts doublés.
 
 Les performances seront étudiées en tenant compte des coûts de transaction, du risque et du nombre de transactions.
 
-## 4. Répartition des tâches
+## 10. Répartition des tâches
 
 Le travail est réparti entre les deux membres du binôme selon leurs responsabilités techniques, tout en assurant une collaboration lors de l'intégration et de l'évaluation finale.
 
