@@ -1,0 +1,53 @@
+file,check,status,details
+IWM.csv,File reading,PASS,2220 lignes chargees
+IWM.csv,Invalid dates,PASS,0 date(s) invalide(s)
+IWM.csv,Duplicate dates,PASS,0 date(s) dupliquee(s)
+IWM.csv,Date order,PASS,Dates dans l'ordre croissant
+IWM.csv,Open numeric format,PASS,0 valeur(s) non numerique(s)
+IWM.csv,High numeric format,PASS,0 valeur(s) non numerique(s)
+IWM.csv,Low numeric format,PASS,0 valeur(s) non numerique(s)
+IWM.csv,Close numeric format,PASS,0 valeur(s) non numerique(s)
+IWM.csv,Volume numeric format,PASS,0 valeur(s) non numerique(s)
+IWM.csv,Missing values,PASS,0 valeur(s) manquante(s)
+IWM.csv,Positive prices,PASS,0 ligne(s) avec prix nul ou negatif
+IWM.csv,OHLC consistency,PASS,0 ligne(s) OHLC incoherente(s)
+IWM.csv,Non-negative volume,PASS,0 volume(s) negatif(s)
+IWM.csv,Daily price changes above 10%,WARNING,"2 variation(s) superieure(s) a 10%, a examiner"
+SPY.csv,File reading,PASS,2220 lignes chargees
+SPY.csv,Invalid dates,PASS,0 date(s) invalide(s)
+SPY.csv,Duplicate dates,PASS,0 date(s) dupliquee(s)
+SPY.csv,Date order,PASS,Dates dans l'ordre croissant
+SPY.csv,Open numeric format,PASS,0 valeur(s) non numerique(s)
+SPY.csv,High numeric format,PASS,0 valeur(s) non numerique(s)
+SPY.csv,Low numeric format,PASS,0 valeur(s) non numerique(s)
+SPY.csv,Close numeric format,PASS,0 valeur(s) non numerique(s)
+SPY.csv,Volume numeric format,PASS,0 valeur(s) non numerique(s)
+SPY.csv,Missing values,PASS,0 valeur(s) manquante(s)
+SPY.csv,Positive prices,PASS,0 ligne(s) avec prix nul ou negatif
+SPY.csv,OHLC consistency,PASS,0 ligne(s) OHLC incoherente(s)
+SPY.csv,Non-negative volume,PASS,0 volume(s) negatif(s)
+SPY.csv,Daily price changes above 10%,WARNING,"2 variation(s) superieure(s) a 10%, a examiner"
+IWM_SPY.csv,File reading,PASS,2220 lignes chargees
+IWM_SPY.csv,Invalid dates,PASS,0 date(s) invalide(s)
+IWM_SPY.csv,Duplicate dates,PASS,0 date(s) dupliquee(s)
+IWM_SPY.csv,Date order,PASS,Dates dans l'ordre croissant
+IWM_SPY.csv,IWM_Open numeric format,PASS,0 valeur(s) non numerique(s)
+IWM_SPY.csv,IWM_High numeric format,PASS,0 valeur(s) non numerique(s)
+IWM_SPY.csv,IWM_Low numeric format,PASS,0 valeur(s) non numerique(s)
+IWM_SPY.csv,IWM_Close numeric format,PASS,0 valeur(s) non numerique(s)
+IWM_SPY.csv,IWM_Volume numeric format,PASS,0 valeur(s) non numerique(s)
+IWM_SPY.csv,IWM_Missing values,PASS,0 valeur(s) manquante(s)
+IWM_SPY.csv,IWM_Positive prices,PASS,0 ligne(s) avec prix nul ou negatif
+IWM_SPY.csv,IWM_OHLC consistency,PASS,0 ligne(s) OHLC incoherente(s)
+IWM_SPY.csv,IWM_Non-negative volume,PASS,0 volume(s) negatif(s)
+IWM_SPY.csv,IWM_Daily price changes above 10%,WARNING,"2 variation(s) superieure(s) a 10%, a examiner"
+IWM_SPY.csv,SPY_Open numeric format,PASS,0 valeur(s) non numerique(s)
+IWM_SPY.csv,SPY_High numeric format,PASS,0 valeur(s) non numerique(s)
+IWM_SPY.csv,SPY_Low numeric format,PASS,0 valeur(s) non numerique(s)
+IWM_SPY.csv,SPY_Close numeric format,PASS,0 valeur(s) non numerique(s)
+IWM_SPY.csv,SPY_Volume numeric format,PASS,0 valeur(s) non numerique(s)
+IWM_SPY.csv,SPY_Missing values,PASS,0 valeur(s) manquante(s)
+IWM_SPY.csv,SPY_Positive prices,PASS,0 ligne(s) avec prix nul ou negatif
+IWM_SPY.csv,SPY_OHLC consistency,PASS,0 ligne(s) OHLC incoherente(s)
+IWM_SPY.csv,SPY_Non-negative volume,PASS,0 volume(s) negatif(s)
+IWM_SPY.csv,SPY_Daily price changes above 10%,WARNING,"2 variation(s) superieure(s) a 10%, a examiner"

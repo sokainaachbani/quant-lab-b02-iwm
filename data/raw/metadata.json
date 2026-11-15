@@ -1,0 +1,40 @@
+{
+    "source": "Yahoo Finance",
+    "instruments": [
+        "IWM",
+        "SPY"
+    ],
+    "start_date": "2018-01-01",
+    "end_date_exclusive": "2026-10-31",
+    "frequency": "Daily",
+    "adjustment": "auto_adjust=True: OHLC prices adjusted by Yahoo Finance; volume is not adjusted.",
+    "acquisition_datetime_utc": "2026-11-14T12:48:44.431441+00:00",
+    "files": {
+        "IWM": {
+            "filename": "IWM.csv",
+            "first_date": "2018-01-02",
+            "last_date": "2026-10-30",
+            "number_of_rows": 2220,
+            "columns": [
+                "Open",
+                "High",
+                "Low",
+                "Close",
+                "Volume"
+            ]
+        },
+        "SPY": {
+            "filename": "SPY.csv",
+            "first_date": "2018-01-02",
+            "last_date": "2026-10-30",
+            "number_of_rows": 2220,
+            "columns": [
+                "Open",
+                "High",
+                "Low",
+                "Close",
+                "Volume"
+            ]
+        }
+    }
+}
