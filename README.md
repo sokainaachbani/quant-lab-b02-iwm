@@ -22,6 +22,7 @@ Cette question vise à déterminer si les modèles de prévision des rendements 
 L'étude consiste notamment à comparer les performances des modèles et des stratégies pendant deux régimes de marché :
 
 Régime de faible volatilité : périodes caractérisées par des fluctuations relativement faibles des rendements.
+
 Régime de forte volatilité : périodes caractérisées par des fluctuations plus importantes et une incertitude accrue.
 
 L'objectif est d'évaluer la robustesse des prévisions et leur capacité à produire des signaux de trading exploitables dans différentes conditions de marché.
@@ -63,7 +64,7 @@ Les technologies envisagées pour la réalisation du projet sont :
 | Graphiques | Plotly |
 | Économétrie | Statsmodels, ARCH |
 | Machine Learning | Scikit-learn |
-| Deep Learning | PyTorch (LSTM) |
+| Deep Learning | PyTorch (MLP,LSTM) |
 | Conservation des données | CSV |
 | Versionnement et tests | GitHub, Pytest, requirements.txt |
 | Marché historique | yfinance |
@@ -82,28 +83,40 @@ Capital initial virtuel : 100 000 $.
 
 Positionnement : long ou cash uniquement.
 
-Aucune vente à découvert.
-
 Frais de transaction : 0,05 % par transaction.
 
 Slippage : 0,05 % par transaction.
 
-Coût total prévu : 0,10 % par côté.
+Coût total prévu : 0,10 % à l'achat et 0,10 % à la vente.
 
 Une analyse de sensibilité sera réalisée avec des coûts doublés.
 
 Les performances seront étudiées en tenant compte des coûts de transaction, du risque et du nombre de transactions.
-## 10. Répartition des tâches du binôme
-| Livrable | Description | Responsable |
-|---|---|---|
-| D01 | Cadrage et dépôt | Étudiante 1 |
-| D02 | Données et audit | Étudiante 2 |
-| D03 | Économétrie de la moyenne | Étudiante 1 |
-| D04 | Module de risque | Étudiante 2 |
-| D05 | Machine Learning et Deep Learning | Étudiante 1 |
-| D06 | Stratégie et backtest | Étudiante 2 |
-| D07 | Application Web | Étudiante 1 |
-| D08 | Paper trading | Étudiante 2 |
-| D09 | Reproductibilité et tests | Étudiante 1 |
-| D10 | Rapport et défense | Les deux Étudiante |
+
+## 10. Répartition des tâches
+
+Le travail est réparti entre les deux membres du binôme selon leurs responsabilités techniques, tout en assurant une collaboration lors de l'intégration et de l'évaluation finale.
+
+### Étudiant 1 : Sokaina Achbani
+**Data Analysis & Économétrie**
+- Collecte et préparation des données financières (IWM et SPY).
+- Analyse exploratoire des données (EDA) et étude de la volatilité.
+- Développement des modèles de référence (Buy-and-Hold, Cash, Naïf, Moyenne historique et Moyenne mobile).
+- Implémentation des modèles économétriques (ARIMA, SARIMA, SARIMAX et GARCH).
+- Développement de la partie visualisation et analyse des données dans Streamlit.
+
+### Étudiant 2 : Meryem Iazza
+**Intelligence Artificielle & Trading**
+- Feature Engineering et préparation des variables explicatives.
+- Développement des modèles Machine Learning (Ridge Regression et Random Forest).
+- Développement du modèle Deep Learning (MLP).
+- Implémentation des stratégies de trading et du moteur de Backtesting.
+- Développement du module de Paper Trading et de la visualisation des performances.
+
+### Travail collaboratif
+Les deux membres participent conjointement à :
+- La comparaison et l'évaluation des modèles.
+- L'étude des performances selon les régimes de volatilité.
+- L'intégration finale de l'application Streamlit.
+- Les tests, la validation des résultats et la rédaction du rapport.
 
