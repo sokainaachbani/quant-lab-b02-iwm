@@ -1,0 +1,5 @@
+Model,Observations,Dates_Chronological,No_Duplicate_Dates,Dates_Match_Validation,Actual_Returns_Match,No_Missing_Values,Predictions_Valid,Status
+Baseline,502,True,True,True,True,True,True,PASS
+ARIMA,502,True,True,True,True,True,True,PASS
+SARIMA,502,True,True,True,True,True,True,PASS
+SARIMAX,502,True,True,True,True,True,True,PASS

@@ -2,7 +2,6 @@
 """
 D02 - Controle qualite des donnees
 Projet : Quant Lab B02 - IWM
-
 Controle les fichiers bruts IWM et SPY
 ainsi que le fichier prepare IWM_SPY.csv.
 """
