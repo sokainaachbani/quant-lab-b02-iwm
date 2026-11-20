@@ -127,13 +127,11 @@ Ainsi, parmi les quatre modèles étudiés, ARIMA(0,0,1) présente les meilleure
 | SARIMAX         | 0,010196  | 0,013056  | 48,01 %              |
 # Étape 8 — Diagnostic des résidus
 
-**Objectif :** analyser les résidus des modèles afin de vérifier leur qualité statistique et d'identifier d'éventuelles anomalies.
+**Objectif :** analyser le résidus de modèle afin de vérifier leur qualité statistique et d'identifier d'éventuelles anomalies.
 
-Le script `src/diagnose_residuals.py` a été développé pour réaliser trois tests statistiques :
+Le script `src/diagnose_residuals.py` a été développé pour réaliser test statistiques :
 
 - **Ljung-Box :** détecter la présence d'autocorrélation dans les résidus.
-- **Jarque-Bera :** vérifier si les résidus suivent une distribution normale.
-- **ARCH :** détecter la présence d'une hétéroscédasticité conditionnelle.
 
 Les résultats des tests ont été enregistrés dans `reports/econometrics/results/residual_tests.csv`. Les graphiques de diagnostic ont également été générés dans `reports/econometrics/figures/`.
 
@@ -150,35 +148,7 @@ Les résultats obtenus sur les 502 observations de Validation montrent que :
 | SARIMAX | 0,1532 | Pas d'autocorrélation significative détectée |
 | Historical Mean | 0,5633 | Pas d'autocorrélation significative détectée |
 
-*La valeur exacte pour Naive est 7,25 × 10⁻²⁰, donc très inférieure à 0,05.*
-
 **Conclusion :** ARIMA et SARIMAX présentent de meilleurs résultats selon ce test.
-
-### B. Test de Jarque-Bera : normalité
-
-| Modèle | p-value | Interprétation |
-|---|---:|---|
-| Naive | 0,0588 | Normalité non rejetée |
-| ARIMA(0,0,1) | 0,0000* | Résidus non normaux |
-| SARIMA | 0,0000* | Résidus non normaux |
-| SARIMAX | 0,0000* | Résidus non normaux |
-| Historical Mean | 0,0000* | Résidus non normaux |
-
-*Les valeurs exactes sont très petites, mais non nulles.*
-
-**Conclusion :** les résidus des modèles ARIMA, SARIMA et SARIMAX ne suivent pas une distribution normale.
-
-### C. Test ARCH-LM : hétéroscédasticité conditionnelle
-
-| Modèle | p-value | Interprétation |
-|---|---:|---|
-| Naive | 0,000000264 | Effet ARCH significatif |
-| ARIMA(0,0,1) | 0,5166 | Pas d'effet ARCH significatif détecté |
-| SARIMA | 0,5080 | Pas d'effet ARCH significatif détecté |
-| SARIMAX | 0,6539 | Pas d'effet ARCH significatif détecté |
-| Historical Mean | 0,5662 | Pas d'effet ARCH significatif détecté |
-
-**Conclusion :** les modèles ARIMA, SARIMA et SARIMAX ne présentent pas d'effet ARCH significatif.
 
 # Étape 9 — Évaluation finale sur Test
 
