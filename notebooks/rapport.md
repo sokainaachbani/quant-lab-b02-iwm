@@ -146,7 +146,7 @@ Les résultats obtenus sur les 502 observations de Validation montrent que :
 | ARIMA(0,0,1) | 0,1488 | Pas d'autocorrélation significative détectée |
 | SARIMA | 0,0094 | Autocorrélation significative |
 | SARIMAX | 0,1532 | Pas d'autocorrélation significative détectée |
-| Historical Mean | 0,5633 | Pas d'autocorrélation significative détectée |
+
 
 **Conclusion :** ARIMA et SARIMAX présentent de meilleurs résultats selon ce test.
 
