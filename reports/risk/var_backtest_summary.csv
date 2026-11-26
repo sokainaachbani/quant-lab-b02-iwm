@@ -1,0 +1,3 @@
+Confidence_Level,Observations,Expected_Breach_Rate,Expected_Breaches,Actual_Breaches,Actual_Breach_Rate,Difference
+95%,502,0.05,25.1,22,0.043824701195219126,-0.0061752988047808766
+99%,502,0.01,5.0200000000000005,6,0.01195219123505976,0.0019521912350597605

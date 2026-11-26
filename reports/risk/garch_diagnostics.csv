@@ -1,0 +1,2 @@
+Observations,Ljung_Box_Statistic,Ljung_Box_p_value,Ljung_Box_Squared_Statistic,Ljung_Box_Squared_p_value,ARCH_LM_Statistic,ARCH_LM_p_value,Jarque_Bera_Statistic,Jarque_Bera_p_value
+1257,11.733447677733796,0.30329192376602016,5.778326538098691,0.8335306689938738,6.183764791753144,0.7995949833823596,90.5102857252106,2.2178959967530896e-20
