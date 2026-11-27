@@ -31,6 +31,7 @@ Les paramètres estimés sont :
 | Beta (β) | 0,8604 |
 | Nu (ν) | 9,5180 |
 | Alpha + Beta | 0,9979 |
+
 La somme α + β est proche de 1, ce qui indique une forte persistance de la volatilité. Ainsi, les chocs sur les rendements peuvent avoir un effet durable sur la volatilité conditionnelle estimée.
 
 Le modèle SARIMA permet d'estimer la moyenne conditionnelle des rendements, tandis que le modèle GARCH estime leur variance conditionnelle.
@@ -44,6 +45,7 @@ Les résultats obtenus sont :
 | Ljung-Box sur les résidus standardisés au carré | 5,7783 | 0,8335 |
 | ARCH-LM sur les résidus standardisés | 6,1838 | 0,7996 |
 | Jarque-Bera | 90,5103 | 2,22 × 10⁻²⁰ |
+
 Les résultats des tests de Ljung-Box et ARCH-LM ne montrent pas d'autocorrélation ni d'effets ARCH résiduels statistiquement significatifs aux retards examinés.
 
 En revanche, le test de Jarque-Bera rejette l'hypothèse de normalité des résidus standardisés. Ce résultat souligne l'importance de prendre en considération les caractéristiques de distribution des rendements. Le modèle a été estimé avec une distribution Student-t.
@@ -71,6 +73,7 @@ Les résultats obtenus sont :
 | MAE | 0,007267 |
 | RMSE | 0,009076 |
 | Corrélation | 0,115389 |
+
 La comparaison utilise une proxy de volatilité construite à partir de la valeur absolue des résidus observés sur une journée. Il ne s'agit donc pas d'une mesure de volatilité réalisée calculée à partir de données intrajournalières.
 
 La corrélation obtenue, relativement faible, indique que le modèle reproduit encore difficilement les variations quotidiennes de cette proxy.
@@ -109,6 +112,7 @@ Les résultats obtenus sur 502 observations sont :
 |:---|---:|---:|---:|
 | VaR 95 % | 25,10 | 22 | 4,38 % |
 | VaR 99 % | 5,02 | 6 | 1,20 % |
+
 Pour la VaR 95 %, le taux de violations observé est de 4,38 %, contre 5 % théoriquement attendus.
 
 Pour la VaR 99 %, le taux observé est de 1,20 %, contre 1 % théoriquement attendu.
