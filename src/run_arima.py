@@ -1,7 +1,7 @@
-
 import pandas as pd
 import numpy as np
 from pathlib import Path
+from statsmodels.tsa.arima.model import ARIMA
 
 from models.arima import rolling_forecast, calculate_metrics
 
@@ -64,6 +64,10 @@ for order in orders:
     print(f"\nEntraînement ARIMA{order}...")
 
     try:
+        # Calcul de AIC et BIC sur l'échantillon d'apprentissage (Train uniquement)
+        fitted_model = ARIMA(train_values, order=order).fit()
+        aic_score = fitted_model.aic
+        bic_score = fitted_model.bic
 
         predictions = rolling_forecast(
             train_values,
@@ -81,6 +85,8 @@ for order in orders:
             "p": order[0],
             "d": order[1],
             "q": order[2],
+            "AIC": round(aic_score, 2),
+            "BIC": round(bic_score, 2),
             **metrics
         })
 
@@ -93,6 +99,8 @@ for order in orders:
             })
         )
 
+        print("AIC (Train) :", round(aic_score, 2))
+        print("BIC (Train) :", round(bic_score, 2))
         print("MAE :", round(metrics["MAE"], 6))
         print("RMSE :", round(metrics["RMSE"], 6))
         print(
@@ -159,4 +167,3 @@ print("\nMeilleur modèle :", best_name)
 print("\nFichiers générés :")
 print(comparison_path)
 print(forecast_path)
-
