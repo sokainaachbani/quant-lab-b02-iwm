@@ -33,7 +33,6 @@ Les paramètres estimés sont :
 | Omega (ω) | 0,0303 |
 | Alpha (α) | 0,1375 |
 | Beta (β) | 0,8604 |
-| Nu (ν) | 9,5180 |
 | Alpha + Beta | 0,9979 |
 
 La somme α + β est proche de 1, ce qui indique une forte persistance de la volatilité. Ainsi, les chocs sur les rendements peuvent avoir un effet durable sur la volatilité conditionnelle estimée.
