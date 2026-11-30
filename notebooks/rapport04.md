@@ -46,9 +46,14 @@ Les résultats obtenus sont :
 | ARCH-LM sur les résidus standardisés | 6,1838 | 0,7996 |
 | Jarque-Bera | 90,5103 | 2,22 × 10⁻²⁰ |
 
-Les résultats des tests de Ljung-Box et ARCH-LM ne montrent pas d'autocorrélation ni d'effets ARCH résiduels statistiquement significatifs aux retards examinés.
+Les résultats des tests:
+Ljung-Box : p-value supérieure à 0,05. Aucune autocorrélation significative détectée dans les résidus.
 
-En revanche, le test de Jarque-Bera rejette l'hypothèse de normalité des résidus standardisés. Ce résultat souligne l'importance de prendre en considération les caractéristiques de distribution des rendements. Le modèle a été estimé avec une distribution Student-t.
+Ljung-Box sur résidus² : p-value supérieure à 0,05. Aucune dépendance significative détectée dans les résidus au carré.
+
+ARCH-LM : p-value supérieure à 0,05. Aucun effet ARCH significatif restant n'est détecté. C'est un résultat favorable pour le modèle GARCH.
+
+Jarque-Bera : p-value très inférieure à 0,05. Les résidus standardisés ne suivent pas une distribution normale.
 5. Prévision de la volatilité
 Une prévision de volatilité à un pas de temps a été réalisée sur l'ensemble de validation couvrant 2023–2024, soit 502 observations.
 
