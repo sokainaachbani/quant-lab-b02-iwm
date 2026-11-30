@@ -1,8 +1,9 @@
 # Livrable 4 : Développement et évaluation du module de risque
-##1. Objectif du livrable
+## 1. Objectif du livrable
 
 Développer un module de gestion du risque basé sur les modèles SARIMA-GARCH afin de prévoir la volatilité des rendements de l'ETF IWM et de quantifier les pertes potentielles à l'aide de la VaR et de l'Expected Shortfall (ES). Évaluer la fiabilité de ces estimations à travers des tests statistiques et le backtesting
-##2. Détection des effets ARCH-LM
+
+## 2. Détection des effets ARCH-LM
 
 Avant l'estimation du modèle GARCH, un test ARCH-LM a été appliqué aux résidus des modèles SARIMA et SARIMAX.
 
@@ -19,7 +20,7 @@ Les deux p-values sont largement inférieures au seuil de signification de 5 %. 
 
 Ces résultats justifient l'utilisation d'un modèle GARCH pour modéliser la volatilité conditionnelle des résidus.
 
-##3. Estimation du modèle GARCH(1,1)
+## 3. Estimation du modèle GARCH(1,1)
 
 À la suite de la détection des effets ARCH, un modèle GARCH(1,1) a été estimé sur les résidus du modèle SARIMA.
 
@@ -38,7 +39,7 @@ Les paramètres estimés sont :
 La somme α + β est proche de 1, ce qui indique une forte persistance de la volatilité. Ainsi, les chocs sur les rendements peuvent avoir un effet durable sur la volatilité conditionnelle estimée.
 
 Le modèle SARIMA permet d'estimer la moyenne conditionnelle des rendements, tandis que le modèle GARCH estime leur variance conditionnelle.
-##4. Diagnostic du modèle GARCH
+## 4. Diagnostic du modèle GARCH
 
 Après l'estimation, plusieurs tests statistiques ont été appliqués aux résidus standardisés afin de vérifier si le modèle explique correctement les principales dépendances temporelles.
 
@@ -58,7 +59,7 @@ Ljung-Box sur résidus² : p-value supérieure à 0,05. Aucune dépendance signi
 ARCH-LM : p-value supérieure à 0,05. Aucun effet ARCH significatif restant n'est détecté. C'est un résultat favorable pour le modèle GARCH.
 
 Jarque-Bera : p-value très inférieure à 0,05. Les résidus standardisés ne suivent pas une distribution normale.
-##5. Prévision de la volatilité
+## 5. Prévision de la volatilité
 
 Une prévision de volatilité à un pas de temps a été réalisée sur l'ensemble de validation couvrant 2023–2024, soit 502 observations.
 
@@ -74,7 +75,7 @@ La variance conditionnelle prévue par GARCH ;
 
 La volatilité conditionnelle correspondante.
 
-##6. Évaluation des prévisions de volatilité
+## 6. Évaluation des prévisions de volatilité
 
 Les prévisions de volatilité ont été évaluées à l'aide de plusieurs indicateurs calculés sur les 502 observations de validation.
 Les résultats obtenus sont :
@@ -90,7 +91,7 @@ La comparaison utilise une proxy de volatilité construite à partir de la valeu
 La corrélation obtenue, relativement faible, indique que le modèle reproduit encore difficilement les variations quotidiennes de cette proxy.
 
 Ces indicateurs constituent une première évaluation quantitative des prévisions de volatilité.
-##7. Calcul de la Value at Risk et de l'Expected Shortfall
+## 7. Calcul de la Value at Risk et de l'Expected Shortfall
 
 Deux niveaux de confiance ont été considérés : 95 % et 99 %.
 
@@ -114,7 +115,7 @@ Ces résultats montrent que les pertes potentielles estimées sont plus importan
 
 Ces valeurs sont des estimations conditionnelles du risque sur une journée et non des pertes réellement observées.
 
-##8. Backtesting de la Value at Risk
+## 8. Backtesting de la Value at Risk
 
 Un backtesting a été réalisé sur les données de validation afin de comparer les pertes réellement observées aux seuils de VaR estimés.
 Une violation est comptabilisée lorsque la perte observée dépasse la VaR prévue.
