@@ -1,1 +1,14 @@
+pandas
+numpy
+scipy
+yfinance
+statsmodels
+arch
+scikit-learn
+torch
+streamlit
+plotly
+matplotlib
+pytest
+python-dotenv
 
