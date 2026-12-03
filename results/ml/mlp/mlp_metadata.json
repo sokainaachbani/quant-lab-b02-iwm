@@ -1,14 +1,24 @@
 {
-    "model": "MLPRegressor",
-    "selection_metric": "Validation MAE",
-    "best_model_id": 6,
-    "best_hidden_layers": "(64, 32)",
-    "best_alpha": 0.01,
-    "activation": "relu",
-    "solver": "adam",
-    "learning_rate_init": 0.001,
-    "max_iter": 500,
-    "early_stopping": false,
+    "model": "MLP Regressor (PyTorch)",
+    "framework": "PyTorch 2.15.0+cpu",
+    "hyperparameter_selection_metric": "Validation MAE",
+    "early_stopping_metric": "Validation MSE",
+    "patience": 20,
+    "min_delta": 1e-06,
+    "max_epochs": 300,
+    "best_model_id": 2,
+    "best_parameters": {
+        "hidden_layers": [
+            32
+        ],
+        "alpha_weight_decay": 0.01,
+        "trainable_parameters": 1025,
+        "learning_rate": 0.001,
+        "batch_size": 64,
+        "epochs_run": 64,
+        "best_epoch": 44,
+        "random_state": 42
+    },
     "number_of_features": 30,
     "features": [
         "IWM_Return_Current",
@@ -42,6 +52,6 @@
         "IWM_Momentum_20",
         "SPY_Momentum_20"
     ],
-    "scaler": "StandardScaler fitted on Train only",
-    "test_used_for_selection": false
+    "scaling": "StandardScaler fitted on Train only",
+    "test_loaded_or_used": false
 }

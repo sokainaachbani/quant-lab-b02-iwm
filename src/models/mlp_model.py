@@ -1,26 +1,24 @@
-
 """
-D05 - MULTI-LAYER PERCEPTRON (MLP)
+D05 - MLP REGRESSION (PYTORCH)
 B02 - IWM
 
-- Uses standardized features
-- StandardScaler was fitted on Train only
-- Trains on Train only
+- Built with PyTorch (torch.nn) per project specification
+- Uses StandardScaler-normalized features (fitted on Train only)
+- Trains on Train only; early stopping monitored on Validation (CH06 protocol)
 - Selects hyperparameters using Validation MAE
 - Does not load or use Test
 """
 
 from pathlib import Path
+import copy
 import json
 import time
-import warnings
 
-import joblib
 import numpy as np
 import pandas as pd
-
-from sklearn.exceptions import ConvergenceWarning
-from sklearn.neural_network import MLPRegressor
+import torch
+import torch.nn as nn
+from torch.utils.data import TensorDataset, DataLoader
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 
 
@@ -37,29 +35,64 @@ MODELS_DIR = ROOT / "models"
 TARGET_COL = "Target"
 IDENTIFIER_COLS = ["Date", "Target_Date", "Split"]
 
-RANDOM_STATE = 42
-
 PARAM_GRID = [
-    {"hidden_layer_sizes": (32,), "alpha": 0.0001},
-    {"hidden_layer_sizes": (32,), "alpha": 0.01},
-    {"hidden_layer_sizes": (64,), "alpha": 0.0001},
-    {"hidden_layer_sizes": (64,), "alpha": 0.01},
-    {"hidden_layer_sizes": (64, 32), "alpha": 0.0001},
-    {"hidden_layer_sizes": (64, 32), "alpha": 0.01},
+    {"hidden_layers": (32,), "alpha": 0.0001},
+    {"hidden_layers": (32,), "alpha": 0.01},
+    {"hidden_layers": (64,), "alpha": 0.0001},
+    {"hidden_layers": (64,), "alpha": 0.01},
+    {"hidden_layers": (64, 32), "alpha": 0.0001},
+    {"hidden_layers": (64, 32), "alpha": 0.01},
 ]
+
+RANDOM_STATE = 42
+MAX_EPOCHS = 300
+BATCH_SIZE = 64
+LEARNING_RATE = 1e-3
+PATIENCE = 20
+MIN_DELTA = 1e-6
+
+
+def set_seed(seed=RANDOM_STATE):
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+
+def count_params(model):
+    return sum(p.numel() for p in model.parameters())
 
 
 # ============================================================
-# 2. LOAD DATA
+# 2. PYTORCH MLP ARCHITECTURE
+# ============================================================
+
+class MLPRegressorTorch(nn.Module):
+    def __init__(self, input_dim, hidden_layers):
+        super().__init__()
+        layers = []
+        in_features = input_dim
+        for h in hidden_layers:
+            layers.append(nn.Linear(in_features, h))
+            layers.append(nn.ReLU())
+            in_features = h
+        layers.append(nn.Linear(in_features, 1))
+        self.net = nn.Sequential(*layers)
+
+    def forward(self, x):
+        return self.net(x).squeeze(-1)
+
+
+# ============================================================
+# 3. LOAD DATA
 # ============================================================
 
 def load_data():
-
     train = pd.read_csv(DATA_DIR / "train_ml.csv")
     validation = pd.read_csv(DATA_DIR / "validation_ml.csv")
 
     print("=" * 70)
-    print("D05 - MLP REGRESSION | B02 - IWM")
+    print("D05 - MLP REGRESSION (PYTORCH) | B02 - IWM")
     print("=" * 70)
 
     print(f"[OK] Train      : {len(train)} observations")
@@ -80,14 +113,14 @@ def load_data():
     if feature_cols != validation_features:
         raise ValueError("Les features Train et Validation diffèrent.")
 
-    X_train = train[feature_cols]
-    y_train = train[TARGET_COL]
+    X_train = train[feature_cols].to_numpy(dtype=np.float32)
+    y_train = train[TARGET_COL].to_numpy(dtype=np.float32)
 
-    X_validation = validation[feature_cols]
-    y_validation = validation[TARGET_COL]
+    X_validation = validation[feature_cols].to_numpy(dtype=np.float32)
+    y_validation = validation[TARGET_COL].to_numpy(dtype=np.float32)
 
     print(f"[OK] Features   : {len(feature_cols)}")
-    print("[OK] Données normalisées utilisées")
+    print("[OK] Données normalisées utilisées (PyTorch Tensor)")
 
     return (
         X_train,
@@ -95,144 +128,171 @@ def load_data():
         X_validation,
         y_validation,
         validation,
-        feature_cols
+        feature_cols,
     )
 
 
 # ============================================================
-# 3. METRICS
+# 4. METRICS
 # ============================================================
 
 def calculate_metrics(y_true, y_pred):
-
     mae = mean_absolute_error(y_true, y_pred)
-
     rmse = np.sqrt(mean_squared_error(y_true, y_pred))
-
-    directional_accuracy = np.mean(
-        np.sign(y_true) == np.sign(y_pred)
-    ) * 100
+    directional_accuracy = np.mean(np.sign(y_true) == np.sign(y_pred)) * 100
 
     return {
-        "MAE": mae,
-        "RMSE": rmse,
-        "Directional_Accuracy": directional_accuracy
+        "MAE": float(mae),
+        "RMSE": float(rmse),
+        "Directional_Accuracy": float(directional_accuracy),
     }
 
 
 # ============================================================
-# 4. TRAIN AND EVALUATE
+# 5. TRAIN AND SELECT MODEL
 # ============================================================
 
-def train_and_evaluate(
-    X_train,
-    y_train,
-    X_validation,
-    y_validation
-):
+def train_single_mlp(X_train, y_train, X_validation, y_validation, hidden_layers, alpha):
+    set_seed(RANDOM_STATE)
+    device = torch.device("cpu")
 
+    model = MLPRegressorTorch(X_train.shape[1], hidden_layers).to(device)
+    criterion = nn.MSELoss()
+    optimizer = torch.optim.Adam(
+        model.parameters(),
+        lr=LEARNING_RATE,
+        weight_decay=alpha,
+    )
+
+    dataset = TensorDataset(
+        torch.tensor(X_train, dtype=torch.float32),
+        torch.tensor(y_train, dtype=torch.float32),
+    )
+    loader = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=True)
+
+    X_val_t = torch.tensor(X_validation, dtype=torch.float32, device=device)
+    y_val_t = torch.tensor(y_validation, dtype=torch.float32, device=device)
+
+    best_val_loss = float("inf")
+    best_state = copy.deepcopy(model.state_dict())
+    best_epoch = 1
+    patience_counter = 0
+    epochs_run = 0
+
+    for epoch in range(1, MAX_EPOCHS + 1):
+        model.train()
+        for batch_x, batch_y in loader:
+            batch_x, batch_y = batch_x.to(device), batch_y.to(device)
+            optimizer.zero_grad()
+            preds = model(batch_x)
+            loss = criterion(preds, batch_y)
+            loss.backward()
+            nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
+
+        model.eval()
+        with torch.no_grad():
+            val_loss = float(criterion(model(X_val_t), y_val_t).item())
+
+        epochs_run = epoch
+
+        if val_loss < best_val_loss - MIN_DELTA:
+            best_val_loss = val_loss
+            best_state = copy.deepcopy(model.state_dict())
+            best_epoch = epoch
+            patience_counter = 0
+        else:
+            patience_counter += 1
+            if patience_counter >= PATIENCE:
+                break
+
+    model.load_state_dict(best_state)
+    return model, epochs_run, best_epoch
+
+
+def train_and_evaluate(X_train, y_train, X_validation, y_validation):
     results = []
     trained_models = []
 
-    print("\nEntraînement des modèles MLP...")
+    print("\nEntraînement des modèles MLP (PyTorch)...")
     print("-" * 70)
 
+    X_val_tensor = torch.tensor(X_validation, dtype=torch.float32)
+
     for i, params in enumerate(PARAM_GRID, start=1):
-
-        model = MLPRegressor(
-            hidden_layer_sizes=params["hidden_layer_sizes"],
-            activation="relu",
-            solver="adam",
-            alpha=params["alpha"],
-            learning_rate_init=0.001,
-            max_iter=500,
-            tol=1e-5,
-            early_stopping=False,
-            random_state=RANDOM_STATE
-        )
-
         start_time = time.perf_counter()
 
-        # Capture convergence warnings for reporting
-        with warnings.catch_warnings(record=True) as caught:
-            warnings.simplefilter("always", ConvergenceWarning)
-
-            model.fit(X_train, y_train)
+        model, epochs_run, best_epoch = train_single_mlp(
+            X_train,
+            y_train,
+            X_validation,
+            y_validation,
+            params["hidden_layers"],
+            params["alpha"],
+        )
 
         training_time = time.perf_counter() - start_time
+        n_params = count_params(model)
 
-        predictions = model.predict(X_validation)
+        model.eval()
+        with torch.no_grad():
+            predictions = model(X_val_tensor).numpy()
 
-        metrics = calculate_metrics(
-            y_validation,
-            predictions
-        )
-
-        convergence_warning = any(
-            issubclass(w.category, ConvergenceWarning)
-            for w in caught
-        )
+        metrics = calculate_metrics(y_validation, predictions)
 
         results.append({
             "Model_ID": i,
-            "Hidden_Layers": str(params["hidden_layer_sizes"]),
+            "Hidden_Layers": str(params["hidden_layers"]),
             "Alpha": params["alpha"],
-            "Iterations": model.n_iter_,
-            "Converged": not convergence_warning,
+            "Params": n_params,
+            "Iterations": epochs_run,
+            "Epochs_Run": epochs_run,
+            "Best_Epoch": best_epoch,
             "MAE": metrics["MAE"],
             "RMSE": metrics["RMSE"],
-            "Directional_Accuracy":
-                metrics["Directional_Accuracy"],
-            "Training_Time_Seconds": training_time
+            "Directional_Accuracy": metrics["Directional_Accuracy"],
+            "Training_Time_Seconds": training_time,
         })
 
         trained_models.append(model)
 
-        status = (
-            "CONVERGED" if not convergence_warning
-            else "MAX_ITER/WARNING"
-        )
-
         print(
-            f"Model {i:02d}/06 | "
-            f"Layers={params['hidden_layer_sizes']} | "
+            f"Model {i:02d}/{len(PARAM_GRID):02d} | "
+            f"Layers={params['hidden_layers']} | "
             f"Alpha={params['alpha']} | "
-            f"Iterations={model.n_iter_} | "
+            f"Params={n_params} | "
+            f"BestEp={best_epoch}/{epochs_run} | "
             f"MAE={metrics['MAE']:.6f} | "
             f"RMSE={metrics['RMSE']:.6f} | "
             f"DA={metrics['Directional_Accuracy']:.2f}% | "
-            f"Time={training_time:.2f}s | "
-            f"{status}"
+            f"Time={training_time:.2f}s"
         )
 
     results_df = pd.DataFrame(results)
 
-    # Select using Validation MAE
+    # Select the best model using Validation MAE
     best_index = results_df["MAE"].idxmin()
-
-    best_model = trained_models[best_index]
+    best_model = trained_models[int(best_index)]
     best_row = results_df.loc[best_index]
 
     print("\n" + "=" * 70)
-    print("MEILLEUR MODELE MLP")
+    print("MEILLEUR MODELE MLP (PYTORCH)")
     print("=" * 70)
-
     print(f"Model ID   : {int(best_row['Model_ID'])}")
     print(f"Layers     : {best_row['Hidden_Layers']}")
     print(f"Alpha      : {best_row['Alpha']}")
-    print(f"Iterations : {int(best_row['Iterations'])}")
+    print(f"Params     : {int(best_row['Params'])}")
+    print(f"Epochs run : {int(best_row['Epochs_Run'])}")
+    print(f"Best epoch : {int(best_row['Best_Epoch'])}")
     print(f"MAE        : {best_row['MAE']:.6f}")
     print(f"RMSE       : {best_row['RMSE']:.6f}")
-    print(
-        f"DA         : "
-        f"{best_row['Directional_Accuracy']:.2f}%"
-    )
+    print(f"DA         : {best_row['Directional_Accuracy']:.2f}%")
 
     return results_df, best_model, best_row
 
 
 # ============================================================
-# 5. SAVE RESULTS
+# 6. SAVE RESULTS
 # ============================================================
 
 def save_results(
@@ -242,94 +302,87 @@ def save_results(
     validation,
     X_validation,
     y_validation,
-    feature_cols
+    feature_cols,
 ):
-
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Save model comparison
     comparison_path = RESULTS_DIR / "mlp_comparison.csv"
     results_df.to_csv(comparison_path, index=False)
-
     print(f"\n[SAVED] {comparison_path}")
 
-    # Save validation predictions
-    predictions = best_model.predict(X_validation)
+    best_model.eval()
+    with torch.no_grad():
+        predictions = best_model(
+            torch.tensor(X_validation, dtype=torch.float32)
+        ).numpy()
 
-    predictions_df = validation[
-        ["Date", "Target_Date"]
-    ].copy()
-
-    predictions_df["Actual_Return"] = y_validation.to_numpy()
+    predictions_df = validation[["Date", "Target_Date"]].copy()
+    predictions_df["Actual_Return"] = y_validation
     predictions_df["Predicted_Return"] = predictions
-    predictions_df["Actual_Direction"] = np.sign(
-        y_validation.to_numpy()
-    )
-    predictions_df["Predicted_Direction"] = np.sign(
-        predictions
-    )
+    predictions_df["Actual_Direction"] = np.sign(y_validation)
+    predictions_df["Predicted_Direction"] = np.sign(predictions)
 
-    predictions_path = (
-        RESULTS_DIR / "mlp_validation_predictions.csv"
-    )
-
+    predictions_path = RESULTS_DIR / "mlp_validation_predictions.csv"
     predictions_df.to_csv(predictions_path, index=False)
-
     print(f"[SAVED] {predictions_path}")
 
-    # Save best model
-    model_path = MODELS_DIR / "mlp_best.joblib"
-    joblib.dump(best_model, model_path)
-
+    model_path = MODELS_DIR / "mlp_best.pt"
+    torch.save(best_model.state_dict(), model_path)
     print(f"[SAVED] {model_path}")
 
-    # Save metadata
+    best_params = PARAM_GRID[int(best_row["Model_ID"]) - 1]
+
     metadata = {
-        "model": "MLPRegressor",
-        "selection_metric": "Validation MAE",
+        "model": "MLP Regressor (PyTorch)",
+        "framework": f"PyTorch {torch.__version__}",
+        "hyperparameter_selection_metric": "Validation MAE",
+        "early_stopping_metric": "Validation MSE",
+        "patience": PATIENCE,
+        "min_delta": MIN_DELTA,
+        "max_epochs": MAX_EPOCHS,
         "best_model_id": int(best_row["Model_ID"]),
-        "best_hidden_layers": best_row["Hidden_Layers"],
-        "best_alpha": float(best_row["Alpha"]),
-        "activation": "relu",
-        "solver": "adam",
-        "learning_rate_init": 0.001,
-        "max_iter": 500,
-        "early_stopping": False,
+        "best_parameters": {
+            "hidden_layers": list(best_params["hidden_layers"]),
+            "alpha_weight_decay": best_params["alpha"],
+            "trainable_parameters": int(best_row["Params"]),
+            "learning_rate": LEARNING_RATE,
+            "batch_size": BATCH_SIZE,
+            "epochs_run": int(best_row["Epochs_Run"]),
+            "best_epoch": int(best_row["Best_Epoch"]),
+            "random_state": RANDOM_STATE,
+        },
         "number_of_features": len(feature_cols),
         "features": feature_cols,
-        "scaler": "StandardScaler fitted on Train only",
-        "test_used_for_selection": False
+        "scaling": "StandardScaler fitted on Train only",
+        "test_loaded_or_used": False,
     }
 
     metadata_path = RESULTS_DIR / "mlp_metadata.json"
-
     with open(metadata_path, "w", encoding="utf-8") as f:
         json.dump(metadata, f, indent=4)
-
     print(f"[SAVED] {metadata_path}")
 
 
 # ============================================================
-# 6. MAIN
+# 7. MAIN
 # ============================================================
 
 def main():
-
     (
         X_train,
         y_train,
         X_validation,
         y_validation,
         validation,
-        feature_cols
+        feature_cols,
     ) = load_data()
 
     results_df, best_model, best_row = train_and_evaluate(
         X_train,
         y_train,
         X_validation,
-        y_validation
+        y_validation,
     )
 
     save_results(
@@ -339,20 +392,19 @@ def main():
         validation,
         X_validation,
         y_validation,
-        feature_cols
+        feature_cols,
     )
 
     print("\n" + "=" * 70)
-    print("RESUME FINAL - MLP")
+    print("RESUME FINAL - MLP (PYTORCH)")
     print("=" * 70)
-
     print(f"Models tested : {len(PARAM_GRID)}")
     print(f"Best Model ID : {int(best_row['Model_ID'])}")
     print(f"Best MAE      : {best_row['MAE']:.6f}")
+    print("Early stopping: Validation MSE (best state restored)")
     print("Selection     : Validation MAE")
     print("Test dataset  : NOT USED")
-
-    print("\n[SUCCES] MLP terminé.")
+    print("\n[SUCCES] MLP PyTorch terminé.")
 
 
 if __name__ == "__main__":
