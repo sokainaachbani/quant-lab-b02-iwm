@@ -35,6 +35,33 @@ Le découpage adopté est le suivant :
 L'ensemble Train est utilisé pour estimer les modèles, tandis que Validation permet de comparer leurs performances et de choisir les meilleures configurations. L'ensemble Test est conservé pour l'évaluation finale, sans intervenir dans la sélection des modèles.
 
 Ce découpage chronologique garantit que les données futures ne sont pas utilisées pour entraîner les modèles sur les périodes précédentes. Les trois ensembles sont ensuite sauvegardés dans le dossier des données économétriques afin d'être utilisés dans les étapes suivantes.
+
+## 2.1 Analyse préliminaire : Stationnarité (ADF) et Autocorrélations (ACF / PACF)
+
+Avant d'estimer les modèles ARIMA, SARIMA et SARIMAX, une analyse préliminaire de type Box-Jenkins a été réalisée **exclusivement sur l'ensemble Train (2018–2022, 1 257 observations)** à l'aide du script `src/run_stationarity_acf_pacf.py` :
+
+### A. Tests de stationnarité Augmented Dickey-Fuller (ADF)
+
+| Série | Spécification | Statistique ADF | p-value | Conclusion (seuil 5 %) |
+|---|---|---:|---:|:---|
+| `IWM_Close` | Constante (`c`) | -1,5696 | 0,4988 | Non stationnaire |
+| `IWM_Close` | Constante + tendance (`ct`) | -1,8030 | 0,7033 | Non stationnaire |
+| `SPY_Close` | Constante (`c`) | -1,1443 | 0,6971 | Non stationnaire |
+| `SPY_Close` | Constante + tendance (`ct`) | -2,0718 | 0,5619 | Non stationnaire |
+| `IWM_Return` | Constante (`c`) | **-11,1368** | **3,18 × 10⁻²⁰** | **Stationnaire** |
+| `IWM_Return` | Constante + tendance (`ct`) | **-11,1341** | **1,24 × 10⁻¹⁷** | **Stationnaire** |
+| `SPY_Return` | Constante (`c`) | **-10,8614** | **1,44 × 10⁻¹⁹** | **Stationnaire** |
+| `SPY_Return` | Constante + tendance (`ct`) | **-10,8600** | **4,13 × 10⁻¹⁷** | **Stationnaire** |
+
+Les prix bruts (`IWM_Close`, `SPY_Close`) ne permettent pas de rejeter l'hypothèse nulle de racine unitaire ($p > 0,05$), alors que les rendements logarithmiques rejettent fortement $H_0$ ($p \ll 0,01$). Ce résultat justifie statistiquement le choix de l'ordre de différenciation **$d = 0$** sur les rendements.
+
+### B. Fonctions ACF et PACF sur `IWM_Return` (Train)
+
+Sur les 1 257 observations de Train, la borne de confiance à 95 % vaut $\pm 1,96 / \sqrt{1257} \approx \pm 0,0553$.
+- Les premiers retards significatifs en **ACF** et **PACF** apparaissent dès les ordres **1 et 2** (`ACF(1) = -0,0854`, `ACF(2) = +0,1174`, `PACF(1) = -0,0854`, `PACF(2) = +0,1109`), ce qui justifie les ordres candidats $p, q \in \{0, 1, 2\}$ testés pour ARIMA.
+- Le retard **5** (`ACF(5) = +0,0720`, `PACF(5) = +0,0649`) dépasse légèrement la borne de 5 %, motivant l'exploration d'une éventuelle saisonnalité hebdomadaire ($s = 5$) avec SARIMA/SARIMAX, dont la pertinence hors échantillon est ensuite tranchée sur Validation.
+
+Les tableaux complets et le graphique double panneau ont été enregistrés dans `reports/econometrics/results/adf_stationarity_tests.csv`, `reports/econometrics/results/acf_pacf_iwm_train.csv` et `reports/econometrics/figures/acf_pacf_iwm_train.png`.
 # 3. Construction le modèles Naive (Baselines)
 
 Cette étape consiste à construire modèle simple servant de références pour évaluer les performances des modèles économétriques plus avancés : ARIMA, SARIMA et SARIMAX.

@@ -1,7 +1,12 @@
 
+import sys
+from pathlib import Path
 import numpy as np
 import pandas as pd
-from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 from src.models.sarima import fit_sarima
 from src.models.garch import fit_garch
@@ -11,13 +16,12 @@ from src.models.garch import fit_garch
 # 1. Chargement des données
 # ==================================================
 
-train = pd.read_csv(
-    "data/processed/econometric_splits/train.csv"
-)
+DATA_DIR = ROOT_DIR / "data" / "processed" / "econometric_splits"
+RISK_DIR = ROOT_DIR / "reports" / "risk"
 
-validation = pd.read_csv(
-    "data/processed/econometric_splits/validation.csv"
-)
+train = pd.read_csv(DATA_DIR / "train.csv")
+
+validation = pd.read_csv(DATA_DIR / "validation.csv")
 
 train_returns = train["IWM_Return"].to_numpy(dtype=float)
 validation_returns = validation["IWM_Return"].to_numpy(dtype=float)
@@ -122,7 +126,7 @@ for i, actual_return in enumerate(validation_returns):
 
 results = pd.DataFrame(forecasts)
 
-output_dir = Path("reports/risk")
+output_dir = RISK_DIR
 output_dir.mkdir(parents=True, exist_ok=True)
 
 output_path = output_dir / "volatility_validation.csv"

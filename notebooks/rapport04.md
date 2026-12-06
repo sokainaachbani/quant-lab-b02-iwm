@@ -120,13 +120,15 @@ Un backtesting a été réalisé sur les données de validation afin de comparer
 Une violation est comptabilisée lorsque la perte observée dépasse la VaR prévue.
 
 Les résultats obtenus sur 502 observations sont :
-| Niveau de confiance | Violations attendues | Violations observées | Taux observé |
-|:---|---:|---:|---:|
-| VaR 95 % | 25,10 | 22 | 4,38 % |
-| VaR 99 % | 5,02 | 6 | 1,20 % |
+| Niveau de confiance | Violations attendues | Violations observées | Taux observé | Statistique LR (Kupiec POF) | p-value (Kupiec) | Conclusion |
+|:---|---:|---:|---:|---:|---:|:---|
+| VaR 95 % | 25,10 | 22 | 4,38 % | 0,4198 | 0,5170 | PASS (couverture valide) |
+| VaR 99 % | 5,02 | 6 | 1,20 % | 0,1819 | 0,6698 | PASS (couverture valide) |
 
-Pour la VaR 95 %, le taux de violations observé est de 4,38 %, contre 5 % théoriquement attendus.
+Pour la VaR 95 %, le taux de violations observé est de 4,38 %, contre 5 % théoriquement attendus. Le test de proportion des échecs de Kupiec (POF) donne une statistique $LR = 0,4198$ ($p\text{-value} = 0,5170 \ge 0,05$), ce qui ne permet pas de rejeter l'hypothèse nulle de couverture correcte.
 
-Pour la VaR 99 %, le taux observé est de 1,20 %, contre 1 % théoriquement attendu.
+Pour la VaR 99 %, le taux observé est de 1,20 %, contre 1 % théoriquement attendu, avec $LR = 0,1819$ ($p\text{-value} = 0,6698 \ge 0,05$).
 
-Les taux observés sont relativement proches des taux théoriques.
+Le test de Kupiec valide donc statistiquement les estimations de VaR 95 % et VaR 99 % produites par le modèle SARIMA-GARCH(1,1) avec distribution Student-t sur la période de validation.
+
+> **Note méthodologique :** Bien que le modèle `ARIMA(0,0,1)` ait été retenu en D03 pour la prévision pure de la moyenne, le module D04 utilise `SARIMA(1,0,1)x(1,0,1,5)` comme filtre de moyenne afin d'extraire des résidus tenant compte de la structure hebdomadaire avant la modélisation de la variance conditionnelle par GARCH(1,1).

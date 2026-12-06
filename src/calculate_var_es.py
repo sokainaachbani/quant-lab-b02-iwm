@@ -1,20 +1,26 @@
 
+import sys
+from pathlib import Path
 import numpy as np
 import pandas as pd
-from pathlib import Path
 from scipy.stats import t
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 from src.models.sarima import fit_sarima
 from src.models.garch import fit_garch
+
+DATA_DIR = ROOT_DIR / "data" / "processed" / "econometric_splits"
+RISK_DIR = ROOT_DIR / "reports" / "risk"
 
 
 # ==========================================
 # 1. Charger les données d'entraînement
 # ==========================================
 
-train = pd.read_csv(
-    "data/processed/econometric_splits/train.csv"
-)
+train = pd.read_csv(DATA_DIR / "train.csv")
 
 returns = train["IWM_Return"].to_numpy(dtype=float)
 
@@ -48,9 +54,7 @@ print(f"Degrés de liberté Student-t : {nu:.4f}")
 # 3. Charger les prévisions de validation
 # ==========================================
 
-df = pd.read_csv(
-    "reports/risk/volatility_validation.csv"
-)
+df = pd.read_csv(RISK_DIR / "volatility_validation.csv")
 
 required_columns = [
     "Date",
@@ -140,7 +144,8 @@ for confidence in [0.95, 0.99]:
 # 6. Enregistrer les résultats
 # ==========================================
 
-output_path = Path("reports/risk/var_es_validation.csv")
+RISK_DIR.mkdir(parents=True, exist_ok=True)
+output_path = RISK_DIR / "var_es_validation.csv"
 
 df.to_csv(output_path, index=False)
 

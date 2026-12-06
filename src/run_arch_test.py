@@ -1,15 +1,23 @@
 
+import sys
+from pathlib import Path
 import pandas as pd
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 from src.models.sarima import fit_sarima
 from src.models.sarimax import fit_sarimax
 from src.risk import test_arch_effects, save_arch_comparison
 
+DATA_DIR = ROOT_DIR / "data" / "processed" / "econometric_splits"
+RISK_DIR = ROOT_DIR / "reports" / "risk"
+RISK_DIR.mkdir(parents=True, exist_ok=True)
+
 
 # 1. Charger les données d'entraînement
-df = pd.read_csv(
-    "data/processed/econometric_splits/train.csv"
-)
+df = pd.read_csv(DATA_DIR / "train.csv")
 
 y = df["IWM_Return"].to_numpy(dtype=float)
 x = df[["SPY_Return_lag1"]].to_numpy(dtype=float)
@@ -40,14 +48,15 @@ sarimax_result = test_arch_effects(
 )
 
 # 4. Enregistrer la comparaison
+output_path = RISK_DIR / "arch_lm_comparison.csv"
 comparison = save_arch_comparison(
     sarima_result,
     sarimax_result,
-    "reports/risk/arch_lm_comparison.csv"
+    output_path
 )
 
 # 5. Afficher les résultats
 print("\n=== COMPARAISON ARCH-LM ===")
 print(comparison.to_string(index=False))
 
-print("\nFichier enregistré : reports/risk/arch_lm_comparison.csv")
+print(f"\nFichier enregistré : {output_path}")

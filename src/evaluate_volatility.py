@@ -3,11 +3,12 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+RISK_DIR = ROOT_DIR / "reports" / "risk"
+
 
 # 1. Charger les prévisions de validation
-df = pd.read_csv(
-    "reports/risk/volatility_validation.csv"
-)
+df = pd.read_csv(RISK_DIR / "volatility_validation.csv")
 
 # 2. Vérifier les données
 required_columns = [
@@ -76,9 +77,8 @@ results = pd.DataFrame([{
     "Correlation_Volatility_Proxy": correlation
 }])
 
-output_path = Path(
-    "reports/risk/volatility_validation_metrics.csv"
-)
+RISK_DIR.mkdir(parents=True, exist_ok=True)
+output_path = RISK_DIR / "volatility_validation_metrics.csv"
 
 results.to_csv(output_path, index=False)
 

@@ -1,14 +1,20 @@
 
+import sys
+from pathlib import Path
 import pandas as pd
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 from src.models.sarima import fit_sarima
 from src.models.garch import fit_garch
 
+DATA_DIR = ROOT_DIR / "data" / "processed" / "econometric_splits"
+
 
 # 1. Charger les données d'entraînement
-df = pd.read_csv(
-    "data/processed/econometric_splits/train.csv"
-)
+df = pd.read_csv(DATA_DIR / "train.csv")
 
 returns = df["IWM_Return"].to_numpy(dtype=float)
 

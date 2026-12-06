@@ -1,19 +1,25 @@
 
+import sys
+from pathlib import Path
 import pandas as pd
 import numpy as np
 
-from pathlib import Path
 from statsmodels.stats.diagnostic import acorr_ljungbox, het_arch
 from statsmodels.stats.stattools import jarque_bera
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 from src.models.sarima import fit_sarima
 from src.models.garch import fit_garch
 
+DATA_DIR = ROOT_DIR / "data" / "processed" / "econometric_splits"
+RISK_DIR = ROOT_DIR / "reports" / "risk"
+
 
 # 1. Charger les données train
-df = pd.read_csv(
-    "data/processed/econometric_splits/train.csv"
-)
+df = pd.read_csv(DATA_DIR / "train.csv")
 
 returns = df["IWM_Return"].to_numpy(dtype=float)
 
@@ -75,7 +81,7 @@ results = pd.DataFrame([{
     "Jarque_Bera_p_value": jb_pvalue
 }])
 
-output_dir = Path("reports/risk")
+output_dir = RISK_DIR
 output_dir.mkdir(parents=True, exist_ok=True)
 
 output_path = output_dir / "garch_diagnostics.csv"

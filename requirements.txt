@@ -5,6 +5,7 @@ yfinance
 statsmodels
 arch
 scikit-learn
+joblib
 torch
 streamlit
 plotly
