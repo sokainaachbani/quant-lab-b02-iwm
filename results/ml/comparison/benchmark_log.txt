@@ -1,0 +1,52 @@
+﻿======================================================================
+D05 - BENCHMARK 11 MODELES | B02 - IWM
+======================================================================
+[OK] Train      : 1237 obs (2018-02-01 -> 2022-12-29)
+[OK] Validation : 501 obs (2023-01-03 -> 2024-12-30)
+[OK] Test       : NON chargé
+
+[1/6] Conservation des modèles historiques...
+
+[2/6] Modèles par défaut puis optimisés (fit Train -> Validation)...
+  Linear Regression (OLS)  | default MAE=0.010434 | optimized MAE=0.010434 | DA=47.70% | CV=0.013343
+  Ridge                    | default MAE=0.010429 | optimized MAE=0.009990 | DA=51.50% | CV=0.012557
+  Lasso                    | default MAE=0.009989 | optimized MAE=0.009989 | DA=52.30% | CV=0.012551
+  Elastic Net              | default MAE=0.009989 | optimized MAE=0.009989 | DA=52.30% | CV=0.012544
+  Decision Tree            | default MAE=0.014629 | optimized MAE=0.010108 | DA=52.89% | CV=0.012617
+  Random Forest            | default MAE=0.010279 | optimized MAE=0.009933 | DA=53.09% | CV=0.012546
+  Gradient Boosting        | default MAE=0.010081 | optimized MAE=0.009990 | DA=53.49% | CV=0.012519
+  XGBoost                  | default MAE=0.010881 | optimized MAE=0.010007 | DA=52.69% | CV=0.012526
+  MLP                      | default MAE=0.010037 | optimized MAE=0.010024 | DA=50.90% | CV=0.012564
+[OK] TRAIN      : 1257 observations | 2018-01-04 -> 2022-12-30
+[OK] VALIDATION : 502 observations | 2023-01-03 -> 2024-12-31
+  LSTM                     | default MAE=0.009988 | optimized MAE=0.009953 | DA=53.09% | CV=0.012534
+  GRU                      | default MAE=0.010008 | optimized MAE=0.009987 | DA=49.70% | CV=0.012527
+
+[3/6] Tables de comparaison...
+
+[4/6] Analyse par régime de volatilité (Validation)...
+
+[5/6] Figures...
+
+[6/6] Gel des modèles...
+
+======================================================================
+CLASSEMENT VALIDATION (modèles optimisés + baselines)
+======================================================================
+ Rank_MAE                      Model      MAE     RMSE  Directional_Accuracy        R2
+        1              Random Forest 0.009933 0.012802             53.093812  0.004140
+        2                       LSTM 0.009953 0.012825             53.093812  0.000614
+        3                        GRU 0.009987 0.012849             49.700599 -0.003247
+        4 Historical Mean (baseline) 0.009989 0.012835             52.295409 -0.000949
+        5                Elastic Net 0.009989 0.012835             52.295409 -0.000972
+        6                      Lasso 0.009989 0.012835             52.295409 -0.001073
+        7          Gradient Boosting 0.009990 0.012859             53.493014 -0.004700
+        8                      Ridge 0.009990 0.012837             51.497006 -0.001264
+        9     Zero Return (baseline) 0.009995 0.012840                   NaN -0.001750
+       10                    XGBoost 0.010007 0.012871             52.694611 -0.006674
+       11                        MLP 0.010024 0.012910             50.898204 -0.012681
+       12              Decision Tree 0.010108 0.013045             52.894212 -0.034053
+       13    Linear Regression (OLS) 0.010434 0.013395             47.704591 -0.090241
+
+Test dataset : NOT USED
+[SUCCES] Benchmark D05 terminé.

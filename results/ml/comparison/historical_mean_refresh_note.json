@@ -1,0 +1,23 @@
+{
+    "action": "Historical Mean corrected to mean(Target) on Train; comparison tables refreshed surgically",
+    "historical_mean_value": 0.00013665933168910136,
+    "historical_mean_legacy_value": 0.00014145722026870125,
+    "models_optimized_untouched": true,
+    "optuna_untouched": true,
+    "test_loaded": false,
+    "model_prediction_columns_checked": 26,
+    "frozen_models_sha256": {
+        "decision_tree.joblib": "016949250f4ddc8a0e0e3973c43a7eabd47ef0e3d4a6f7eb335e5959d8286c82",
+        "elastic_net.joblib": "0d43288d3d9bb44ced5e6d314f875094146b57e2eb306a9d26e0e09739e5851f",
+        "frozen_models_manifest.json": "b4f7473369518b5caa96d1e253a6aa6e7f0291942bea9698fb4e617f723618b9",
+        "gradient_boosting.joblib": "cc21d580a7a23335fda1bbe5736a0ee70a22a1fc799124d309038adf8ecc5e34",
+        "gru.pt": "fa1db6666b9a7ca2583812a010155be61cc988b6c13d5b4cac2c6053aaed334a",
+        "lasso.joblib": "188aa90917c984979b49085cc01dfa022a7b9a751f3c2b93e3d57d2d53da8623",
+        "lstm.pt": "7632bbc8e01084ab4dea788ca65e14bdf1721eb1450016f942f738040e339170",
+        "mlp.pt": "8f2c4d43a1a1b6da995b8d196195d6792cb81295910859b0ace991a934343281",
+        "ols.joblib": "6928cbf749bae6cfe2b060d39c25cbd8b84230fba3f938b589a89c9a008a9bcd",
+        "random_forest.joblib": "231015fed7897c20edd8e8df49fc59099b54e93f6d0c04424c62846d2761c81c",
+        "ridge.joblib": "b6d2f6da0fdbf9c0dcd8cb18814ca4180a4b16b2c33bfbb1001200da4ecfe35d",
+        "xgboost.joblib": "b193bfe21fba627ee71f822d831e1cd9170cbba1c74c7a612f214ec0a83a4cb9"
+    }
+}

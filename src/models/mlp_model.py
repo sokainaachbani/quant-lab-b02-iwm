@@ -2,16 +2,27 @@
 D05 - MLP REGRESSION (PYTORCH)
 B02 - IWM
 
+*** LEGACY / HISTORIQUE (D05 v1) ***
 - Built with PyTorch (torch.nn) per project specification
 - Uses StandardScaler-normalized features (fitted on Train only)
-- Trains on Train only; early stopping monitored on Validation (CH06 protocol)
-- Selects hyperparameters using Validation MAE
+- Trains on Train only; early stopping monitored on Validation (legacy)
+- Selects hyperparameters using Validation MAE (legacy)
 - Does not load or use Test
+
+Do NOT use this script's main() to select models for D06.
+The frozen Optuna models live in models/optimized/.
+The Train-only extension API is build_model() at the bottom of this file
+(see src/models/torch_models.py for early stopping on Train only).
+To force-run this legacy grid search:
+  ALLOW_LEGACY_D05=1 python -m src.models.mlp_model
+  or: python -m src.models.mlp_model --allow-legacy
 """
 
 from pathlib import Path
 import copy
 import json
+import os
+import sys
 import time
 
 import numpy as np
@@ -20,6 +31,25 @@ import torch
 import torch.nn as nn
 from torch.utils.data import TensorDataset, DataLoader
 from sklearn.metrics import mean_absolute_error, mean_squared_error
+
+LEGACY_GRID_SEARCH_ON_VALIDATION = True
+LEGACY_WARNING = (
+    "LEGACY D05 v1: MLP early stopping and hyperparameter selection use "
+    "Validation. Do not use this script to choose models for D06. "
+    "Use models/optimized/mlp.pt from the Optuna / torch_models pipeline "
+    "instead. Re-run only with ALLOW_LEGACY_D05=1 or --allow-legacy."
+)
+
+
+def _require_legacy_opt_in():
+    if (
+        os.environ.get("ALLOW_LEGACY_D05") == "1"
+        or "--allow-legacy" in sys.argv
+    ):
+        print("[WARNING]", LEGACY_WARNING)
+        return
+    print("[BLOCKED]", LEGACY_WARNING)
+    raise SystemExit(2)
 
 
 # ============================================================
@@ -369,6 +399,8 @@ def save_results(
 # ============================================================
 
 def main():
+    _require_legacy_opt_in()
+
     (
         X_train,
         y_train,
@@ -405,6 +437,37 @@ def main():
     print("Selection     : Validation MAE")
     print("Test dataset  : NOT USED")
     print("\n[SUCCES] MLP PyTorch terminé.")
+
+
+# ============================================================
+# 8. D05 BENCHMARK EXTENSION (11 models + Optuna)
+# ============================================================
+# Used by src/benchmark_d05.py and src/optimization/. main() above is
+# unchanged. The benchmark version reuses MLPRegressorTorch but never
+# looks at Validation during training: early stopping is monitored on
+# the last 15 % of the training samples (see src/models/torch_models.py).
+
+KEY = "mlp"
+NAME = "MLP"
+FAMILY = "Deep Learning"
+DEFAULT_PARAMS = {
+    "hidden_layers": "64",
+    "learning_rate": 1e-3,
+    "weight_decay": 0.0,
+    "batch_size": 64,
+}
+HISTORICAL_PARAMS = {
+    "hidden_layers": "32",
+    "learning_rate": LEARNING_RATE,
+    "weight_decay": 0.01,
+    "batch_size": BATCH_SIZE,
+}
+
+
+def build_model(params, seed=RANDOM_STATE):
+    from src.models.torch_models import TorchMLPRegressor
+
+    return TorchMLPRegressor(params, seed=seed)
 
 
 if __name__ == "__main__":

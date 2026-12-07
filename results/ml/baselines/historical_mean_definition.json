@@ -1,0 +1,9 @@
+{
+    "historical_mean_definition": "mean(Target) on Train only",
+    "historical_mean_value": 0.00013665933168910136,
+    "historical_mean_legacy_definition": "mean(IWM_Return_Current) on Train only",
+    "historical_mean_legacy_value": 0.00014145722026870125,
+    "absolute_difference": 4.7978885795998895e-06,
+    "archive": "results/ml/baselines/archive_mean_current_return/",
+    "updated_at_utc": "2026-12-07T11:22:44.743894+00:00"
+}

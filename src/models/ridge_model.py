@@ -3,13 +3,23 @@
 D05 - RIDGE REGRESSION
 B02 - IWM
 
-Hyperparameter selection:
+*** LEGACY / HISTORIQUE (D05 v1) ***
+Hyperparameter selection in main():
 - Train: fit models
 - Validation: select best alpha
 - Test: not used at this stage
+
+Do NOT use this script's main() to select models for D06.
+The frozen Optuna models live in models/optimized/.
+The Train-only extension API is build_model() at the bottom of this file.
+To force-run this legacy grid search:
+  ALLOW_LEGACY_D05=1 python -m src.models.ridge_model
+  or: python -m src.models.ridge_model --allow-legacy
 """
 
 from pathlib import Path
+import os
+import sys
 import time
 
 import joblib
@@ -18,6 +28,25 @@ import pandas as pd
 
 from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error
+
+LEGACY_GRID_SEARCH_ON_VALIDATION = True
+LEGACY_WARNING = (
+    "LEGACY D05 v1: Ridge grid search selects alpha on Validation MAE. "
+    "Do not use this script to choose models for D06. "
+    "Use models/optimized/ridge.joblib from the Optuna pipeline instead. "
+    "Re-run only with ALLOW_LEGACY_D05=1 or --allow-legacy."
+)
+
+
+def _require_legacy_opt_in():
+    if (
+        os.environ.get("ALLOW_LEGACY_D05") == "1"
+        or "--allow-legacy" in sys.argv
+    ):
+        print("[WARNING]", LEGACY_WARNING)
+        return
+    print("[BLOCKED]", LEGACY_WARNING)
+    raise SystemExit(2)
 
 
 # ============================================================
@@ -264,6 +293,7 @@ def save_results(
 # ============================================================
 
 def main():
+    _require_legacy_opt_in()
 
     (
         X_train,
@@ -301,6 +331,27 @@ def main():
     print("Test dataset  : NOT USED")
 
     print("\n[SUCCES] Ridge Regression terminé.")
+
+
+# ============================================================
+# 7. D05 BENCHMARK EXTENSION (11 models + Optuna)
+# ============================================================
+# Used by src/benchmark_d05.py and src/optimization/. main() above is
+# unchanged. The Pipeline fits the scaler on the training data of each
+# fit (raw features from ml_splits), which reproduces ml_ready on Train.
+
+KEY = "ridge"
+NAME = "Ridge"
+FAMILY = "Linear"
+DEFAULT_PARAMS = {"alpha": 1.0}
+HISTORICAL_PARAMS = {"alpha": 1000.0}
+
+
+def build_model(params, seed=42):
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    return make_pipeline(StandardScaler(), Ridge(alpha=params["alpha"]))
 
 
 if __name__ == "__main__":

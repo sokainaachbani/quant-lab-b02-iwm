@@ -1,14 +1,23 @@
-
 """
 D05 - Baseline Models
 B02 - IWM
 
 Evaluation on Validation only.
 The Test dataset is intentionally not loaded.
+
+Historical Mean (post-audit clarification):
+- Canonical definition: mean(Target) computed on Train only.
+  Target is IWM_Return(t+1), i.e. the quantity being forecast.
+- Legacy definition (pre-audit): mean(IWM_Return_Current) on Train.
+  Archived under results/ml/baselines/archive_mean_current_return/
+  and also exported as column Historical_Mean_Legacy_Current_Return
+  for transparency.
 """
 
 from pathlib import Path
+import json
 import time
+from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
@@ -124,12 +133,22 @@ def build_predictions(train, validation):
     # Baseline 1: Zero Return
     zero_predictions = np.zeros(len(validation))
 
-    # Baseline 2: Historical Mean
-    historical_mean = train[CURRENT_RETURN].mean()
+    # Baseline 2: Historical Mean (canonical) = mean of the forecasting
+    # target on Train only.
+    historical_mean = float(train[TARGET].mean())
 
     historical_predictions = np.full(
         len(validation),
         historical_mean
+    )
+
+    # Legacy Historical Mean (pre-audit): mean of contemporaneous returns.
+    # Kept for comparison with archived D05 artefacts; not the reference
+    # used by the post-audit ranking / Diebold-Mariano tables.
+    historical_mean_legacy = float(train[CURRENT_RETURN].mean())
+    historical_predictions_legacy = np.full(
+        len(validation),
+        historical_mean_legacy
     )
 
     # Baseline 3: Last Return
@@ -188,6 +207,10 @@ def build_predictions(train, validation):
 
         "Historical_Mean": historical_predictions,
 
+        "Historical_Mean_Legacy_Current_Return": (
+            historical_predictions_legacy
+        ),
+
         "Last_Return": last_predictions,
 
         "Rolling_Mean_5": rolling_validation[
@@ -197,7 +220,6 @@ def build_predictions(train, validation):
         "Rolling_Mean_20": rolling_validation[
             "Rolling_Mean_20"
         ].to_numpy()
-
     })
 
     if predictions.isna().any().any():
@@ -205,7 +227,23 @@ def build_predictions(train, validation):
             "Missing predictions detected. Check rolling windows and dates."
         )
 
-    return predictions, historical_mean
+    meta = {
+        "historical_mean_definition": "mean(Target) on Train only",
+        "historical_mean_value": historical_mean,
+        "historical_mean_legacy_definition": (
+            "mean(IWM_Return_Current) on Train only"
+        ),
+        "historical_mean_legacy_value": historical_mean_legacy,
+        "absolute_difference": abs(
+            historical_mean - historical_mean_legacy
+        ),
+        "archive": (
+            "results/ml/baselines/archive_mean_current_return/"
+        ),
+        "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+    }
+
+    return predictions, historical_mean, historical_mean_legacy, meta
 
 
 # ============================================================
@@ -219,6 +257,7 @@ def evaluate_predictions(predictions):
     models = [
         "Zero_Return",
         "Historical_Mean",
+        "Historical_Mean_Legacy_Current_Return",
         "Last_Return",
         "Rolling_Mean_5",
         "Rolling_Mean_20"
@@ -278,12 +317,28 @@ def main():
     print(f"[OK] Validation : {len(validation)} observations")
 
     # Build predictions
-    predictions, historical_mean = build_predictions(
+    (
+        predictions,
+        historical_mean,
+        historical_mean_legacy,
+        meta,
+    ) = build_predictions(
         train,
         validation
     )
 
-    print(f"\nHistorical Mean: {historical_mean:.8f}")
+    print(
+        f"\nHistorical Mean (canonical, mean Target): "
+        f"{historical_mean:.12f}"
+    )
+    print(
+        f"Historical Mean (legacy, mean Current):   "
+        f"{historical_mean_legacy:.12f}"
+    )
+    print(
+        f"|difference|: "
+        f"{abs(historical_mean - historical_mean_legacy):.12e}"
+    )
 
     # Evaluate models
     results = evaluate_predictions(predictions)
@@ -297,9 +352,16 @@ def main():
         OUTPUT_DIR / "baselines_validation_predictions.csv"
     )
 
+    metadata_path = (
+        OUTPUT_DIR / "historical_mean_definition.json"
+    )
+
     results.to_csv(comparison_path, index=False)
 
     predictions.to_csv(predictions_path, index=False)
+
+    with open(metadata_path, "w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=4)
 
     # Display results
     print("\n" + "=" * 70)
@@ -324,6 +386,11 @@ def main():
 
     print(f"[OK] {comparison_path}")
     print(f"[OK] {predictions_path}")
+    print(f"[OK] {metadata_path}")
+    print(
+        "[OK] Legacy archive: "
+        "results/ml/baselines/archive_mean_current_return/"
+    )
 
     print("\n[OK] Baseline evaluation completed successfully.")
 

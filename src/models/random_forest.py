@@ -3,14 +3,24 @@
 D05 - RANDOM FOREST REGRESSION
 B02 - IWM
 
+*** LEGACY / HISTORIQUE (D05 v1) ***
 - Uses original (unscaled) features
 - Trains on Train only
-- Selects hyperparameters using Validation MAE
+- Selects hyperparameters using Validation MAE (legacy protocol)
 - Does not load or use Test
+
+Do NOT use this script's main() to select models for D06.
+The frozen Optuna models live in models/optimized/.
+The Train-only extension API is build_model() at the bottom of this file.
+To force-run this legacy grid search:
+  ALLOW_LEGACY_D05=1 python -m src.models.random_forest
+  or: python -m src.models.random_forest --allow-legacy
 """
 
 from pathlib import Path
 import json
+import os
+import sys
 import time
 
 import joblib
@@ -19,6 +29,25 @@ import pandas as pd
 
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error
+
+LEGACY_GRID_SEARCH_ON_VALIDATION = True
+LEGACY_WARNING = (
+    "LEGACY D05 v1: Random Forest grid search selects hyperparameters "
+    "on Validation MAE. Do not use this script to choose models for D06. "
+    "Use models/optimized/random_forest.joblib from the Optuna pipeline "
+    "instead. Re-run only with ALLOW_LEGACY_D05=1 or --allow-legacy."
+)
+
+
+def _require_legacy_opt_in():
+    if (
+        os.environ.get("ALLOW_LEGACY_D05") == "1"
+        or "--allow-legacy" in sys.argv
+    ):
+        print("[WARNING]", LEGACY_WARNING)
+        return
+    print("[BLOCKED]", LEGACY_WARNING)
+    raise SystemExit(2)
 
 
 # ============================================================
@@ -319,6 +348,7 @@ def save_results(
 # ============================================================
 
 def main():
+    _require_legacy_opt_in()
 
     (
         X_train,
@@ -357,6 +387,33 @@ def main():
     print("Test dataset  : NOT USED")
 
     print("\n[SUCCES] Random Forest terminé.")
+
+
+# ============================================================
+# 7. D05 BENCHMARK EXTENSION (11 models + Optuna)
+# ============================================================
+# Used by src/benchmark_d05.py and src/optimization/. main() above is
+# unchanged.
+
+KEY = "random_forest"
+NAME = "Random Forest"
+FAMILY = "Machine Learning"
+DEFAULT_PARAMS = {
+    "n_estimators": 100,
+    "max_depth": None,
+    "min_samples_split": 2,
+    "min_samples_leaf": 1,
+    "max_features": 1.0,
+}
+HISTORICAL_PARAMS = {
+    "n_estimators": 200,
+    "max_depth": 3,
+    "min_samples_leaf": 5,
+}
+
+
+def build_model(params, seed=RANDOM_STATE):
+    return RandomForestRegressor(**params, random_state=seed, n_jobs=-1)
 
 
 if __name__ == "__main__":

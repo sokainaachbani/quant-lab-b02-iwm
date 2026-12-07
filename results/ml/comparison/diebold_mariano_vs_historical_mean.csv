@@ -1,0 +1,29 @@
+Model,Version,Reference,Loss,Observations,DM_Statistic,P_Value,Mean_Loss_Diff
+Linear Regression (OLS),Optimized,Historical Mean (baseline),Absolute error,501,3.230131539202452,0.0013187650368521014,0.000444632851380678
+Linear Regression (OLS),Optimized,Historical Mean (baseline),Squared error,501,3.6492468073292335,0.00029066067400762254,1.469081170143029e-05
+Ridge,Optimized,Historical Mean (baseline),Absolute error,501,0.5245017582367175,0.6001620456567193,1.3490067302701664e-06
+Ridge,Optimized,Historical Mean (baseline),Squared error,501,0.7245729425655287,0.46905297828437825,4.8026931914680306e-08
+Lasso,Optimized,Historical Mean (baseline),Absolute error,501,0.22736549721646335,0.8202324834047623,3.1303658418867225e-07
+Lasso,Optimized,Historical Mean (baseline),Squared error,501,0.44456272645719386,0.656828152809417,1.6510086972019082e-08
+Elastic Net,Optimized,Historical Mean (baseline),Absolute error,501,,,0.0
+Elastic Net,Optimized,Historical Mean (baseline),Squared error,501,,,0.0
+Decision Tree,Optimized,Historical Mean (baseline),Absolute error,501,1.2023546731494366,0.22979523662617815,0.00011853773634538676
+Decision Tree,Optimized,Historical Mean (baseline),Squared error,501,1.8334513256961882,0.06732976324663367,5.444122425859533e-06
+Random Forest,Optimized,Historical Mean (baseline),Absolute error,501,-1.4888425662080986,0.13715927211055998,-5.612790669379378e-05
+Random Forest,Optimized,Historical Mean (baseline),Squared error,501,-0.9229575495260864,0.35647448741964494,-8.41360159519552e-07
+Gradient Boosting,Optimized,Historical Mean (baseline),Absolute error,501,0.037150992378755174,0.9703794416258099,1.1326279823742507e-06
+Gradient Boosting,Optimized,Historical Mean (baseline),Squared error,501,0.8271948795962957,0.408521210240116,6.134955600390804e-07
+XGBoost,Optimized,Historical Mean (baseline),Absolute error,501,0.4770425571616934,0.6335402500093297,1.7684617291626884e-05
+XGBoost,Optimized,Historical Mean (baseline),Squared error,501,0.9752559807809339,0.3299048913266165,9.383743413630198e-07
+MLP,Optimized,Historical Mean (baseline),Absolute error,501,0.6303309254295479,0.5287660615560352,3.527220795770404e-05
+MLP,Optimized,Historical Mean (baseline),Squared error,501,1.3303805841948506,0.18399936010024734,1.9268208316447227e-06
+LSTM,Optimized,Historical Mean (baseline),Absolute error,501,-1.1870430810094892,0.23577428697076366,-3.6244460089735306e-05
+LSTM,Optimized,Historical Mean (baseline),Squared error,501,-0.31281749998504665,0.7545497497710288,-2.6107258175930764e-07
+GRU,Optimized,Historical Mean (baseline),Absolute error,501,-0.046971880801928254,0.9625543936512607,-1.7349029665181867e-06
+GRU,Optimized,Historical Mean (baseline),Squared error,501,0.3658196619462612,0.714654365674112,3.743398432850604e-07
+Ridge,Historical,Historical Mean (baseline),Absolute error,501,1.6691819388834632,0.09570728327014394,0.0001117815840121429
+Ridge,Historical,Historical Mean (baseline),Squared error,501,1.9774833981390465,0.04853575460206056,3.61161120736044e-06
+Random Forest,Historical,Historical Mean (baseline),Absolute error,501,0.4757027258896315,0.6344939422049948,1.6242627950111768e-05
+Random Forest,Historical,Historical Mean (baseline),Squared error,501,1.617894130026554,0.10631604574321483,1.4562847866354382e-06
+MLP,Historical,Historical Mean (baseline),Absolute error,501,-0.14792500742044726,0.8824615857413624,-1.1324937281164705e-05
+MLP,Historical,Historical Mean (baseline),Squared error,501,-0.17970867316992037,0.8574540886987632,-3.6505940034582445e-07
