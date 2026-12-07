@@ -3,15 +3,23 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-RISK_DIR = ROOT_DIR / "reports" / "risk"
+
+# ==================================================
+# 1. Charger les prévisions ARIMA-GARCH
+# ==================================================
+
+df = pd.read_csv(
+    "reports/risk/volatility_validation.csv"
+)
 
 
-# 1. Charger les prévisions de validation
-df = pd.read_csv(RISK_DIR / "volatility_validation.csv")
+# ==================================================
+# 2. Vérifier les données nécessaires
+# ==================================================
 
-# 2. Vérifier les données
 required_columns = [
+    "Actual_Return",
+    "ARIMA_Forecast",
     "Actual_Residual",
     "GARCH_Volatility_Forecast_Decimal"
 ]
@@ -24,37 +32,53 @@ if not np.isfinite(
 ).all():
     raise ValueError("Valeurs manquantes ou invalides.")
 
+if (df["GARCH_Volatility_Forecast_Decimal"] <= 0).any():
+    raise ValueError("Les volatilités prévues doivent être positives.")
+
+
+# ==================================================
 # 3. Construire les mesures de comparaison
-# Carré du résidu observé : proxy de variance réalisée
-realized_variance_proxy = (
-    df["Actual_Residual"].to_numpy(dtype=float) ** 2
+# ==================================================
+
+# Proxy de volatilité observée :
+# valeur absolue du résidu ARIMA
+realized_volatility_proxy = np.abs(
+    df["Actual_Residual"].to_numpy(dtype=float)
 )
 
-# Variance prévue par GARCH en rendement décimal au carré
+# Variance proxy observée
+realized_variance_proxy = realized_volatility_proxy ** 2
+
+# Volatilité prévue par GARCH en rendement décimal
 forecast_volatility = df[
     "GARCH_Volatility_Forecast_Decimal"
 ].to_numpy(dtype=float)
 
+# Variance prévue par GARCH
 forecast_variance = forecast_volatility ** 2
 
-# 4. Calculer les indicateurs
+
+# ==================================================
+# 4. Calculer les indicateurs d'évaluation
+# ==================================================
+
+# MAE
 mae_volatility = np.mean(
     np.abs(
-        forecast_volatility
-        - np.sqrt(realized_variance_proxy)
+        forecast_volatility - realized_volatility_proxy
     )
 )
 
+# RMSE
 rmse_volatility = np.sqrt(
     np.mean(
         (
-            forecast_volatility
-            - np.sqrt(realized_variance_proxy)
+            forecast_volatility - realized_volatility_proxy
         ) ** 2
     )
 )
 
-# QLIKE : évaluation de la prévision de variance
+# QLIKE
 epsilon = 1e-12
 
 qlike = np.mean(
@@ -63,13 +87,20 @@ qlike = np.mean(
     / (forecast_variance + epsilon)
 )
 
+# Corrélation entre volatilité prévue et proxy observé
 correlation = np.corrcoef(
     forecast_volatility,
-    np.sqrt(realized_variance_proxy)
+    realized_volatility_proxy
 )[0, 1]
 
+
+# ==================================================
 # 5. Enregistrer les résultats
+# ==================================================
+
 results = pd.DataFrame([{
+    "Mean_Model": "ARIMA(0,0,1)",
+    "Volatility_Model": "GARCH(1,1)",
     "Observations": len(df),
     "MAE_Volatility_Proxy": mae_volatility,
     "RMSE_Volatility_Proxy": rmse_volatility,
@@ -77,11 +108,23 @@ results = pd.DataFrame([{
     "Correlation_Volatility_Proxy": correlation
 }])
 
-RISK_DIR.mkdir(parents=True, exist_ok=True)
-output_path = RISK_DIR / "volatility_validation_metrics.csv"
+output_path = Path(
+    "reports/risk/volatility_validation_metrics.csv"
+)
+
+output_path.parent.mkdir(parents=True, exist_ok=True)
 
 results.to_csv(output_path, index=False)
 
-print("\n=== EVALUATION VOLATILITE - VALIDATION ===")
+
+# ==================================================
+# 6. Affichage
+# ==================================================
+
+print("\n==========================================")
+print("EVALUATION VOLATILITE ARIMA-GARCH")
+print("==========================================")
+
 print(results.to_string(index=False))
+
 print("\nFichier enregistré :", output_path)

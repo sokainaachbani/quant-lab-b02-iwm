@@ -1,2 +1,2 @@
-Observations,Ljung_Box_Statistic,Ljung_Box_p_value,Ljung_Box_Squared_Statistic,Ljung_Box_Squared_p_value,ARCH_LM_Statistic,ARCH_LM_p_value,Jarque_Bera_Statistic,Jarque_Bera_p_value
-1257,11.733447677733796,0.30329192376602016,5.778326538098691,0.8335306689938738,6.183764791753144,0.7995949833823596,90.5102857252106,2.2178959967530896e-20
+Mean_Model,Volatility_Model,Observations,Ljung_Box_Statistic,Ljung_Box_p_value,Ljung_Box_Squared_Statistic,Ljung_Box_Squared_p_value,ARCH_LM_Statistic,ARCH_LM_p_value,Jarque_Bera_Statistic,Jarque_Bera_p_value,Skewness,Kurtosis
+"ARIMA(0,0,1)","GARCH(1,1)",1257,9.526454173141836,0.4829727744767953,7.100836785334354,0.7158922902615787,7.41205269402799,0.6860555996870706,93.45816348649404,5.079461284597144e-21,-0.44490057618332823,3.996322229683457
