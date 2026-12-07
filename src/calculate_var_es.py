@@ -1,41 +1,37 @@
 
-import sys
-from pathlib import Path
 import numpy as np
 import pandas as pd
+from pathlib import Path
 from scipy.stats import t
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
-
-from src.models.sarima import fit_sarima
+from src.models.arima import fit_arima
 from src.models.garch import fit_garch
-
-DATA_DIR = ROOT_DIR / "data" / "processed" / "econometric_splits"
-RISK_DIR = ROOT_DIR / "reports" / "risk"
 
 
 # ==========================================
 # 1. Charger les données d'entraînement
 # ==========================================
 
-train = pd.read_csv(DATA_DIR / "train.csv")
+train = pd.read_csv(
+    "data/processed/econometric_splits/train.csv"
+)
 
 returns = train["IWM_Return"].to_numpy(dtype=float)
 
 
 # ==========================================
-# 2. Estimer SARIMA et GARCH sur train
+# 2. Estimer ARIMA et GARCH sur TRAIN
 # ==========================================
 
-sarima_model = fit_sarima(
+arima_model = fit_arima(
     returns,
-    order=(1, 0, 1),
-    seasonal_order=(1, 0, 1, 5)
+    order=(0, 0, 1)
 )
 
-residuals = np.asarray(sarima_model.resid, dtype=float)
+residuals = np.asarray(
+    arima_model.resid,
+    dtype=float
+)
 
 garch_model = fit_garch(
     residuals,
@@ -47,6 +43,11 @@ garch_model = fit_garch(
 # Degrés de liberté de Student-t
 nu = float(garch_model.params["nu"])
 
+if nu <= 2:
+    raise ValueError(
+        "Les degrés de liberté doivent être supérieurs à 2."
+    )
+
 print(f"Degrés de liberté Student-t : {nu:.4f}")
 
 
@@ -54,30 +55,39 @@ print(f"Degrés de liberté Student-t : {nu:.4f}")
 # 3. Charger les prévisions de validation
 # ==========================================
 
-df = pd.read_csv(RISK_DIR / "volatility_validation.csv")
+df = pd.read_csv(
+    "reports/risk/volatility_validation.csv"
+)
 
 required_columns = [
     "Date",
-    "SARIMA_Forecast",
+    "ARIMA_Forecast",
     "GARCH_Volatility_Forecast_Decimal"
 ]
 
 if not all(col in df.columns for col in required_columns):
     raise ValueError("Colonnes nécessaires manquantes.")
 
-if df[required_columns].isna().any().any():
-    raise ValueError("Valeurs manquantes dans les prévisions.")
+if not np.isfinite(
+    df[required_columns[["Date"] if False else 1:]].to_numpy(dtype=float)
+).all():
+    raise ValueError("Valeurs numériques manquantes ou invalides.")
 
 
 # ==========================================
 # 4. Préparer les paramètres
 # ==========================================
 
-mean_forecast = df["SARIMA_Forecast"].to_numpy(dtype=float)
+mean_forecast = df[
+    "ARIMA_Forecast"
+].to_numpy(dtype=float)
 
 sigma = df[
     "GARCH_Volatility_Forecast_Decimal"
 ].to_numpy(dtype=float)
+
+if (sigma <= 0).any():
+    raise ValueError("Les volatilités doivent être positives.")
 
 # Student-t standardisée pour avoir une variance égale à 1
 scale = np.sqrt((nu - 2) / nu)
@@ -86,6 +96,8 @@ scale = np.sqrt((nu - 2) / nu)
 # ==========================================
 # 5. Calculer VaR et ES
 # ==========================================
+
+portfolio_value = 100_000
 
 for confidence in [0.95, 0.99]:
 
@@ -96,7 +108,7 @@ for confidence in [0.95, 0.99]:
 
     quantile_standardized = scale * quantile_raw
 
-    # Quantile conditionnel moyen dans la queue gauche
+    # Espérance conditionnelle dans la queue gauche
     density_raw = t.pdf(quantile_raw, df=nu)
 
     expected_tail_raw = (
@@ -109,7 +121,7 @@ for confidence in [0.95, 0.99]:
         scale * expected_tail_raw
     )
 
-    # Quantile du rendement prévu
+    # Quantile conditionnel du rendement
     return_quantile = (
         mean_forecast
         + sigma * quantile_standardized
@@ -124,9 +136,6 @@ for confidence in [0.95, 0.99]:
     # VaR et ES exprimées comme pertes positives
     var_loss = -return_quantile
     es_loss = -expected_tail_return
-
-    # Pour un portefeuille de 100 000 USD
-    portfolio_value = 100_000
 
     df[f"VaR_{int(confidence * 100)}_Return"] = var_loss
     df[f"ES_{int(confidence * 100)}_Return"] = es_loss
@@ -144,12 +153,24 @@ for confidence in [0.95, 0.99]:
 # 6. Enregistrer les résultats
 # ==========================================
 
-RISK_DIR.mkdir(parents=True, exist_ok=True)
-output_path = RISK_DIR / "var_es_validation.csv"
+output_path = Path(
+    "reports/risk/var_es_validation.csv"
+)
+
+output_path.parent.mkdir(parents=True, exist_ok=True)
 
 df.to_csv(output_path, index=False)
 
-print("\n=== VaR ET ES - VALIDATION ===")
+
+# ==========================================
+# 7. Afficher les résultats
+# ==========================================
+
+print("\n====================================")
+print("VaR ET ES - ARIMA-GARCH(1,1)")
+print("====================================")
+
+print("\nPremières observations :")
 
 print(
     df[
@@ -162,7 +183,9 @@ print(
             "VaR_99_USD",
             "ES_99_USD"
         ]
-    ].head()
+    ].head().to_string(index=False)
 )
 
+print(f"\nNombre d'observations : {len(df)}")
+print(f"Valeur du portefeuille : {portfolio_value} USD")
 print(f"\nFichier enregistré : {output_path}")

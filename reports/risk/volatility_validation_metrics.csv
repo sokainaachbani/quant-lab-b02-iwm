@@ -1,2 +1,2 @@
-Observations,MAE_Volatility_Proxy,RMSE_Volatility_Proxy,QLIKE,Correlation_Volatility_Proxy
-502,0.0072666710275198585,0.009075874138745192,-7.633036468280305,0.11538878602964275
+Mean_Model,Volatility_Model,Observations,MAE_Volatility_Proxy,RMSE_Volatility_Proxy,QLIKE,Correlation_Volatility_Proxy
+"ARIMA(0,0,1)","GARCH(1,1)",502,0.007253533461500455,0.009058439121565072,-7.654019377260046,0.10358945668314153

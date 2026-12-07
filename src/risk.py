@@ -2,7 +2,6 @@
 import numpy as np
 import pandas as pd
 
-from scipy.stats import chi2
 from statsmodels.stats.diagnostic import het_arch
 
 
@@ -37,12 +36,18 @@ def test_arch_effects(residuals, lags=10):
     return result
 
 
-def save_arch_comparison(sarima_result, sarimax_result, output_path):
+def save_arch_comparison(
+    arima_result,
+    sarima_result,
+    sarimax_result,
+    output_path
+):
     """
-    Enregistre la comparaison ARCH-LM de SARIMA et SARIMAX.
+    Enregistre la comparaison ARCH-LM des trois modèles.
     """
 
     comparison = pd.DataFrame([
+        {"Model": "ARIMA(0,0,1)", **arima_result},
         {"Model": "SARIMA", **sarima_result},
         {"Model": "SARIMAX", **sarimax_result}
     ])

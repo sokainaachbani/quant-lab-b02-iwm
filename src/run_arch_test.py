@@ -1,28 +1,35 @@
 
-import sys
-from pathlib import Path
 import pandas as pd
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
-
+from src.models.arima import fit_arima
 from src.models.sarima import fit_sarima
 from src.models.sarimax import fit_sarimax
-from src.risk import test_arch_effects, save_arch_comparison
 
-DATA_DIR = ROOT_DIR / "data" / "processed" / "econometric_splits"
-RISK_DIR = ROOT_DIR / "reports" / "risk"
-RISK_DIR.mkdir(parents=True, exist_ok=True)
+from src.risk import test_arch_effects, save_arch_comparison
 
 
 # 1. Charger les données d'entraînement
-df = pd.read_csv(DATA_DIR / "train.csv")
+df = pd.read_csv(
+    "data/processed/econometric_splits/train.csv"
+)
 
 y = df["IWM_Return"].to_numpy(dtype=float)
 x = df[["SPY_Return_lag1"]].to_numpy(dtype=float)
 
-# 2. Estimer le modèle SARIMA
+
+# 2. Estimer ARIMA(0,0,1)
+arima_model = fit_arima(
+    y,
+    order=(0, 0, 1)
+)
+
+arima_result = test_arch_effects(
+    arima_model.resid,
+    lags=10
+)
+
+
+# 3. Estimer SARIMA
 sarima_model = fit_sarima(
     y,
     order=(1, 0, 1),
@@ -34,7 +41,8 @@ sarima_result = test_arch_effects(
     lags=10
 )
 
-# 3. Estimer le modèle SARIMAX
+
+# 4. Estimer SARIMAX
 sarimax_model = fit_sarimax(
     y,
     x,
@@ -47,16 +55,18 @@ sarimax_result = test_arch_effects(
     lags=10
 )
 
-# 4. Enregistrer la comparaison
-output_path = RISK_DIR / "arch_lm_comparison.csv"
+
+# 5. Enregistrer la comparaison
 comparison = save_arch_comparison(
+    arima_result,
     sarima_result,
     sarimax_result,
-    output_path
+    "reports/risk/arch_lm_comparison.csv"
 )
 
-# 5. Afficher les résultats
+
+# 6. Afficher les résultats
 print("\n=== COMPARAISON ARCH-LM ===")
 print(comparison.to_string(index=False))
 
-print(f"\nFichier enregistré : {output_path}")
+print("\nFichier enregistré : reports/risk/arch_lm_comparison.csv")
