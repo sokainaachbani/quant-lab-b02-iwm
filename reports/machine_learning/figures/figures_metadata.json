@@ -1,0 +1,16 @@
+{
+  "figures": [
+    "01_mae_comparison_validation.png",
+    "02_directional_accuracy_validation.png",
+    "03_optuna_best_mae_evolution.png",
+    "04_regime_mae_validation.png",
+    "05_mae_vs_position_changes.png"
+  ],
+  "source_csvs": [
+    "results/ml/comparison/ranking_validation.csv",
+    "results/ml/comparison/regime_analysis_validation.csv",
+    "results/optimization/all_trials.csv"
+  ],
+  "period": "Validation only",
+  "test_loaded": false
+}
