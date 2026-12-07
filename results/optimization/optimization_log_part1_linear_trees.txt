@@ -1,0 +1,255 @@
+﻿======================================================================
+D05 - OPTUNA OPTIMIZATION | B02 - IWM
+======================================================================
+[OK] Train : 1237 obs | 2018-02-01 -> 2022-12-29
+[OK] Validation et Test : NON chargés
+[OK] Stockage : sqlite:///C:/Users/merye/Desktop/projet-trading/quant-lab-b02-iwm/results/optimization/optuna_studies.db
+[OK] Essais par étude : 30
+
+[Ridge] 0 essais existants -> 30 essais à exécuter
+  [d05_ridge] trial 00 COMPLETE MAE=0.013285 best=0.013285 (0.4s) {'alpha': 0.9915644566638395}
+  [d05_ridge] trial 01 COMPLETE MAE=0.012558 best=0.012558 (0.2s) {'alpha': 40338.0083260039}
+  [d05_ridge] trial 02 COMPLETE MAE=0.012687 best=0.012558 (0.2s) {'alpha': 717.7141927992017}
+  [d05_ridge] trial 03 COMPLETE MAE=0.012905 best=0.012558 (0.3s) {'alpha': 61.55564318973023}
+  [d05_ridge] trial 04 COMPLETE MAE=0.013341 best=0.012558 (0.6s) {'alpha': 0.017707168643537833}
+  [d05_ridge] trial 05 COMPLETE MAE=0.013341 best=0.012558 (0.3s) {'alpha': 0.017699302940633346}
+  [d05_ridge] trial 06 COMPLETE MAE=0.013342 best=0.012558 (0.3s) {'alpha': 0.0029152036385288304}
+  [d05_ridge] trial 07 COMPLETE MAE=0.012566 best=0.012558 (0.4s) {'alpha': 8499.808989183013}
+  [d05_ridge] trial 08 COMPLETE MAE=0.012900 best=0.012558 (0.4s) {'alpha': 64.40507553993716}
+  [d05_ridge] trial 09 COMPLETE MAE=0.012723 best=0.012558 (0.3s) {'alpha': 461.93473743773814}
+  [d05_ridge] trial 10 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 57894.2851617076}
+  [d05_ridge] trial 11 COMPLETE MAE=0.012558 best=0.012557 (0.3s) {'alpha': 46839.57193192813}
+  [d05_ridge] trial 12 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 69639.67154754307}
+  [d05_ridge] trial 13 COMPLETE MAE=0.012581 best=0.012557 (0.3s) {'alpha': 3967.3898751556712}
+  [d05_ridge] trial 14 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 84253.36418555632}
+  [d05_ridge] trial 15 COMPLETE MAE=0.012592 best=0.012557 (0.3s) {'alpha': 3002.481730245085}
+  [d05_ridge] trial 16 COMPLETE MAE=0.012557 best=0.012557 (0.2s) {'alpha': 80091.05123658295}
+  [d05_ridge] trial 17 COMPLETE MAE=0.012894 best=0.012557 (0.3s) {'alpha': 67.69267015694004}
+  [d05_ridge] trial 18 COMPLETE MAE=0.012689 best=0.012557 (0.3s) {'alpha': 708.0911148558682}
+  [d05_ridge] trial 19 COMPLETE MAE=0.012568 best=0.012557 (0.5s) {'alpha': 7565.514787452682}
+  [d05_ridge] trial 20 COMPLETE MAE=0.013212 best=0.012557 (0.2s) {'alpha': 3.1163534736919893}
+  [d05_ridge] trial 21 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 62869.54766263653}
+  [d05_ridge] trial 22 COMPLETE MAE=0.012561 best=0.012557 (0.3s) {'alpha': 15011.289052097454}
+  [d05_ridge] trial 23 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 93481.80720706693}
+  [d05_ridge] trial 24 COMPLETE MAE=0.012618 best=0.012557 (0.3s) {'alpha': 1840.8557125142584}
+  [d05_ridge] trial 25 COMPLETE MAE=0.012560 best=0.012557 (0.3s) {'alpha': 15775.790830059937}
+  [d05_ridge] trial 26 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 93144.38620310518}
+  [d05_ridge] trial 27 COMPLETE MAE=0.012563 best=0.012557 (0.3s) {'alpha': 11724.870403324725}
+  [d05_ridge] trial 28 COMPLETE MAE=0.012783 best=0.012557 (0.3s) {'alpha': 221.75193616087444}
+  [d05_ridge] trial 29 COMPLETE MAE=0.013124 best=0.012557 (0.3s) {'alpha': 8.134610257698391}
+[DONE] Ridge en 16.6s
+
+[Lasso] 0 essais existants -> 30 essais à exécuter
+  [d05_lasso] trial 00 COMPLETE MAE=0.012584 best=0.012584 (0.3s) {'alpha': 0.0017670169402947942}
+  [d05_lasso] trial 01 COMPLETE MAE=0.012557 best=0.012557 (0.2s) {'alpha': 5.061576888752303}
+  [d05_lasso] trial 02 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 0.24658329458549094}
+  [d05_lasso] trial 03 COMPLETE MAE=0.012557 best=0.012557 (0.2s) {'alpha': 0.039079671568228794}
+  [d05_lasso] trial 04 COMPLETE MAE=0.013072 best=0.012557 (0.2s) {'alpha': 8.632008168602535e-05}
+  [d05_lasso] trial 05 COMPLETE MAE=0.013072 best=0.012557 (0.2s) {'alpha': 8.629132190071849e-05}
+  [d05_lasso] trial 06 COMPLETE MAE=0.013210 best=0.012557 (0.2s) {'alpha': 2.231010801867923e-05}
+  [d05_lasso] trial 07 COMPLETE MAE=0.012557 best=0.012557 (0.2s) {'alpha': 1.574189004745663}
+  [d05_lasso] trial 08 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 0.040428727350273294}
+  [d05_lasso] trial 09 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 0.1771884735480681}
+  [d05_lasso] trial 10 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 6.637075713450512}
+  [d05_lasso] trial 11 COMPLETE MAE=0.012557 best=0.012557 (0.2s) {'alpha': 0.7153293939051252}
+  [d05_lasso] trial 12 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 7.488122652230466}
+  [d05_lasso] trial 13 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 0.005353972807798631}
+  [d05_lasso] trial 14 COMPLETE MAE=0.012557 best=0.012557 (0.4s) {'alpha': 0.4084205692926676}
+  [d05_lasso] trial 15 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 0.05064306372884655}
+  [d05_lasso] trial 16 COMPLETE MAE=0.012557 best=0.012557 (0.2s) {'alpha': 2.1555185438491797}
+  [d05_lasso] trial 17 COMPLETE MAE=0.012551 best=0.012551 (0.3s) {'alpha': 0.0024437904324257527}
+  [d05_lasso] trial 18 COMPLETE MAE=0.012660 best=0.012551 (0.3s) {'alpha': 0.001020401427126338}
+  [d05_lasso] trial 19 COMPLETE MAE=0.012557 best=0.012551 (0.3s) {'alpha': 0.008251769760478455}
+  [d05_lasso] trial 20 COMPLETE MAE=0.012724 best=0.012551 (0.3s) {'alpha': 0.0004836884594077448}
+  [d05_lasso] trial 21 COMPLETE MAE=0.012557 best=0.012551 (0.3s) {'alpha': 0.1576369975180545}
+  [d05_lasso] trial 22 COMPLETE MAE=0.012557 best=0.012551 (0.3s) {'alpha': 2.4812205456205714}
+  [d05_lasso] trial 23 COMPLETE MAE=0.012557 best=0.012551 (0.3s) {'alpha': 0.00564066409894038}
+  [d05_lasso] trial 24 COMPLETE MAE=0.012557 best=0.012551 (0.3s) {'alpha': 0.1689341534965508}
+  [d05_lasso] trial 25 COMPLETE MAE=0.012557 best=0.012551 (0.3s) {'alpha': 0.708804820908818}
+  [d05_lasso] trial 26 COMPLETE MAE=0.012557 best=0.012551 (0.3s) {'alpha': 0.011428071627741445}
+  [d05_lasso] trial 27 COMPLETE MAE=0.012557 best=0.012551 (0.3s) {'alpha': 9.622180039643121}
+  [d05_lasso] trial 28 COMPLETE MAE=0.012838 best=0.012551 (0.2s) {'alpha': 0.00029273415214257605}
+  [d05_lasso] trial 29 COMPLETE MAE=0.012564 best=0.012551 (0.3s) {'alpha': 0.0021162414884556206}
+[DONE] Lasso en 13.2s
+
+[Elastic Net] 0 essais existants -> 30 essais à exécuter
+  [d05_elastic_net] trial 00 COMPLETE MAE=0.012598 best=0.012598 (0.3s) {'alpha': 0.0017670169402947942, 'l1_ratio': 0.9056428757689245}
+  [d05_elastic_net] trial 01 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 0.24658329458549094, 'l1_ratio': 0.588792635777333}
+  [d05_elastic_net] trial 02 COMPLETE MAE=0.013239 best=0.012557 (0.4s) {'alpha': 8.632008168602535e-05, 'l1_ratio': 0.19039506830258235}
+  [d05_elastic_net] trial 03 COMPLETE MAE=0.013229 best=0.012557 (0.3s) {'alpha': 2.231010801867923e-05, 'l1_ratio': 0.8295585311974416}
+  [d05_elastic_net] trial 04 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 0.040428727350273294, 'l1_ratio': 0.6872653200164409}
+  [d05_elastic_net] trial 05 COMPLETE MAE=0.013263 best=0.012557 (0.3s) {'alpha': 1.3289448722869181e-05, 'l1_ratio': 0.9229188669457948}
+  [d05_elastic_net] trial 06 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 0.9877700294007907, 'l1_ratio': 0.24110519961044852}
+  [d05_elastic_net] trial 07 COMPLETE MAE=0.013188 best=0.012557 (0.4s) {'alpha': 0.00012329623163659834, 'l1_ratio': 0.21506405886809044}
+  [d05_elastic_net] trial 08 COMPLETE MAE=0.012791 best=0.012557 (0.3s) {'alpha': 0.0006690421166498799, 'l1_ratio': 0.522280788469014}
+  [d05_elastic_net] trial 09 COMPLETE MAE=0.012641 best=0.012557 (0.2s) {'alpha': 0.0039054412752107894, 'l1_ratio': 0.3121062261782377}
+  [d05_elastic_net] trial 10 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 0.14645171607559143, 'l1_ratio': 0.9370214841633662}
+  [d05_elastic_net] trial 11 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 0.3699612869022564, 'l1_ratio': 0.5368546521113368}
+  [d05_elastic_net] trial 12 COMPLETE MAE=0.012557 best=0.012557 (0.5s) {'alpha': 0.0515753103917996, 'l1_ratio': 0.7492729085098443}
+  [d05_elastic_net] trial 13 COMPLETE MAE=0.012557 best=0.012557 (0.3s) {'alpha': 5.045750789357108, 'l1_ratio': 0.7098785099640686}
+  [d05_elastic_net] trial 14 COMPLETE MAE=0.012557 best=0.012557 (0.6s) {'alpha': 0.019213522209408727, 'l1_ratio': 0.41218260165664866}
+  [d05_elastic_net] trial 15 COMPLETE MAE=0.012544 best=0.012544 (0.5s) {'alpha': 0.003897195676626485, 'l1_ratio': 0.7535036687011205}
+  [d05_elastic_net] trial 16 COMPLETE MAE=0.012557 best=0.012544 (0.3s) {'alpha': 6.914765149956994, 'l1_ratio': 0.4698260944535252}
+  [d05_elastic_net] trial 17 COMPLETE MAE=0.012557 best=0.012544 (0.3s) {'alpha': 2.0395521413393176, 'l1_ratio': 0.8751913103887365}
+  [d05_elastic_net] trial 18 COMPLETE MAE=0.012719 best=0.012544 (0.3s) {'alpha': 0.0007048078603088584, 'l1_ratio': 0.7126826680391377}
+  [d05_elastic_net] trial 19 COMPLETE MAE=0.012557 best=0.012544 (0.3s) {'alpha': 0.006224238469823476, 'l1_ratio': 0.736822113158407}
+  [d05_elastic_net] trial 20 COMPLETE MAE=0.013049 best=0.012544 (0.3s) {'alpha': 0.0002756763429032486, 'l1_ratio': 0.36305324967902275}
+  [d05_elastic_net] trial 21 COMPLETE MAE=0.012557 best=0.012544 (0.3s) {'alpha': 0.015905467555945827, 'l1_ratio': 0.5717235779672722}
+  [d05_elastic_net] trial 22 COMPLETE MAE=0.012557 best=0.012544 (0.3s) {'alpha': 0.9813924929510275, 'l1_ratio': 0.6657116620553776}
+  [d05_elastic_net] trial 23 COMPLETE MAE=0.012557 best=0.012544 (0.3s) {'alpha': 0.3288709624036204, 'l1_ratio': 0.42547053009459523}
+  [d05_elastic_net] trial 24 COMPLETE MAE=0.012557 best=0.012544 (0.3s) {'alpha': 0.13715751458761125, 'l1_ratio': 0.6104239800691731}
+  [d05_elastic_net] trial 25 COMPLETE MAE=0.012557 best=0.012544 (0.3s) {'alpha': 0.13666185362296962, 'l1_ratio': 0.1277320296373436}
+  [d05_elastic_net] trial 26 COMPLETE MAE=0.012557 best=0.012544 (0.4s) {'alpha': 0.03337547926503395, 'l1_ratio': 0.8248178653453497}
+  [d05_elastic_net] trial 27 COMPLETE MAE=0.012677 best=0.012544 (0.3s) {'alpha': 0.0009292596022000303, 'l1_ratio': 0.7966326324461244}
+  [d05_elastic_net] trial 28 COMPLETE MAE=0.012557 best=0.012544 (0.3s) {'alpha': 0.18701085392081657, 'l1_ratio': 0.8298236315130012}
+  [d05_elastic_net] trial 29 COMPLETE MAE=0.012557 best=0.012544 (0.3s) {'alpha': 0.02282336290671556, 'l1_ratio': 0.918918929109159}
+[DONE] Elastic Net en 15.5s
+
+[Decision Tree] 0 essais existants -> 30 essais à exécuter
+  [d05_decision_tree] trial 00 COMPLETE MAE=0.013097 best=0.013097 (0.3s) {'max_depth': 6, 'min_samples_split': 96, 'min_samples_leaf': 24, 'max_features': 0.6789267873576292}
+  [d05_decision_tree] trial 01 COMPLETE MAE=0.013005 best=0.013005 (0.3s) {'max_depth': 3, 'min_samples_split': 17, 'min_samples_leaf': 1, 'max_features': 0.8929409166199482}
+  [d05_decision_tree] trial 02 COMPLETE MAE=0.013511 best=0.013005 (0.3s) {'max_depth': 8, 'min_samples_split': 72, 'min_samples_leaf': 1, 'max_features': 0.9759278817295955}
+  [d05_decision_tree] trial 03 COMPLETE MAE=0.013824 best=0.013005 (0.3s) {'max_depth': 11, 'min_samples_split': 23, 'min_samples_leaf': 1, 'max_features': 0.34672360788274703}
+  [d05_decision_tree] trial 04 COMPLETE MAE=0.013227 best=0.013005 (0.3s) {'max_depth': 5, 'min_samples_split': 53, 'min_samples_leaf': 5, 'max_features': 0.43298331215843355}
+  [d05_decision_tree] trial 05 COMPLETE MAE=0.013783 best=0.013005 (0.3s) {'max_depth': 8, 'min_samples_split': 15, 'min_samples_leaf': 2, 'max_features': 0.4930894746349534}
+  [d05_decision_tree] trial 06 COMPLETE MAE=0.013274 best=0.013005 (0.3s) {'max_depth': 7, 'min_samples_split': 79, 'min_samples_leaf': 1, 'max_features': 0.6113875507308892}
+  [d05_decision_tree] trial 07 COMPLETE MAE=0.013625 best=0.013005 (0.3s) {'max_depth': 8, 'min_samples_split': 6, 'min_samples_leaf': 13, 'max_features': 0.33641929894983325}
+  [d05_decision_tree] trial 08 COMPLETE MAE=0.012717 best=0.012717 (0.3s) {'max_depth': 2, 'min_samples_split': 95, 'min_samples_leaf': 84, 'max_features': 0.846717878493169}
+  [d05_decision_tree] trial 09 COMPLETE MAE=0.013184 best=0.012717 (0.3s) {'max_depth': 5, 'min_samples_split': 11, 'min_samples_leaf': 19, 'max_features': 0.5521219949916811}
+  [d05_decision_tree] trial 10 COMPLETE MAE=0.012963 best=0.012717 (0.3s) {'max_depth': 11, 'min_samples_split': 90, 'min_samples_leaf': 27, 'max_features': 0.8590856366322811}
+  [d05_decision_tree] trial 11 COMPLETE MAE=0.012617 best=0.012617 (0.3s) {'max_depth': 2, 'min_samples_split': 88, 'min_samples_leaf': 60, 'max_features': 0.7954539672640063}
+  [d05_decision_tree] trial 12 COMPLETE MAE=0.012700 best=0.012617 (0.3s) {'max_depth': 2, 'min_samples_split': 87, 'min_samples_leaf': 64, 'max_features': 0.7129291270723388}
+  [d05_decision_tree] trial 13 COMPLETE MAE=0.012775 best=0.012617 (0.3s) {'max_depth': 3, 'min_samples_split': 67, 'min_samples_leaf': 24, 'max_features': 0.8307048248328719}
+  [d05_decision_tree] trial 14 COMPLETE MAE=0.012886 best=0.012617 (0.3s) {'max_depth': 4, 'min_samples_split': 59, 'min_samples_leaf': 82, 'max_features': 0.7499232904173029}
+  [d05_decision_tree] trial 15 COMPLETE MAE=0.012837 best=0.012617 (0.3s) {'max_depth': 2, 'min_samples_split': 93, 'min_samples_leaf': 34, 'max_features': 0.5958744362474915}
+  [d05_decision_tree] trial 16 COMPLETE MAE=0.012729 best=0.012617 (0.3s) {'max_depth': 3, 'min_samples_split': 97, 'min_samples_leaf': 11, 'max_features': 0.8523582349697345}
+  [d05_decision_tree] trial 17 COMPLETE MAE=0.012862 best=0.012617 (0.4s) {'max_depth': 7, 'min_samples_split': 80, 'min_samples_leaf': 90, 'max_features': 0.6467026196558352}
+  [d05_decision_tree] trial 18 COMPLETE MAE=0.012672 best=0.012617 (0.4s) {'max_depth': 3, 'min_samples_split': 84, 'min_samples_leaf': 53, 'max_features': 0.9849111722354952}
+  [d05_decision_tree] trial 19 COMPLETE MAE=0.012888 best=0.012617 (0.4s) {'max_depth': 6, 'min_samples_split': 82, 'min_samples_leaf': 74, 'max_features': 0.9143880281966157}
+  [d05_decision_tree] trial 20 COMPLETE MAE=0.013020 best=0.012617 (0.3s) {'max_depth': 6, 'min_samples_split': 74, 'min_samples_leaf': 24, 'max_features': 0.8222875622069066}
+  [d05_decision_tree] trial 21 COMPLETE MAE=0.012877 best=0.012617 (0.3s) {'max_depth': 2, 'min_samples_split': 81, 'min_samples_leaf': 23, 'max_features': 0.7027775710322686}
+  [d05_decision_tree] trial 22 COMPLETE MAE=0.012775 best=0.012617 (0.3s) {'max_depth': 4, 'min_samples_split': 81, 'min_samples_leaf': 11, 'max_features': 0.9654396529394254}
+  [d05_decision_tree] trial 23 COMPLETE MAE=0.012754 best=0.012617 (0.4s) {'max_depth': 2, 'min_samples_split': 100, 'min_samples_leaf': 40, 'max_features': 0.9985158528313667}
+  [d05_decision_tree] trial 24 COMPLETE MAE=0.012860 best=0.012617 (0.2s) {'max_depth': 2, 'min_samples_split': 90, 'min_samples_leaf': 37, 'max_features': 0.35690078165556666}
+  [d05_decision_tree] trial 25 COMPLETE MAE=0.012754 best=0.012617 (0.3s) {'max_depth': 2, 'min_samples_split': 74, 'min_samples_leaf': 41, 'max_features': 0.9538334720793709}
+  [d05_decision_tree] trial 26 COMPLETE MAE=0.012788 best=0.012617 (0.3s) {'max_depth': 3, 'min_samples_split': 75, 'min_samples_leaf': 10, 'max_features': 0.7607368663107974}
+  [d05_decision_tree] trial 27 COMPLETE MAE=0.012881 best=0.012617 (0.3s) {'max_depth': 4, 'min_samples_split': 71, 'min_samples_leaf': 78, 'max_features': 0.9474338862284802}
+  [d05_decision_tree] trial 28 COMPLETE MAE=0.012621 best=0.012617 (0.4s) {'max_depth': 3, 'min_samples_split': 89, 'min_samples_leaf': 100, 'max_features': 0.549979618606514}
+  [d05_decision_tree] trial 29 COMPLETE MAE=0.012882 best=0.012617 (0.3s) {'max_depth': 4, 'min_samples_split': 96, 'min_samples_leaf': 52, 'max_features': 0.8224577762047045}
+[DONE] Decision Tree en 14.3s
+
+[Random Forest] 0 essais existants -> 30 essais à exécuter
+  [d05_random_forest] trial 00 COMPLETE MAE=0.012601 best=0.012601 (3.3s) {'n_estimators': 250, 'max_depth': 12, 'min_samples_split': 74, 'min_samples_leaf': 12, 'max_features': 0.3248149123539492}
+  [d05_random_forest] trial 01 COMPLETE MAE=0.012562 best=0.012562 (2.3s) {'n_estimators': 150, 'max_depth': 2, 'min_samples_split': 87, 'min_samples_leaf': 12, 'max_features': 0.7664580622368364}
+  [d05_random_forest] trial 02 COMPLETE MAE=0.012709 best=0.012562 (1.8s) {'n_estimators': 100, 'max_depth': 12, 'min_samples_split': 84, 'min_samples_leaf': 2, 'max_features': 0.3454599737656805}
+  [d05_random_forest] trial 03 COMPLETE MAE=0.012621 best=0.012562 (1.9s) {'n_estimators': 150, 'max_depth': 5, 'min_samples_split': 53, 'min_samples_leaf': 5, 'max_features': 0.43298331215843355}
+  [d05_random_forest] trial 04 COMPLETE MAE=0.012630 best=0.012562 (3.9s) {'n_estimators': 350, 'max_depth': 3, 'min_samples_split': 30, 'min_samples_leaf': 3, 'max_features': 0.5648559873736287}
+  [d05_random_forest] trial 05 COMPLETE MAE=0.012588 best=0.012562 (4.4s) {'n_estimators': 450, 'max_depth': 4, 'min_samples_split': 52, 'min_samples_leaf': 12, 'max_features': 0.2371603301759982}
+  [d05_random_forest] trial 06 COMPLETE MAE=0.012573 best=0.012562 (3.8s) {'n_estimators': 350, 'max_depth': 3, 'min_samples_split': 8, 'min_samples_leaf': 77, 'max_features': 0.9725056264596474}
+  [d05_random_forest] trial 07 COMPLETE MAE=0.012607 best=0.012562 (5.1s) {'n_estimators': 450, 'max_depth': 5, 'min_samples_split': 11, 'min_samples_leaf': 19, 'max_features': 0.5521219949916811}
+  [d05_random_forest] trial 08 COMPLETE MAE=0.012573 best=0.012562 (2.1s) {'n_estimators': 150, 'max_depth': 7, 'min_samples_split': 5, 'min_samples_leaf': 62, 'max_features': 0.40702398528001354}
+  [d05_random_forest] trial 09 COMPLETE MAE=0.012591 best=0.012562 (4.0s) {'n_estimators': 350, 'max_depth': 5, 'min_samples_split': 53, 'min_samples_leaf': 9, 'max_features': 0.3478835644204217}
+  [d05_random_forest] trial 10 COMPLETE MAE=0.012584 best=0.012562 (3.3s) {'n_estimators': 250, 'max_depth': 4, 'min_samples_split': 91, 'min_samples_leaf': 30, 'max_features': 0.8315838098727907}
+  [d05_random_forest] trial 11 COMPLETE MAE=0.012632 best=0.012562 (1.6s) {'n_estimators': 100, 'max_depth': 8, 'min_samples_split': 9, 'min_samples_leaf': 49, 'max_features': 0.6434204883627315}
+  [d05_random_forest] trial 12 COMPLETE MAE=0.012548 best=0.012548 (2.0s) {'n_estimators': 150, 'max_depth': 6, 'min_samples_split': 44, 'min_samples_leaf': 62, 'max_features': 0.24837807608064774}
+  [d05_random_forest] trial 13 COMPLETE MAE=0.012570 best=0.012548 (2.0s) {'n_estimators': 150, 'max_depth': 2, 'min_samples_split': 49, 'min_samples_leaf': 66, 'max_features': 0.660074362348016}
+  [d05_random_forest] trial 14 COMPLETE MAE=0.012608 best=0.012548 (1.6s) {'n_estimators': 100, 'max_depth': 6, 'min_samples_split': 76, 'min_samples_leaf': 13, 'max_features': 0.5202177803584138}
+  [d05_random_forest] trial 15 COMPLETE MAE=0.012557 best=0.012548 (1.3s) {'n_estimators': 100, 'max_depth': 2, 'min_samples_split': 55, 'min_samples_leaf': 14, 'max_features': 0.7971744819386557}
+  [d05_random_forest] trial 16 COMPLETE MAE=0.012557 best=0.012548 (2.1s) {'n_estimators': 150, 'max_depth': 2, 'min_samples_split': 55, 'min_samples_leaf': 8, 'max_features': 0.8592504546044428}
+  [d05_random_forest] trial 17 COMPLETE MAE=0.012589 best=0.012548 (2.9s) {'n_estimators': 250, 'max_depth': 3, 'min_samples_split': 39, 'min_samples_leaf': 16, 'max_features': 0.5189401350407602}
+  [d05_random_forest] trial 18 COMPLETE MAE=0.012556 best=0.012548 (1.8s) {'n_estimators': 150, 'max_depth': 5, 'min_samples_split': 31, 'min_samples_leaf': 67, 'max_features': 0.3059382729812472}
+  [d05_random_forest] trial 19 COMPLETE MAE=0.012572 best=0.012548 (1.3s) {'n_estimators': 100, 'max_depth': 7, 'min_samples_split': 47, 'min_samples_leaf': 77, 'max_features': 0.41321216550489986}
+  [d05_random_forest] trial 20 COMPLETE MAE=0.012573 best=0.012548 (2.1s) {'n_estimators': 200, 'max_depth': 2, 'min_samples_split': 18, 'min_samples_leaf': 44, 'max_features': 0.3953182331839435}
+  [d05_random_forest] trial 21 COMPLETE MAE=0.012593 best=0.012548 (1.6s) {'n_estimators': 100, 'max_depth': 5, 'min_samples_split': 33, 'min_samples_leaf': 29, 'max_features': 0.8030221436871171}
+  [d05_random_forest] trial 22 COMPLETE MAE=0.012608 best=0.012548 (1.3s) {'n_estimators': 100, 'max_depth': 6, 'min_samples_split': 41, 'min_samples_leaf': 32, 'max_features': 0.21072487652652216}
+  [d05_random_forest] trial 23 COMPLETE MAE=0.012568 best=0.012548 (2.4s) {'n_estimators': 200, 'max_depth': 6, 'min_samples_split': 25, 'min_samples_leaf': 69, 'max_features': 0.6822181731355891}
+  [d05_random_forest] trial 24 COMPLETE MAE=0.012583 best=0.012548 (1.9s) {'n_estimators': 150, 'max_depth': 7, 'min_samples_split': 68, 'min_samples_leaf': 54, 'max_features': 0.333476069029728}
+  [d05_random_forest] trial 25 COMPLETE MAE=0.012546 best=0.012546 (1.6s) {'n_estimators': 150, 'max_depth': 6, 'min_samples_split': 55, 'min_samples_leaf': 99, 'max_features': 0.22861730189817397}
+  [d05_random_forest] trial 26 COMPLETE MAE=0.012565 best=0.012546 (2.7s) {'n_estimators': 250, 'max_depth': 6, 'min_samples_split': 38, 'min_samples_leaf': 78, 'max_features': 0.2236493129015215}
+  [d05_random_forest] trial 27 COMPLETE MAE=0.012583 best=0.012546 (1.3s) {'n_estimators': 100, 'max_depth': 4, 'min_samples_split': 47, 'min_samples_leaf': 26, 'max_features': 0.3398289144199221}
+  [d05_random_forest] trial 28 COMPLETE MAE=0.012569 best=0.012546 (3.1s) {'n_estimators': 250, 'max_depth': 7, 'min_samples_split': 45, 'min_samples_leaf': 33, 'max_features': 0.3833955448932721}
+  [d05_random_forest] trial 29 COMPLETE MAE=0.012557 best=0.012546 (1.4s) {'n_estimators': 100, 'max_depth': 2, 'min_samples_split': 44, 'min_samples_leaf': 68, 'max_features': 0.2556921664908477}
+[DONE] Random Forest en 77.1s
+
+[Gradient Boosting] 0 essais existants -> 30 essais à exécuter
+  [d05_gradient_boosting] trial 00 COMPLETE MAE=0.014309 best=0.014309 (4.4s) {'n_estimators': 200, 'learning_rate': 0.1540359659501924, 'max_depth': 4, 'min_samples_leaf': 29, 'subsample': 0.5780093202212182}
+  [d05_gradient_boosting] trial 01 COMPLETE MAE=0.012543 best=0.012543 (3.2s) {'n_estimators': 100, 'learning_rate': 0.001360354613611808, 'max_depth': 5, 'min_samples_leaf': 29, 'subsample': 0.8540362888980227}
+  [d05_gradient_boosting] trial 02 COMPLETE MAE=0.013551 best=0.012543 (1.6s) {'n_estimators': 50, 'learning_rate': 0.17052641538983093, 'max_depth': 5, 'min_samples_leaf': 9, 'subsample': 0.5909124836035503}
+  [d05_gradient_boosting] trial 03 COMPLETE MAE=0.012532 best=0.012532 (2.2s) {'n_estimators': 100, 'learning_rate': 0.005012686302434875, 'max_depth': 3, 'min_samples_leaf': 17, 'subsample': 0.645614570099021}
+  [d05_gradient_boosting] trial 04 COMPLETE MAE=0.012541 best=0.012532 (6.2s) {'n_estimators': 350, 'learning_rate': 0.002094013887393744, 'max_depth': 2, 'min_samples_leaf': 14, 'subsample': 0.728034992108518}
+  [d05_gradient_boosting] trial 05 COMPLETE MAE=0.012564 best=0.012532 (6.1s) {'n_estimators': 400, 'learning_rate': 0.0028804169778805498, 'max_depth': 3, 'min_samples_leaf': 28, 'subsample': 0.5232252063599989}
+  [d05_gradient_boosting] trial 06 COMPLETE MAE=0.012567 best=0.012532 (4.3s) {'n_estimators': 350, 'learning_rate': 0.002468204407989012, 'max_depth': 1, 'min_samples_leaf': 86, 'subsample': 0.9828160165372797}
+  [d05_gradient_boosting] trial 07 COMPLETE MAE=0.012568 best=0.012532 (5.0s) {'n_estimators': 450, 'learning_rate': 0.0050225633119947675, 'max_depth': 1, 'min_samples_leaf': 38, 'subsample': 0.7200762468698007}
+  [d05_gradient_boosting] trial 08 COMPLETE MAE=0.012571 best=0.012532 (1.2s) {'n_estimators': 100, 'learning_rate': 0.013785322267847979, 'max_depth': 1, 'min_samples_leaf': 76, 'subsample': 0.6293899908000085}
+  [d05_gradient_boosting] trial 09 COMPLETE MAE=0.012604 best=0.012532 (8.2s) {'n_estimators': 350, 'learning_rate': 0.00521502669741166, 'max_depth': 3, 'min_samples_leaf': 25, 'subsample': 0.5924272277627636}
+  [d05_gradient_boosting] trial 10 COMPLETE MAE=0.012729 best=0.012532 (4.2s) {'n_estimators': 150, 'learning_rate': 0.01898441460061841, 'max_depth': 3, 'min_samples_leaf': 13, 'subsample': 0.8848805232320462}
+  [d05_gradient_boosting] trial 11 COMPLETE MAE=0.012645 best=0.012532 (6.3s) {'n_estimators': 350, 'learning_rate': 0.009292720775708115, 'max_depth': 2, 'min_samples_leaf': 8, 'subsample': 0.6935412446764817}
+  [d05_gradient_boosting] trial 12 COMPLETE MAE=0.012544 best=0.012532 (8.3s) {'n_estimators': 450, 'learning_rate': 0.0015580607707365802, 'max_depth': 2, 'min_samples_leaf': 12, 'subsample': 0.7531068055576593}
+  [d05_gradient_boosting] trial 13 COMPLETE MAE=0.012522 best=0.012522 (6.7s) {'n_estimators': 300, 'learning_rate': 0.0012166109144920783, 'max_depth': 3, 'min_samples_leaf': 31, 'subsample': 0.6999870153059906}
+  [d05_gradient_boosting] trial 14 COMPLETE MAE=0.012549 best=0.012522 (1.0s) {'n_estimators': 50, 'learning_rate': 0.004180709127872787, 'max_depth': 3, 'min_samples_leaf': 9, 'subsample': 0.5536170317937736}
+  [d05_gradient_boosting] trial 15 COMPLETE MAE=0.012553 best=0.012522 (6.2s) {'n_estimators': 250, 'learning_rate': 0.0030378750845491973, 'max_depth': 3, 'min_samples_leaf': 46, 'subsample': 0.8575680997826071}
+  [d05_gradient_boosting] trial 16 COMPLETE MAE=0.012533 best=0.012522 (2.5s) {'n_estimators': 100, 'learning_rate': 0.008125283192050912, 'max_depth': 3, 'min_samples_leaf': 24, 'subsample': 0.6495587857227202}
+  [d05_gradient_boosting] trial 17 COMPLETE MAE=0.012654 best=0.012522 (8.5s) {'n_estimators': 300, 'learning_rate': 0.006594985797630308, 'max_depth': 4, 'min_samples_leaf': 17, 'subsample': 0.705867266627644}
+  [d05_gradient_boosting] trial 18 COMPLETE MAE=0.012560 best=0.012522 (5.3s) {'n_estimators': 250, 'learning_rate': 0.00109484679726729, 'max_depth': 3, 'min_samples_leaf': 49, 'subsample': 0.6768973990683098}
+  [d05_gradient_boosting] trial 19 COMPLETE MAE=0.012548 best=0.012522 (2.2s) {'n_estimators': 100, 'learning_rate': 0.0010626737226568585, 'max_depth': 3, 'min_samples_leaf': 13, 'subsample': 0.5267553825698914}
+  [d05_gradient_boosting] trial 20 COMPLETE MAE=0.012603 best=0.012522 (7.1s) {'n_estimators': 300, 'learning_rate': 0.004338124358333045, 'max_depth': 4, 'min_samples_leaf': 11, 'subsample': 0.600152498911289}
+  [d05_gradient_boosting] trial 21 COMPLETE MAE=0.012528 best=0.012522 (2.6s) {'n_estimators': 100, 'learning_rate': 0.0030341677341026905, 'max_depth': 3, 'min_samples_leaf': 35, 'subsample': 0.7324868985396373}
+  [d05_gradient_boosting] trial 22 COMPLETE MAE=0.012519 best=0.012519 (9.4s) {'n_estimators': 400, 'learning_rate': 0.0011623957760545432, 'max_depth': 3, 'min_samples_leaf': 39, 'subsample': 0.8012820608466856}
+  [d05_gradient_boosting] trial 23 COMPLETE MAE=0.012583 best=0.012519 (7.5s) {'n_estimators': 350, 'learning_rate': 0.0036262088529972728, 'max_depth': 3, 'min_samples_leaf': 43, 'subsample': 0.7358721028675004}
+  [d05_gradient_boosting] trial 24 COMPLETE MAE=0.012620 best=0.012519 (8.3s) {'n_estimators': 450, 'learning_rate': 0.0033789583822796316, 'max_depth': 3, 'min_samples_leaf': 49, 'subsample': 0.6558657111334618}
+  [d05_gradient_boosting] trial 25 COMPLETE MAE=0.012531 best=0.012519 (12.2s) {'n_estimators': 400, 'learning_rate': 0.0011788680876856144, 'max_depth': 4, 'min_samples_leaf': 42, 'subsample': 0.8258307369743225}
+  [d05_gradient_boosting] trial 26 COMPLETE MAE=0.012577 best=0.012519 (7.5s) {'n_estimators': 350, 'learning_rate': 0.001184980012993883, 'max_depth': 3, 'min_samples_leaf': 76, 'subsample': 0.8238608908360373}
+  [d05_gradient_boosting] trial 27 COMPLETE MAE=0.012546 best=0.012519 (3.0s) {'n_estimators': 100, 'learning_rate': 0.0013645914764695316, 'max_depth': 4, 'min_samples_leaf': 47, 'subsample': 0.7492658354085765}
+  [d05_gradient_boosting] trial 28 COMPLETE MAE=0.012553 best=0.012519 (7.1s) {'n_estimators': 300, 'learning_rate': 0.003336119737234133, 'max_depth': 3, 'min_samples_leaf': 27, 'subsample': 0.7802890599008446}
+  [d05_gradient_boosting] trial 29 COMPLETE MAE=0.012540 best=0.012519 (14.0s) {'n_estimators': 500, 'learning_rate': 0.0015237603512135074, 'max_depth': 3, 'min_samples_leaf': 24, 'subsample': 0.7716640139753496}
+[DONE] Gradient Boosting en 178.0s
+
+[XGBoost] 0 essais existants -> 30 essais à exécuter
+  [d05_xgboost] trial 00 COMPLETE MAE=0.014506 best=0.014506 (1.7s) {'n_estimators': 200, 'learning_rate': 0.22648248189516848, 'max_depth': 5, 'min_child_weight': 15.75132049977973, 'subsample': 0.5780093202212182, 'colsample_bytree': 0.40919616423534183, 'reg_lambda': 0.0019517224641449498}
+  [d05_xgboost] trial 01 COMPLETE MAE=0.013542 best=0.013542 (13.0s) {'n_estimators': 450, 'learning_rate': 0.030834348179355788, 'max_depth': 5, 'min_child_weight': 1.0994335574766196, 'subsample': 0.9849549260809971, 'colsample_bytree': 0.8827098485602951, 'reg_lambda': 0.011526449540315618}
+  [d05_xgboost] trial 02 COMPLETE MAE=0.012550 best=0.012550 (1.0s) {'n_estimators': 100, 'learning_rate': 0.002846526357761094, 'max_depth': 2, 'min_child_weight': 11.207606211860567, 'subsample': 0.7159725093210578, 'colsample_bytree': 0.5038603981386294, 'reg_lambda': 1.1462107403425035}
+  [d05_xgboost] trial 03 COMPLETE MAE=0.012555 best=0.012550 (1.4s) {'n_estimators': 100, 'learning_rate': 0.005292705365436975, 'max_depth': 3, 'min_child_weight': 8.168455894760163, 'subsample': 0.8925879806965068, 'colsample_bytree': 0.4397716475108518, 'reg_lambda': 0.37253938395788866}
+  [d05_xgboost] trial 04 COMPLETE MAE=0.012555 best=0.012550 (5.1s) {'n_estimators': 300, 'learning_rate': 0.0013033567475147442, 'max_depth': 4, 'min_child_weight': 2.1930485556643684, 'subsample': 0.5325257964926398, 'colsample_bytree': 0.9642198760773333, 'reg_lambda': 67.32248920775338}
+  [d05_xgboost] trial 05 COMPLETE MAE=0.012583 best=0.012550 (1.6s) {'n_estimators': 450, 'learning_rate': 0.0056828375585122656, 'max_depth': 1, 'min_child_weight': 23.359635026261596, 'subsample': 0.7200762468698007, 'colsample_bytree': 0.38542676439134516, 'reg_lambda': 0.2991469302130217}
+  [d05_xgboost] trial 06 COMPLETE MAE=0.013313 best=0.012550 (0.6s) {'n_estimators': 50, 'learning_rate': 0.1788532743297921, 'max_depth': 2, 'min_child_weight': 21.137059440645725, 'subsample': 0.6558555380447055, 'colsample_bytree': 0.6640476148244676, 'reg_lambda': 0.5414413211338525}
+  [d05_xgboost] trial 07 COMPLETE MAE=0.013507 best=0.012550 (1.0s) {'n_estimators': 100, 'learning_rate': 0.25221951700214285, 'max_depth': 5, 'min_child_weight': 75.68292060167619, 'subsample': 0.9474136752138245, 'colsample_bytree': 0.7185299851677596, 'reg_lambda': 40.679084943595456}
+  [d05_xgboost] trial 08 COMPLETE MAE=0.012553 best=0.012550 (0.6s) {'n_estimators': 50, 'learning_rate': 0.0030582523213789677, 'max_depth': 1, 'min_child_weight': 4.473636174621264, 'subsample': 0.6943386448447411, 'colsample_bytree': 0.4899443222417271, 'reg_lambda': 13.921548533046511}
+  [d05_xgboost] trial 09 COMPLETE MAE=0.012553 best=0.012550 (2.6s) {'n_estimators': 200, 'learning_rate': 0.0049648810171066555, 'max_depth': 4, 'min_child_weight': 1.9135880487692298, 'subsample': 0.9010984903770198, 'colsample_bytree': 0.35218545057583955, 'reg_lambda': 85.98737339212276}
+  [d05_xgboost] trial 10 COMPLETE MAE=0.013010 best=0.012550 (2.1s) {'n_estimators': 350, 'learning_rate': 0.02188296080501077, 'max_depth': 3, 'min_child_weight': 39.847052128158005, 'subsample': 0.8270846529702613, 'colsample_bytree': 0.6467593769653018, 'reg_lambda': 1.3698893359663022}
+  [d05_xgboost] trial 11 COMPLETE MAE=0.012556 best=0.012550 (1.4s) {'n_estimators': 150, 'learning_rate': 0.005347228735863248, 'max_depth': 3, 'min_child_weight': 7.428984252449881, 'subsample': 0.6487063652037754, 'colsample_bytree': 0.5211718151361927, 'reg_lambda': 40.691649218080286}
+  [d05_xgboost] trial 12 COMPLETE MAE=0.012552 best=0.012550 (0.5s) {'n_estimators': 50, 'learning_rate': 0.0031641530467760273, 'max_depth': 1, 'min_child_weight': 4.560194563502489, 'subsample': 0.5833100832588356, 'colsample_bytree': 0.5902822035258545, 'reg_lambda': 4.236142015756971}
+  [d05_xgboost] trial 13 COMPLETE MAE=0.012545 best=0.012545 (1.0s) {'n_estimators': 250, 'learning_rate': 0.002824091338913117, 'max_depth': 1, 'min_child_weight': 4.2764356565632315, 'subsample': 0.70034989631045, 'colsample_bytree': 0.7101412404742738, 'reg_lambda': 1.1644650338794544}
+  [d05_xgboost] trial 14 COMPLETE MAE=0.012565 best=0.012545 (1.1s) {'n_estimators': 300, 'learning_rate': 0.0037653544439048446, 'max_depth': 1, 'min_child_weight': 2.351916622161946, 'subsample': 0.7580426691957063, 'colsample_bytree': 0.9268582667314944, 'reg_lambda': 1.2687422805601403}
+  [d05_xgboost] trial 15 COMPLETE MAE=0.012542 best=0.012542 (0.9s) {'n_estimators': 150, 'learning_rate': 0.001994090951892432, 'max_depth': 1, 'min_child_weight': 10.44027416626425, 'subsample': 0.791328276507179, 'colsample_bytree': 0.6322522672386482, 'reg_lambda': 0.4640779812718149}
+  [d05_xgboost] trial 16 COMPLETE MAE=0.012549 best=0.012542 (0.8s) {'n_estimators': 150, 'learning_rate': 0.0017627553733407686, 'max_depth': 1, 'min_child_weight': 9.17272645518919, 'subsample': 0.8304593734816207, 'colsample_bytree': 0.6693062947075824, 'reg_lambda': 11.687336392890765}
+  [d05_xgboost] trial 17 COMPLETE MAE=0.012550 best=0.012542 (0.8s) {'n_estimators': 200, 'learning_rate': 0.001699125152348572, 'max_depth': 1, 'min_child_weight': 4.402723014108009, 'subsample': 0.7269697733925105, 'colsample_bytree': 0.7593874029405653, 'reg_lambda': 0.7660033171064053}
+  [d05_xgboost] trial 18 COMPLETE MAE=0.012526 best=0.012526 (0.9s) {'n_estimators': 250, 'learning_rate': 0.008621487499837821, 'max_depth': 1, 'min_child_weight': 1.8937557854037637, 'subsample': 0.7532379680929838, 'colsample_bytree': 0.6696680239343236, 'reg_lambda': 14.645448648330712}
+  [d05_xgboost] trial 19 COMPLETE MAE=0.012548 best=0.012526 (0.7s) {'n_estimators': 100, 'learning_rate': 0.0012575223507759379, 'max_depth': 1, 'min_child_weight': 15.317535674647623, 'subsample': 0.8534884502403628, 'colsample_bytree': 0.7657577621151599, 'reg_lambda': 0.1935767647496166}
+  [d05_xgboost] trial 20 COMPLETE MAE=0.012527 best=0.012526 (0.9s) {'n_estimators': 250, 'learning_rate': 0.0038201717526327303, 'max_depth': 1, 'min_child_weight': 12.686000406711596, 'subsample': 0.7923224023764229, 'colsample_bytree': 0.6069850138617127, 'reg_lambda': 0.10728670784015797}
+  [d05_xgboost] trial 21 COMPLETE MAE=0.012531 best=0.012526 (1.0s) {'n_estimators': 300, 'learning_rate': 0.003052301242169716, 'max_depth': 1, 'min_child_weight': 14.53472656869745, 'subsample': 0.7483807328968889, 'colsample_bytree': 0.5358502671000098, 'reg_lambda': 0.9297412597089948}
+  [d05_xgboost] trial 22 COMPLETE MAE=0.012608 best=0.012526 (1.2s) {'n_estimators': 300, 'learning_rate': 0.007186389952294262, 'max_depth': 1, 'min_child_weight': 2.8997112438635377, 'subsample': 0.7170868463878849, 'colsample_bytree': 0.6027100491885645, 'reg_lambda': 0.08914376728911053}
+  [d05_xgboost] trial 23 COMPLETE MAE=0.012549 best=0.012526 (1.1s) {'n_estimators': 300, 'learning_rate': 0.0026876249443079764, 'max_depth': 1, 'min_child_weight': 8.507089752176183, 'subsample': 0.7851144168171186, 'colsample_bytree': 0.4400685708445199, 'reg_lambda': 40.260258599682025}
+  [d05_xgboost] trial 24 COMPLETE MAE=0.012556 best=0.012526 (1.7s) {'n_estimators': 300, 'learning_rate': 0.0052763190909807375, 'max_depth': 2, 'min_child_weight': 16.703059989420545, 'subsample': 0.732696872169042, 'colsample_bytree': 0.7175394466503683, 'reg_lambda': 0.3971732586350457}
+  [d05_xgboost] trial 25 COMPLETE MAE=0.012555 best=0.012526 (1.5s) {'n_estimators': 250, 'learning_rate': 0.0015238414595189734, 'max_depth': 2, 'min_child_weight': 7.693797454018524, 'subsample': 0.7290981218198141, 'colsample_bytree': 0.6864755381723051, 'reg_lambda': 8.111901419059787}
+  [d05_xgboost] trial 26 COMPLETE MAE=0.012532 best=0.012526 (1.2s) {'n_estimators': 300, 'learning_rate': 0.007510218419639553, 'max_depth': 1, 'min_child_weight': 14.756401071644085, 'subsample': 0.797957238445819, 'colsample_bytree': 0.6203300572091949, 'reg_lambda': 0.13183496458736976}
+  [d05_xgboost] trial 27 COMPLETE MAE=0.012548 best=0.012526 (1.6s) {'n_estimators': 300, 'learning_rate': 0.005877444562179667, 'max_depth': 2, 'min_child_weight': 8.050714914489651, 'subsample': 0.7206810636791721, 'colsample_bytree': 0.7021781102853955, 'reg_lambda': 0.041642255851088834}
+  [d05_xgboost] trial 28 COMPLETE MAE=0.012528 best=0.012526 (1.6s) {'n_estimators': 300, 'learning_rate': 0.005279389697959053, 'max_depth': 1, 'min_child_weight': 14.44269118178331, 'subsample': 0.6860295974596698, 'colsample_bytree': 0.5684335488515051, 'reg_lambda': 1.2973069979878058}
+  [d05_xgboost] trial 29 COMPLETE MAE=0.012535 best=0.012526 (1.3s) {'n_estimators': 350, 'learning_rate': 0.011722036335477672, 'max_depth': 1, 'min_child_weight': 8.171199100552606, 'subsample': 0.6817810805644899, 'colsample_bytree': 0.6757145173987723, 'reg_lambda': 9.340811833852516}
+[DONE] XGBoost en 57.3s
+
+[MLP] 0 essais existants -> 30 essais à exécuter
+  [d05_mlp] trial 00 COMPLETE MAE=0.012822 best=0.012822 (13.1s) {'hidden_layers': '32', 'learning_rate': 0.00020511104188433984, 'weight_decay': 1.9517224641449486e-06, 'batch_size': 32}
+  [d05_mlp] trial 01 COMPLETE MAE=0.012820 best=0.012820 (7.4s) {'hidden_layers': '32', 'learning_rate': 0.00023270677083837802, 'weight_decay': 3.320559103751961e-05, 'batch_size': 32}
+  [d05_mlp] trial 02 COMPLETE MAE=0.012669 best=0.012669 (2.1s) {'hidden_layers': '16', 'learning_rate': 0.0037183641805732083, 'weight_decay': 9.962513222055122e-06, 'batch_size': 64}
+  [d05_mlp] trial 03 COMPLETE MAE=0.012610 best=0.012610 (2.9s) {'hidden_layers': '64-32', 'learning_rate': 0.004138040112561018, 'weight_decay': 3.334792728637589e-05, 'batch_size': 64}
+  [d05_mlp] trial 04 COMPLETE MAE=0.012714 best=0.012610 (2.9s) {'hidden_layers': '32-16', 'learning_rate': 0.0021137059440645744, 'weight_decay': 3.618723330959624e-05, 'batch_size': 64}
+  [d05_mlp] trial 05 COMPLETE MAE=0.012703 best=0.012610 (1.3s) {'hidden_layers': '16', 'learning_rate': 0.0069782812651260325, 'weight_decay': 2.7698899227562827e-06, 'batch_size': 128}
+  [d05_mlp] trial 06 COMPLETE MAE=0.012636 best=0.012610 (1.7s) {'hidden_layers': '64', 'learning_rate': 0.001217284708112243, 'weight_decay': 5.065486063975357e-06, 'batch_size': 128}
+  [d05_mlp] trial 07 COMPLETE MAE=0.012688 best=0.012610 (2.4s) {'hidden_layers': '32-16', 'learning_rate': 0.0028708753481954683, 'weight_decay': 0.00718375865581399, 'batch_size': 64}
+  [d05_mlp] trial 08 COMPLETE MAE=0.012679 best=0.012610 (3.4s) {'hidden_layers': '16', 'learning_rate': 0.0004470608546778491, 'weight_decay': 0.00444662895547545, 'batch_size': 64}
+  [d05_mlp] trial 09 COMPLETE MAE=0.012601 best=0.012601 (5.3s) {'hidden_layers': '64-32', 'learning_rate': 0.0009718319944817398, 'weight_decay': 0.00041083188946999295, 'batch_size': 32}
+  [d05_mlp] trial 10 COMPLETE MAE=0.012672 best=0.012601 (7.6s) {'hidden_layers': '64-32', 'learning_rate': 0.0001540955305295197, 'weight_decay': 0.0013666791270369638, 'batch_size': 32}
+  [d05_mlp] trial 11 COMPLETE MAE=0.012643 best=0.012601 (5.6s) {'hidden_layers': '64-32', 'learning_rate': 0.004622124556125054, 'weight_decay': 0.0001436025419094135, 'batch_size': 32}
+  [d05_mlp] trial 12 COMPLETE MAE=0.012706 best=0.012601 (3.4s) {'hidden_layers': '64-32', 'learning_rate': 0.0003242551761422182, 'weight_decay': 7.12907496580331e-06, 'batch_size': 64}
+  [d05_mlp] trial 13 COMPLETE MAE=0.012649 best=0.012601 (3.2s) {'hidden_layers': '64-32', 'learning_rate': 0.0014412716787976449, 'weight_decay': 1.7612290900622775e-06, 'batch_size': 64}
+  [d05_mlp] trial 14 COMPLETE MAE=0.012641 best=0.012601 (6.1s) {'hidden_layers': '64-32', 'learning_rate': 0.000800362511410718, 'weight_decay': 0.0010629814683196985, 'batch_size': 32}

@@ -1,0 +1,303 @@
+{
+    "project": "QUANT LAB B02 - IWM - D05",
+    "frozen_at_utc": "2026-12-06T22:34:28.401658+00:00",
+    "training_period": {
+        "start": "2018-02-01",
+        "end": "2022-12-29",
+        "observations": 1237
+    },
+    "selection": "Optuna best trial (mean MAE, TimeSeriesSplit 5 folds, Train only)",
+    "validation_period": {
+        "start": "2023-01-04",
+        "end": "2024-12-31",
+        "observations": 501
+    },
+    "test_used": false,
+    "seed": 42,
+    "optuna": {
+        "storage": "results/optimization/optuna_studies.db",
+        "n_trials": 30,
+        "sampler": "TPESampler(seed=42, n_startup_trials=10)",
+        "pruner_dl": "MedianPruner(n_startup_trials=5, n_warmup_steps=1)"
+    },
+    "library_versions": {
+        "python": "3.11.9",
+        "numpy": "2.4.6",
+        "pandas": "3.1.1",
+        "sklearn": "1.9.1",
+        "torch": "2.15.0+cpu",
+        "xgboost": "3.2.0",
+        "optuna": "5.1.0",
+        "joblib": "1.6.0",
+        "matplotlib": "3.11.2"
+    },
+    "models": {
+        "ols": {
+            "model": "Linear Regression (OLS)",
+            "family": "Linear",
+            "file": "models/optimized/ols.joblib",
+            "sha256": "6928cbf749bae6cfe2b060d39c25cbd8b84230fba3f938b589a89c9a008a9bcd",
+            "default_model_file": "models/initial/defaults/ols.joblib",
+            "hyperparameters": {},
+            "default_hyperparameters": {},
+            "seed": 42,
+            "final_epochs": null,
+            "optuna_study": null,
+            "best_trial": null,
+            "cv_mae": 0.013342687571071831,
+            "validation_mae": 0.010433634310046678
+        },
+        "ridge": {
+            "model": "Ridge",
+            "family": "Linear",
+            "file": "models/optimized/ridge.joblib",
+            "sha256": "b6d2f6da0fdbf9c0dcd8cb18814ca4180a4b16b2c33bfbb1001200da4ecfe35d",
+            "default_model_file": "models/initial/defaults/ridge.joblib",
+            "hyperparameters": {
+                "alpha": 93481.80720706693
+            },
+            "default_hyperparameters": {
+                "alpha": 1.0
+            },
+            "seed": 42,
+            "final_epochs": null,
+            "optuna_study": "d05_ridge",
+            "best_trial": 23,
+            "cv_mae": 0.012557173828544443,
+            "validation_mae": 0.00999035046539627
+        },
+        "lasso": {
+            "model": "Lasso",
+            "family": "Linear",
+            "file": "models/optimized/lasso.joblib",
+            "sha256": "188aa90917c984979b49085cc01dfa022a7b9a751f3c2b93e3d57d2d53da8623",
+            "default_model_file": "models/initial/defaults/lasso.joblib",
+            "hyperparameters": {
+                "alpha": 0.0024437904324257527
+            },
+            "default_hyperparameters": {
+                "alpha": 1.0
+            },
+            "seed": 42,
+            "final_epochs": null,
+            "optuna_study": "d05_lasso",
+            "best_trial": 17,
+            "cv_mae": 0.012550608923358806,
+            "validation_mae": 0.009989314495250187
+        },
+        "elastic_net": {
+            "model": "Elastic Net",
+            "family": "Linear",
+            "file": "models/optimized/elastic_net.joblib",
+            "sha256": "0d43288d3d9bb44ced5e6d314f875094146b57e2eb306a9d26e0e09739e5851f",
+            "default_model_file": "models/initial/defaults/elastic_net.joblib",
+            "hyperparameters": {
+                "alpha": 0.003897195676626485,
+                "l1_ratio": 0.7535036687011205
+            },
+            "default_hyperparameters": {
+                "alpha": 1.0,
+                "l1_ratio": 0.5
+            },
+            "seed": 42,
+            "final_epochs": null,
+            "optuna_study": "d05_elastic_net",
+            "best_trial": 15,
+            "cv_mae": 0.012544201779578512,
+            "validation_mae": 0.009989001458666002
+        },
+        "decision_tree": {
+            "model": "Decision Tree",
+            "family": "Machine Learning",
+            "file": "models/optimized/decision_tree.joblib",
+            "sha256": "016949250f4ddc8a0e0e3973c43a7eabd47ef0e3d4a6f7eb335e5959d8286c82",
+            "default_model_file": "models/initial/defaults/decision_tree.joblib",
+            "hyperparameters": {
+                "max_depth": 2,
+                "min_samples_split": 88,
+                "min_samples_leaf": 60,
+                "max_features": 0.7954539672640063
+            },
+            "default_hyperparameters": {
+                "max_depth": null,
+                "min_samples_split": 2,
+                "min_samples_leaf": 1,
+                "max_features": 1.0
+            },
+            "seed": 42,
+            "final_epochs": null,
+            "optuna_study": "d05_decision_tree",
+            "best_trial": 11,
+            "cv_mae": 0.01261727759153422,
+            "validation_mae": 0.010107539195011386
+        },
+        "random_forest": {
+            "model": "Random Forest",
+            "family": "Machine Learning",
+            "file": "models/optimized/random_forest.joblib",
+            "sha256": "231015fed7897c20edd8e8df49fc59099b54e93f6d0c04424c62846d2761c81c",
+            "default_model_file": "models/initial/defaults/random_forest.joblib",
+            "hyperparameters": {
+                "n_estimators": 150,
+                "max_depth": 6,
+                "min_samples_split": 55,
+                "min_samples_leaf": 99,
+                "max_features": 0.22861730189817397
+            },
+            "default_hyperparameters": {
+                "n_estimators": 100,
+                "max_depth": null,
+                "min_samples_split": 2,
+                "min_samples_leaf": 1,
+                "max_features": 1.0
+            },
+            "seed": 42,
+            "final_epochs": null,
+            "optuna_study": "d05_random_forest",
+            "best_trial": 25,
+            "cv_mae": 0.01254643075550188,
+            "validation_mae": 0.009932873551972206
+        },
+        "gradient_boosting": {
+            "model": "Gradient Boosting",
+            "family": "Machine Learning",
+            "file": "models/optimized/gradient_boosting.joblib",
+            "sha256": "cc21d580a7a23335fda1bbe5736a0ee70a22a1fc799124d309038adf8ecc5e34",
+            "default_model_file": "models/initial/defaults/gradient_boosting.joblib",
+            "hyperparameters": {
+                "n_estimators": 400,
+                "learning_rate": 0.0011623957760545432,
+                "max_depth": 3,
+                "min_samples_leaf": 39,
+                "subsample": 0.8012820608466856
+            },
+            "default_hyperparameters": {
+                "n_estimators": 100,
+                "learning_rate": 0.1,
+                "max_depth": 3,
+                "min_samples_leaf": 1,
+                "subsample": 1.0
+            },
+            "seed": 42,
+            "final_epochs": null,
+            "optuna_study": "d05_gradient_boosting",
+            "best_trial": 22,
+            "cv_mae": 0.012519387754292866,
+            "validation_mae": 0.009990134086648374
+        },
+        "xgboost": {
+            "model": "XGBoost",
+            "family": "Machine Learning",
+            "file": "models/optimized/xgboost.joblib",
+            "sha256": "b193bfe21fba627ee71f822d831e1cd9170cbba1c74c7a612f214ec0a83a4cb9",
+            "default_model_file": "models/initial/defaults/xgboost.joblib",
+            "hyperparameters": {
+                "n_estimators": 250,
+                "learning_rate": 0.008621487499837821,
+                "max_depth": 1,
+                "min_child_weight": 1.8937557854037637,
+                "subsample": 0.7532379680929838,
+                "colsample_bytree": 0.6696680239343236,
+                "reg_lambda": 14.645448648330712
+            },
+            "default_hyperparameters": {
+                "n_estimators": 100,
+                "learning_rate": 0.3,
+                "max_depth": 6,
+                "min_child_weight": 1.0,
+                "subsample": 1.0,
+                "colsample_bytree": 1.0,
+                "reg_lambda": 1.0
+            },
+            "seed": 42,
+            "final_epochs": null,
+            "optuna_study": "d05_xgboost",
+            "best_trial": 18,
+            "cv_mae": 0.012526373627893014,
+            "validation_mae": 0.010006686075957628
+        },
+        "mlp": {
+            "model": "MLP",
+            "family": "Deep Learning",
+            "file": "models/optimized/mlp.pt",
+            "sha256": "8f2c4d43a1a1b6da995b8d196195d6792cb81295910859b0ace991a934343281",
+            "default_model_file": "models/initial/defaults/mlp.pt",
+            "hyperparameters": {
+                "hidden_layers": "64-32",
+                "learning_rate": 0.002074493452423595,
+                "weight_decay": 0.0028971386442394054,
+                "batch_size": 32
+            },
+            "default_hyperparameters": {
+                "hidden_layers": "64",
+                "learning_rate": 0.001,
+                "weight_decay": 0.0,
+                "batch_size": 64
+            },
+            "seed": 42,
+            "final_epochs": 1,
+            "optuna_study": "d05_mlp",
+            "best_trial": 29,
+            "cv_mae": 0.012563897082320207,
+            "validation_mae": 0.010024273666623706
+        },
+        "lstm": {
+            "model": "LSTM",
+            "family": "Deep Learning",
+            "file": "models/optimized/lstm.pt",
+            "sha256": "7632bbc8e01084ab4dea788ca65e14bdf1721eb1450016f942f738040e339170",
+            "default_model_file": "models/initial/defaults/lstm.pt",
+            "hyperparameters": {
+                "sequence_length": 20,
+                "hidden_size": 32,
+                "num_layers": 2,
+                "dropout": 0.07145505237637535,
+                "learning_rate": 0.0003656454791942192,
+                "batch_size": 64
+            },
+            "default_hyperparameters": {
+                "sequence_length": 20,
+                "hidden_size": 32,
+                "num_layers": 1,
+                "dropout": 0.0,
+                "learning_rate": 0.001,
+                "batch_size": 64
+            },
+            "seed": 42,
+            "final_epochs": 2,
+            "optuna_study": "d05_lstm",
+            "best_trial": 10,
+            "cv_mae": 0.01253399246717623,
+            "validation_mae": 0.009952756998576265
+        },
+        "gru": {
+            "model": "GRU",
+            "family": "Deep Learning",
+            "file": "models/optimized/gru.pt",
+            "sha256": "fa1db6666b9a7ca2583812a010155be61cc988b6c13d5b4cac2c6053aaed334a",
+            "default_model_file": "models/initial/defaults/gru.pt",
+            "hyperparameters": {
+                "sequence_length": 30,
+                "hidden_size": 32,
+                "num_layers": 2,
+                "dropout": 0.39424950953998983,
+                "learning_rate": 0.0003138494625030811,
+                "batch_size": 128
+            },
+            "default_hyperparameters": {
+                "sequence_length": 20,
+                "hidden_size": 32,
+                "num_layers": 1,
+                "dropout": 0.0,
+                "learning_rate": 0.001,
+                "batch_size": 64
+            },
+            "seed": 42,
+            "final_epochs": 8,
+            "optuna_study": "d05_gru",
+            "best_trial": 11,
+            "cv_mae": 0.012526678818843933,
+            "validation_mae": 0.00998726655569948
+        }
+    }
+}

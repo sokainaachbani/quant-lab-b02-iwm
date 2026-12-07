@@ -12,4 +12,6 @@ plotly
 matplotlib
 pytest
 python-dotenv
+optuna
+xgboost
 

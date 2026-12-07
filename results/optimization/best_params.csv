@@ -1,0 +1,11 @@
+Model,Model_Name,Family,Best_Trial,Best_CV_MAE,Best_Params,Best_Epochs,COMPLETE,PRUNED,FAIL
+ridge,Ridge,Linear,23,0.012557173828544443,"{""alpha"": 93481.80720706693}",null,30,0,0
+lasso,Lasso,Linear,17,0.012550608923358806,"{""alpha"": 0.0024437904324257527}",null,30,0,0
+elastic_net,Elastic Net,Linear,15,0.012544201779578512,"{""alpha"": 0.003897195676626485, ""l1_ratio"": 0.7535036687011205}",null,30,0,0
+decision_tree,Decision Tree,Machine Learning,11,0.01261727759153422,"{""max_depth"": 2, ""min_samples_split"": 88, ""min_samples_leaf"": 60, ""max_features"": 0.7954539672640063}",null,30,0,0
+random_forest,Random Forest,Machine Learning,25,0.01254643075550188,"{""n_estimators"": 150, ""max_depth"": 6, ""min_samples_split"": 55, ""min_samples_leaf"": 99, ""max_features"": 0.22861730189817397}",null,30,0,0
+gradient_boosting,Gradient Boosting,Machine Learning,22,0.012519387754292866,"{""n_estimators"": 400, ""learning_rate"": 0.0011623957760545432, ""max_depth"": 3, ""min_samples_leaf"": 39, ""subsample"": 0.8012820608466856}",null,30,0,0
+xgboost,XGBoost,Machine Learning,18,0.012526373627893014,"{""n_estimators"": 250, ""learning_rate"": 0.008621487499837821, ""max_depth"": 1, ""min_child_weight"": 1.8937557854037637, ""subsample"": 0.7532379680929838, ""colsample_bytree"": 0.6696680239343236, ""reg_lambda"": 14.645448648330712}",null,30,0,0
+mlp,MLP,Deep Learning,29,0.012563897082320207,"{""hidden_layers"": ""64-32"", ""learning_rate"": 0.002074493452423595, ""weight_decay"": 0.0028971386442394054, ""batch_size"": 32}","[1, 2, 1, 1, 1]",20,10,0
+lstm,LSTM,Deep Learning,10,0.01253399246717623,"{""sequence_length"": 20, ""hidden_size"": 32, ""num_layers"": 2, ""dropout"": 0.07145505237637535, ""learning_rate"": 0.0003656454791942192, ""batch_size"": 64}","[1, 13, 1, 2, 4]",11,19,0
+gru,GRU,Deep Learning,11,0.012526678818843933,"{""sequence_length"": 30, ""hidden_size"": 32, ""num_layers"": 2, ""dropout"": 0.39424950953998983, ""learning_rate"": 0.0003138494625030811, ""batch_size"": 128}","[27, 16, 1, 6, 8]",9,21,0

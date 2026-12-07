@@ -1,0 +1,34 @@
+{
+    "ridge": {
+        "original": "models/ridge_best.joblib",
+        "copy": "models/initial/ridge_best.joblib",
+        "sha256": "cf742c0d191d4c1d4739a6b9f8f0a8aab9bb778283a94220f0044d03b09b6b92",
+        "selection_protocol": "Grid search on Validation MAE (historical D05)",
+        "hyperparameters": {
+            "alpha": 1000.0
+        }
+    },
+    "random_forest": {
+        "original": "models/random_forest_best.joblib",
+        "copy": "models/initial/random_forest_best.joblib",
+        "sha256": "b8f700d172b56d5d0b6f857fbbd919df8344b0419ed594b4b8062d05a77da1bf",
+        "selection_protocol": "Grid search on Validation MAE (historical D05)",
+        "hyperparameters": {
+            "n_estimators": 200,
+            "max_depth": 3,
+            "min_samples_leaf": 5
+        }
+    },
+    "mlp": {
+        "original": "models/mlp_best.pt",
+        "copy": "models/initial/mlp_best.pt",
+        "sha256": "675a353aa2f152f01dfe23abcde2447ed95e949afdaeee8d930afccf91c6ac2a",
+        "selection_protocol": "Grid search on Validation MAE (historical D05)",
+        "hyperparameters": {
+            "hidden_layers": "32",
+            "learning_rate": 0.001,
+            "weight_decay": 0.01,
+            "batch_size": 64
+        }
+    }
+}
