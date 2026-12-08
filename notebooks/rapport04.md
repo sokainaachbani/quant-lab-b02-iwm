@@ -70,6 +70,7 @@ Les résultats obtenus sont :
 | MAE | 0,007254 |
 | RMSE | 0,009058 |
 | Corrélation | 0,103589 |
+
 La comparaison utilise une proxy de volatilité observée, construite à partir de la valeur absolue des résidus ARIMA sur une journée. Il ne s'agit donc pas d'une mesure de volatilité réalisée calculée à partir de données intrajournalières.
 
 La corrélation obtenue (0,103589), relativement faible et positive, indique que le modèle reproduit encore difficilement les variations quotidiennes de cette proxy.
