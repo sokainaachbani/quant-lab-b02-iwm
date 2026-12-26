@@ -2,6 +2,7 @@
 import numpy as np
 import pandas as pd
 
+from scipy.stats import chi2
 from statsmodels.stats.diagnostic import het_arch
 
 
