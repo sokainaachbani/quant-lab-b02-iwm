@@ -1,4 +1,3 @@
-
 # B02 · IWM — D06 : Stratégie de trading et backtesting
 
 ## 1. Objectif du livrable
@@ -13,7 +12,7 @@ La problématique spécifique au binôme B02 est la suivante :
 
 L'expérience distinctive consiste à comparer les performances de la stratégie en périodes de faible et de forte volatilité, avec une attention particulière portée à la robustesse hors échantillon et au turnover.
 
-L'ensemble des expériences présentées dans ce livrable est réalisé sur les données de validation. Le jeu de test final reste réservé à l'évaluation après fixation définitive des règles de trading.
+L'ensemble des expériences présentées dans ce livrable est réalisé sur les données de validation. L’évaluation finale de cette stratégie sur Test reste à réaliser une fois ses règles et paramètres fixés et datés.
 
 ---
 
@@ -23,8 +22,8 @@ Les données utilisées proviennent des livrables précédents.
 
 | Fichier | Description |
 |---|---|
-| [B02_RF_GARCH_validation.csv](../risk_ml/B02_RF_GARCH_validation.csv) | Prévisions de rendement, volatilité conditionnelle, VaR, ES et régimes de volatilité |
-| [validation.csv](../../data/processed/econometric_splits/validation.csv) | Prix historiques d'ouverture et de clôture de l'ETF IWM |
+| [B02_RF_GARCH_validation.csv](../reports/risk_ml/B02_RF_GARCH_validation.csv) | Prévisions de rendement, volatilité conditionnelle, VaR, ES et régimes de volatilité |
+| [validation.csv](../data/processed/econometric_splits/validation.csv) | Prix historiques d'ouverture et de clôture de l'ETF IWM |
 
 ### 2.1. Description des principales variables
 
@@ -65,7 +64,7 @@ Les contrôles réalisés avant le backtesting donnent les résultats suivants.
 
 La synchronisation des données permet d'obtenir un tableau final de 501 observations et 17 variables.
 
-Fichier généré : [backtest_validation.csv](../../data/processed/backtest/backtest_validation.csv).
+Fichier généré : [backtest_validation.csv](../data/processed/backtest/backtest_validation.csv).
 
 ---
 
@@ -90,6 +89,8 @@ Les prévisions fournies par Random Forest étant exprimées en rendements logar
 $$
 \hat{r}_{t+1} = e^{\hat{r}_{log,t+1}} - 1
 $$
+
+Cette transformation donne une équivalence sur l’échelle des rendements simples. Elle ne fournit pas à elle seule une estimation du rendement moyen entre l’ouverture et la clôture. Le seuil de 0,20 % filtre les signaux. Son franchissement ne garantit pas que les frais seront couverts.
 
 ### 3.2. Décomposition des rendements
 
@@ -177,7 +178,7 @@ $$
 w_t^* = \min\left(1,\frac{0.15}{\sigma_t\sqrt{252}}\right)
 $$
 
-Cette méthode permet de réduire l'exposition lorsque la volatilité prévue augmente.
+La cible de 15 % concerne le dimensionnement d’une position ouverte. L’exposition peut être nulle quand le filtre RF interdit l’achat. La volatilité annuelle réalisée du portefeuille peut donc rester très inférieure à cette cible. Seule la variable `Sigma` intervient dans le dimensionnement. La VaR et l’ES prévisionnelles servent au suivi du risque.
 
 | Volatilité journalière prévue | Exposition cible |
 |---:|---:|
@@ -204,7 +205,7 @@ Les règles sont appliquées dans l'ordre de priorité suivant.
 
 Le maintien en liquidités est autorisé lorsque les conditions d'investissement ne sont pas satisfaites.
 
-Implémentation : [strategy.py](../../src/strategy.py).
+Implémentation : [strategy.py](../src/strategy.py).
 
 ---
 
@@ -278,6 +279,8 @@ Les éventuelles positions encore ouvertes à la fin de la période sont valoris
 
 Le moteur a exécuté 49 transactions, dont 23 achats et 26 ventes. Les ventes comprennent 21 liquidations totales et 5 réductions de position.
 
+Les 23 achats correspondent à 21 entrées et 2 renforcements. Le portefeuille détient des parts après l’ouverture pendant 44 séances sur 501. L’exposition moyenne sur ces 44 séances atteint 63,60 %, contre 5,59 % sur toutes les séances. Un jour de vente à l’ouverture peut encore générer un gain ou une perte pendant la nuit précédente.
+
 ### 5.4. Résultats du backtesting
 
 | Indicateur | Résultat |
@@ -293,6 +296,8 @@ Le moteur a exécuté 49 transactions, dont 23 achats et 26 ventes. Les ventes c
 | Turnover cumulé | 28,2373 |
 | Drawdown maximal | -5,0367 % |
 
+**Exemple du premier achat.** Le 5 janvier 2023 à la clôture, la prévision convertie atteint 0,2030 %, juste au-dessus du seuil de 0,20 %. Le risque journalier prévu est de 1,3758 %, pour une exposition cible de 68,68 %. Le 6 janvier à l’ouverture, le moteur achète 409 parts pour 68 581,95 USD et déduit 68,58 USD de coûts. Le portefeuille ne détenait aucune part pendant la nuit. La variation intrajournalière apporte 892,00 USD avant coûts. Le capital en clôture atteint 100 823,41 USD. Les montants affichés sont arrondis après calcul.
+
 ### 5.5. Vérification des contraintes
 
 | Contrôle | Nombre d'anomalies |
@@ -302,14 +307,14 @@ Le moteur a exécuté 49 transactions, dont 23 achats et 26 ventes. Les ventes c
 | Exposition supérieure à 100 % | 0 |
 | Valeurs manquantes | 0 |
 
-![Transactions et exposition](figures/02_transactions.png)
+![Transactions et exposition](../reports/backtest/figures/02_transactions.png)
 
-Implémentation : [backtest.py](../../src/backtest.py).
+Implémentation : [backtest.py](../src/backtest.py).
 
 Fichiers générés :
 
-- [journal_validation.csv](journal_validation.csv) : journal complet des 501 séances.
-- [trades_validation.csv](trades_validation.csv) : journal des 49 transactions exécutées.
+- [journal_validation.csv](../reports/backtest/journal_validation.csv) : journal complet des 501 séances.
+- [trades_validation.csv](../reports/backtest/trades_validation.csv) : journal des 49 transactions exécutées.
 
 ---
 
@@ -348,11 +353,11 @@ Les trois stratégies utilisent le même moteur, le même capital initial, le m�
 | Drawdown maximal | -5,0367 % | -17,9829 % | 0 % |
 | Exposition moyenne | 5,5856 % | 99,9865 % | 0 % |
 
-![Evolution du capital et drawdown](figures/01_capital_drawdown.png)
+![Evolution du capital et drawdown](../reports/backtest/figures/01_capital_drawdown.png)
 
 La stratégie Buy & Hold présente la meilleure rentabilité sur la période de validation. La stratégie RF + GARCH présente une diminution du drawdown maximal, accompagnée d'une exposition moyenne au marché beaucoup plus faible.
 
-Implémentation : [benchmarks.py](../../src/benchmarks.py).
+Implémentation : [benchmarks.py](../src/benchmarks.py).
 
 ---
 
@@ -440,7 +445,7 @@ La faible exposition moyenne de la stratégie constitue un facteur important dan
 
 La stratégie RF + GARCH présente une performance négative en 2023 et positive en 2024. Cette variation souligne une limite de stabilité temporelle et justifie une analyse complémentaire selon les régimes de volatilité.
 
-Implémentation : [performance.py](../../src/performance.py).
+Implémentation : [performance.py](../src/performance.py).
 
 ---
 
@@ -497,9 +502,9 @@ Les rendements cumulés et les drawdowns par régime sont calculés sur les seul
 
 Un point de base (pb) correspond à 0,01 %.
 
-![Comparaison des rendements par regime](figures/03_regimes.png)
+![Comparaison des rendements par regime](../reports/backtest/figures/03_regimes.png)
 
-![Comparaison du turnover par regime](figures/04_turnover.png)
+![Comparaison du turnover par regime](../reports/backtest/figures/04_turnover.png)
 
 La stratégie RF + GARCH réalise sa meilleure performance en période de forte volatilité, avec un rendement cumulé de 4,1839 % et un ratio de Sharpe de 1,7388.
 
@@ -517,7 +522,7 @@ L'analyse porte sur les séances pour lesquelles le rendement prévu dépasse le
 | Rendement intraday moyen après dépassement du seuil (pb) | 20,6928 | -10,5019 |
 | Rendement intraday moyen de toutes les séances (pb) | -5,2848 | 5,6945 |
 
-![Exploitabilite des previsions](figures/07_previsions.png)
+![Exploitabilite des previsions](../reports/backtest/figures/07_previsions.png)
 
 En régime Low, les prévisions favorables sont suivies d'un rendement intrajournalier brut moyen positif de 20,69 points de base.
 
@@ -527,7 +532,7 @@ Les 25 prévisions dépassant le seuil ne correspondent pas systématiquement à
 
 Ces résultats mettent en évidence la nécessité d'étudier l'origine des gains réalisés par la stratégie.
 
-Implémentation : [regime_analysis.py](../../src/regime_analysis.py).
+Implémentation : [regime_analysis.py](../src/regime_analysis.py).
 
 ---
 
@@ -559,7 +564,7 @@ Le seuil d'entrée reste fixé à 0,20 % afin de mesurer la sensibilité de la s
 | Cash | Normal | 0 % | N/D | 0 | 0,00 | 0,00 |
 | Cash | Doublé | 0 % | N/D | 0 | 0,00 | 0,00 |
 
-![Sensibilite aux couts](figures/05_couts.png)
+![Sensibilite aux couts](../reports/backtest/figures/05_couts.png)
 
 Le doublement des coûts entraîne une diminution du rendement cumulé de RF + GARCH de 2,8953 points de pourcentage.
 
@@ -587,7 +592,7 @@ En période de faible volatilité, les pertes augmentent sous l'effet des coûts
 | Coûts déduits | -2 862,62 | -1 879,17 | -983,46 |
 | **Gain net** | **3 873,11** | **-384,81** | **4 257,91** |
 
-![Decomposition des gains](figures/06_decomposition.png)
+![Decomposition des gains](../reports/backtest/figures/06_decomposition.png)
 
 En période de forte volatilité, environ 95,76 % des gains bruts proviennent des variations overnight.
 
@@ -595,9 +600,15 @@ Cette observation explique pourquoi la stratégie peut présenter une rentabilit
 
 En période de faible volatilité, les gains intraday sont absorbés par les pertes overnight et les coûts de transaction.
 
-Implémentation : [run_backtest.py](../../src/run_backtest.py).
+Implémentation : [run_backtest.py](../src/run_backtest.py).
 
 ---
+
+### 9.5. Réponse à la question B02
+
+Sur Validation, RF + GARCH gagne 4,18 % sur les séances classées High et perd 0,30 % sur les séances Low. Les rendements de ces deux sous-séries se composent multiplicativement. La contribution en dollars s’additionne. Le résultat positif en régime High vient surtout des nuits pendant lesquelles une position était déjà ouverte. Dans ce régime, les 11 prévisions supérieures au seuil sont suivies en moyenne d’un rendement brut de −10,50 points de base entre l’ouverture et la clôture. Le signal seul fournit donc peu d’éléments en faveur d’un avantage intrajournalier en période de turbulence.
+
+Les trois meilleures séances en résultat net, les 23 avril, 9 février et 8 février 2024, totalisent 3 500,64 USD, soit 90,38 % du bénéfice net cumulé. Ce rapprochement décrit la concentration des gains sur la période observée. Il ne simule pas une stratégie qui aurait exclu ces journées. La variabilité entre les deux années et la sensibilité aux frais invitent à rester prudent avant l’évaluation finale.
 
 ## 10. Tests automatiques et validation du moteur
 
@@ -640,7 +651,7 @@ Environnement utilisé :
 
 Les neuf tests du D06 ont été exécutés avec succès.
 
-Fichier de tests : [test_backtest.py](../../tests/test_backtest.py).
+Fichier de tests : [test_backtest.py](../tests/test_backtest.py).
 
 ---
 
@@ -650,46 +661,46 @@ Fichier de tests : [test_backtest.py](../../tests/test_backtest.py).
 
 | Script | Fonction |
 |---|---|
-| [check_d06_data.py](../../src/check_d06_data.py) | Vérification des données |
-| [prepare_backtest.py](../../src/prepare_backtest.py) | Préparation et synchronisation des données |
-| [strategy.py](../../src/strategy.py) | Définition des règles de trading |
-| [backtest.py](../../src/backtest.py) | Moteur de simulation et gestion du portefeuille |
-| [benchmarks.py](../../src/benchmarks.py) | Stratégies Buy & Hold et Cash |
-| [performance.py](../../src/performance.py) | Calcul des métriques financières |
-| [regime_analysis.py](../../src/regime_analysis.py) | Analyse comparative High et Low |
-| [run_backtest.py](../../src/run_backtest.py) | Analyse de sensibilité aux coûts |
-| [backtest_figures.py](../../src/backtest_figures.py) | Génération des visualisations |
-| [test_backtest.py](../../tests/test_backtest.py) | Tests automatiques |
+| [check_d06_data.py](../src/check_d06_data.py) | Vérification des données |
+| [prepare_backtest.py](../src/prepare_backtest.py) | Préparation et synchronisation des données |
+| [strategy.py](../src/strategy.py) | Définition des règles de trading |
+| [backtest.py](../src/backtest.py) | Moteur de simulation et gestion du portefeuille |
+| [benchmarks.py](../src/benchmarks.py) | Stratégies Buy & Hold et Cash |
+| [performance.py](../src/performance.py) | Calcul des métriques financières |
+| [regime_analysis.py](../src/regime_analysis.py) | Analyse comparative High et Low |
+| [run_backtest.py](../src/run_backtest.py) | Analyse de sensibilité aux coûts |
+| [backtest_figures.py](../src/backtest_figures.py) | Génération des visualisations |
+| [test_backtest.py](../tests/test_backtest.py) | Tests automatiques |
 
 ### 11.2. Fichiers CSV générés
 
 | Fichier | Contenu |
 |---|---|
-| [backtest_validation.csv](../../data/processed/backtest/backtest_validation.csv) | Données synchronisées du backtesting |
-| [journal_validation.csv](journal_validation.csv) | Journal complet RF + GARCH |
-| [trades_validation.csv](trades_validation.csv) | Transactions exécutées |
-| [buy_and_hold_validation.csv](buy_and_hold_validation.csv) | Journal Buy & Hold |
-| [cash_validation.csv](cash_validation.csv) | Journal Cash |
-| [comparison_validation.csv](comparison_validation.csv) | Comparaison des trois stratégies |
-| [performance_validation.csv](performance_validation.csv) | Métriques financières globales |
-| [performance_by_year_validation.csv](performance_by_year_validation.csv) | Stabilité temporelle |
-| [performance_by_regime_validation.csv](performance_by_regime_validation.csv) | Performances selon les régimes |
-| [cost_sensitivity_validation.csv](cost_sensitivity_validation.csv) | Sensibilité aux coûts |
-| [journal_costs_validation.csv](journal_costs_validation.csv) | Journaux des deux scénarios de coûts |
+| [backtest_validation.csv](../data/processed/backtest/backtest_validation.csv) | Données synchronisées du backtesting |
+| [journal_validation.csv](../reports/backtest/journal_validation.csv) | Journal complet RF + GARCH |
+| [trades_validation.csv](../reports/backtest/trades_validation.csv) | Transactions exécutées |
+| [buy_and_hold_validation.csv](../reports/backtest/buy_and_hold_validation.csv) | Journal Buy & Hold |
+| [cash_validation.csv](../reports/backtest/cash_validation.csv) | Journal Cash |
+| [comparison_validation.csv](../reports/backtest/comparison_validation.csv) | Comparaison des trois stratégies |
+| [performance_validation.csv](../reports/backtest/performance_validation.csv) | Métriques financières globales |
+| [performance_by_year_validation.csv](../reports/backtest/performance_by_year_validation.csv) | Stabilité temporelle |
+| [performance_by_regime_validation.csv](../reports/backtest/performance_by_regime_validation.csv) | Performances selon les régimes |
+| [cost_sensitivity_validation.csv](../reports/backtest/cost_sensitivity_validation.csv) | Sensibilité aux coûts |
+| [journal_costs_validation.csv](../reports/backtest/journal_costs_validation.csv) | Journaux des deux scénarios de coûts |
 
 ### 11.3. Visualisations générées
 
-Les sept figures sont disponibles dans le dossier [figures](figures/).
+Les sept figures sont disponibles dans le dossier [figures](../reports/backtest/figures/).
 
 | Figure | Description |
 |---|---|
-| [01_capital_drawdown.png](figures/01_capital_drawdown.png) | Évolution du capital et drawdown |
-| [02_transactions.png](figures/02_transactions.png) | Transactions et exposition |
-| [03_regimes.png](figures/03_regimes.png) | Rendements selon les régimes |
-| [04_turnover.png](figures/04_turnover.png) | Turnover selon les régimes |
-| [05_couts.png](figures/05_couts.png) | Sensibilité aux coûts doublés |
-| [06_decomposition.png](figures/06_decomposition.png) | Décomposition des gains |
-| [07_previsions.png](figures/07_previsions.png) | Analyse de l'exploitabilité des prévisions |
+| [01_capital_drawdown.png](../reports/backtest/figures/01_capital_drawdown.png) | Évolution du capital et drawdown |
+| [02_transactions.png](../reports/backtest/figures/02_transactions.png) | Transactions et exposition |
+| [03_regimes.png](../reports/backtest/figures/03_regimes.png) | Rendements selon les régimes |
+| [04_turnover.png](../reports/backtest/figures/04_turnover.png) | Turnover selon les régimes |
+| [05_couts.png](../reports/backtest/figures/05_couts.png) | Sensibilité aux coûts doublés |
+| [06_decomposition.png](../reports/backtest/figures/06_decomposition.png) | Décomposition des gains |
+| [07_previsions.png](../reports/backtest/figures/07_previsions.png) | Analyse de l'exploitabilité des prévisions |
 
 ---
 
@@ -697,7 +708,7 @@ Les sept figures sont disponibles dans le dossier [figures](figures/).
 
 Depuis la racine du dépôt, utiliser l'environnement Python du projet avec les dépendances nécessaires et les données préparées dans les livrables précédents.
 
-### 12.1. Installation des dépendances
+### 12.1. Installation des dépendances dans le dépôt complet
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -705,4 +716,30 @@ python -m pip install -r requirements.txt
 
 Les principales dépendances utilisées dans le D06 sont pandas, NumPy, Matplotlib et pytest.
 
+### 12.2. Recalcul des résultats sur Validation
+
+Exécuter les commandes suivantes dans l’ordre à la racine du dépôt. Les deux CSV d’entrée sont indiqués en section 2. Les sorties de validation sont régénérées. Le contrôle des signaux de la troisième commande est indépendant de la génération des journaux.
+
+```powershell
+python -m src.check_d06_data
+python -m src.prepare_backtest
+python -m src.strategy
+python -m src.backtest
+python -m src.benchmarks
+python -m src.performance
+python -m src.regime_analysis
+python -m src.run_backtest
+python -m src.backtest_figures
+python -m pytest -q tests/test_backtest.py
 ```
+
+Le module `src.backtest` crée le journal et la liste des transactions RF + GARCH. Le module `src.benchmarks` calcule les références. Le module `src.run_backtest` relit ces journaux pour comparer les scénarios de coûts. Lancer ce dernier seul ne suffit pas pour repartir des deux fichiers d’entrée.
+
+### 12.3. Contrôles et périmètre
+
+- Vérifier 501 lignes dans le journal principal, 49 transactions et un capital final de 103 873,11 USD.
+- Vérifier 3 006 lignes dans le journal des coûts pour trois stratégies, deux scénarios et 501 séances.
+- Vérifier la création des sept graphiques et la réussite des neuf tests D06.
+- Dans le dépôt complet, lancer `python -m pytest -q tests` pour les contrôles de l’ensemble du projet.
+
+Les contrôles de taille (501 séances) et les effectifs par régime (323 et 178) sont propres à Validation. Pour étendre l’évaluation à une autre période, il faut fournir son calendrier et ses fichiers dédiés, adapter les contrôles de taille et les libellés des graphiques, puis préserver les paramètres de la stratégie fixés avant Test.
