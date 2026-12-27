@@ -103,7 +103,7 @@ def generate_signal(
 
         signal = "SELL"
         target_weight = 0.0
-        reason = "Prevision negative ou nulle"
+        reason = "Prévision négative ou nulle"
 
     # --------------------------------------------------------
     # Regle 2 : reduction du risque
@@ -113,7 +113,7 @@ def generate_signal(
 
         signal = "REDUCE"
         target_weight = risk_weight
-        reason = "Reduction de l'exposition selon GARCH"
+        reason = "Réduction de l’exposition selon GARCH"
 
     # --------------------------------------------------------
     # Regle 3 : ouverture d'une position
@@ -123,7 +123,7 @@ def generate_signal(
 
         signal = "BUY"
         target_weight = risk_weight
-        reason = "Prevision superieure aux couts estimes"
+        reason = "Prévision supérieure aux coûts estimés"
 
     # --------------------------------------------------------
     # Regle 4 : renforcement de la position
@@ -157,7 +157,7 @@ def generate_signal(
 
         signal = "CASH"
         target_weight = 0.0
-        reason = "Prevision insuffisante pour acheter"
+        reason = "Prévision insuffisante pour acheter"
 
     return {
         "Signal": signal,

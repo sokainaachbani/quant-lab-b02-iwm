@@ -120,3 +120,45 @@ Les deux membres participent conjointement à :
 - L'intégration finale de l'application Streamlit.
 - Les tests, la validation des résultats et la rédaction du rapport.
 
+
+---
+
+## 11. Application Web Streamlit (D07) — Lancement, parcours et tests
+
+L'application Streamlit du livrable D07 intègre les six espaces fonctionnels obligatoires, le mode démonstration hors ligne ainsi que le suivi de paper trading.
+
+### Lancement de l'application (Windows)
+
+Utiliser Python 3.11 ou 3.12. Depuis la racine du dépôt, dans PowerShell, on peut créer un environnement dédié au D07. Si Python 3.11 est installé, remplacer `-3.12` par `-3.11`.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Si l'environnement est déjà activé, utiliser `python -m pip install -r requirements.txt`, puis `python -m streamlit run app.py --server.address 127.0.0.1`. Sous Windows, `Lancer.cmd` détecte aussi le dossier local `.venv`. L'application s'ouvre sur http://127.0.0.1:8501.
+
+Pour la démonstration légère, installer uniquement `requirements-demo.txt`. Les six espaces, l'essai Random Forest et le rejeu fonctionnent hors ligne après installation. Le réentraînement PyTorch et XGBoost, les téléchargements Yahoo Finance et la suite pytest nécessitent l'environnement complet.
+
+### Références des calculs
+
+Le manifeste `models/optimized/frozen_models_manifest.json` indique scikit-learn 1.9.1. Les deux installations utilisent cette version pour relire les modèles D05 et leur normalisation. Les paramètres RF + GARCH de référence proviennent de `reports/risk_ml/parametres_train.csv`, comme dans les scripts de prévision et de calcul de la VaR et de l'ES. Le fichier historique `parametres_rf.csv` reste archivé. Le rejeu du D06 utilise les prévisions gelées. Les essais locaux ne modifient pas ces fichiers.
+
+### Parcours des six espaces fonctionnels (mode démonstration hors ligne)
+
+1. **Marché** (`01`) — Sélection IWM ou SPY, graphiques prix/volume/rendements, contrôles qualité et mise à jour Yahoo Finance facultative.
+2. **Modèles** (`02`) — Entraînement des modèles économétriques, ML et Deep Learning, benchmark sur 501 séances de validation, résidus, matrices de confusion et classement des 19 références.
+3. **Risque** (`03`) — Volatilité conditionnelle ARCH/GARCH, VaR et Expected Shortfall (95 % et 99 %), tests de couverture de Kupiec et contraintes d'exposition.
+4. **Stratégie** (`04`) — Règle décisionnelle explicite, signal daté après clôture, motif, quantité cible et simulateur interactif.
+5. **Backtest** (`05`) — Courbe de capital net, opérations, frais (0,10 % et scénario doublé 0,20 %), drawdown, régimes de volatilité B02 et comparaison Buy & Hold / Cash.
+6. **Paper trading** (`06`) — Rejeu hors ligne, portefeuille virtuel (base locale `reports/paper/portefeuille.sqlite`, non versionnée) et journal exportable.
+
+### Contrôles et suite de tests
+
+Dans le terminal de l'environnement activé, la première commande vérifie le parcours hors ligne, de l'essai Random Forest au backtest et au rejeu. La seconde vérifie aussi les livrables antérieurs et signale comme erreur toute incompatibilité de version scikit-learn. Le rejeu et les tests n'ajoutent aucune séance au journal D08.
+
+```powershell
+python -m ui_b02.verifier
+python -m pytest -q tests -W error::sklearn.exceptions.InconsistentVersionWarning
+```
