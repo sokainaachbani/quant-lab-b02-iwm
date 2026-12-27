@@ -129,15 +129,21 @@ L'application Streamlit du livrable D07 intègre les six espaces fonctionnels ob
 
 ### Lancement de l'application (Windows)
 
-Depuis la racine du dépôt, avec l'environnement Python activé :
+Utiliser Python 3.11 ou 3.12. Depuis la racine du dépôt, dans PowerShell, on peut créer un environnement dédié au D07. Si Python 3.11 est installé, remplacer `-3.12` par `-3.11`.
 
 ```powershell
-python -m streamlit run app.py --server.address 127.0.0.1
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-Il est également possible de lancer `Lancer.cmd` (double-clic ou terminal), qui détecte automatiquement un environnement `venv` ou `.venv` local. L'interface s'ouvre sur `http://127.0.0.1:8501`.
+Si l'environnement est déjà activé, utiliser `python -m pip install -r requirements.txt`, puis `python -m streamlit run app.py --server.address 127.0.0.1`. Sous Windows, `Lancer.cmd` détecte aussi le dossier local `.venv`. L'application s'ouvre sur http://127.0.0.1:8501.
 
-Pour une installation légère dédiée à la démonstration hors ligne (sans réentraînement PyTorch/XGBoost) : `pip install -r requirements-demo.txt`. Pour l'environnement complet (incluant D01–D07 et tests) : `pip install -r requirements.txt`.
+Pour la démonstration légère, installer uniquement `requirements-demo.txt`. Les six espaces, l'essai Random Forest et le rejeu fonctionnent hors ligne après installation. Le réentraînement PyTorch et XGBoost, les téléchargements Yahoo Finance et la suite pytest nécessitent l'environnement complet.
+
+### Références des calculs
+
+Le manifeste `models/optimized/frozen_models_manifest.json` indique scikit-learn 1.9.1. Les deux installations utilisent cette version pour relire les modèles D05 et leur normalisation. Les paramètres RF + GARCH de référence proviennent de `reports/risk_ml/parametres_train.csv`, comme dans les scripts de prévision et de calcul de la VaR et de l'ES. Le fichier historique `parametres_rf.csv` reste archivé. Le rejeu du D06 utilise les prévisions gelées. Les essais locaux ne modifient pas ces fichiers.
 
 ### Parcours des six espaces fonctionnels (mode démonstration hors ligne)
 
@@ -150,7 +156,9 @@ Pour une installation légère dédiée à la démonstration hors ligne (sans r�
 
 ### Contrôles et suite de tests
 
+Dans le terminal de l'environnement activé, la première commande vérifie le parcours hors ligne, de l'essai Random Forest au backtest et au rejeu. La seconde vérifie aussi les livrables antérieurs et signale comme erreur toute incompatibilité de version scikit-learn. Le rejeu et les tests n'ajoutent aucune séance au journal D08.
+
 ```powershell
 python -m ui_b02.verifier
-python -m pytest -q tests
+python -m pytest -q tests -W error::sklearn.exceptions.InconsistentVersionWarning
 ```

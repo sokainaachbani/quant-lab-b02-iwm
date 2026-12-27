@@ -63,7 +63,7 @@ def atelier(train):
         sigma = d.Sigma.to_numpy()
     w, a, b, nu = par
     p = suite(par, d.Realise.to_numpy()[:-1] - d.Prevision.to_numpy()[:-1], sigma[0] ** 2)
-    if not np.allclose(np.sqrt(p), sigma, rtol=0, atol=1e-7):
+    if not np.allclose(np.sqrt(p), sigma, rtol=0, atol=1e-12):
         raise ValueError("Incohérence de la récurrence GARCH avec les données locales.")
     cartes(
         ("ω", fr(w, 9), "Variance en décimal²"),

@@ -11,7 +11,8 @@ from statsmodels.stats.diagnostic import het_arch
 
 from src.features import get_feature_columns
 
-PARAMS = "reports/risk_ml/parametres_rf.csv"
+# Même estimation sur Train que forecast_volatility_ml et calculate_var_es_ml.
+PARAMS = "reports/risk_ml/parametres_train.csv"
 VOLS = "reports/risk_ml/volatilite_validation.csv"
 
 
@@ -119,11 +120,14 @@ def kupiec_pof_test(breaches, confidence_level):
 
 
 def reglage(table):
+    requis = {"Modele", "Risque", "Omega_pct2", "Alpha", "Beta", "Nu"}
+    if not requis.issubset(table.columns):
+        raise ValueError("Colonnes manquantes dans le fichier des paramètres de Train.")
     p = table[(table.Modele == "random_forest") & (table.Risque == "GARCH(1,1)")]
     if len(p) != 1:
         raise ValueError("Paramètres GARCH de la forêt absents ou ambigus.")
     r = p.iloc[0]
-    par = (r.omega_pct2 / 1e4, r.alpha, r.beta, r.nu)
+    par = (float(r.Omega_pct2) / 1e4, float(r.Alpha), float(r.Beta), float(r.Nu))
     w, a, b, nu = par
     if not np.isfinite(par).all() or min(a, b) < 0 or a + b >= 1 or w <= 0 or nu <= 2:
         raise ValueError("Paramètres GARCH invalides.")

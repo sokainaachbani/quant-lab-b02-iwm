@@ -36,9 +36,31 @@ def test_recurrence():
     d = synthese(lire(MARCHE), lire(RISQUE))
     p = risk.reglage(lire(risk.PARAMS))
     h = risk.suite(p, (d.Realise - d.Prevision).to_numpy()[:-1], d.Sigma.iloc[0] ** 2)
-    np.testing.assert_allclose(np.sqrt(h), d.Sigma, atol=1e-7, rtol=0)
+    np.testing.assert_allclose(np.sqrt(h), d.Sigma, atol=1e-12, rtol=0)
     v, e = risk.seuils(d.Prevision, d.Sigma, p[-1], 95)
     assert (e > v).all() and risk.couverture(-d.Realise, v, e, 95)["Dépassements"] == 21
+
+
+@pytest.mark.parametrize("niveau", [95, 99])
+def test_seuils_archives_sur_les_501_dates(niveau):
+    d = synthese(lire(MARCHE), lire(RISQUE))
+    assert len(d) == 501
+    par = risk.reglage(lire(risk.PARAMS))
+    var, es = risk.seuils(d.Prevision, d.Sigma, par[-1], niveau)
+    np.testing.assert_allclose(var, d[f"VaR_{niveau}"], atol=1e-12, rtol=0)
+    np.testing.assert_allclose(es, d[f"ES_{niveau}"], atol=1e-12, rtol=0)
+
+
+def test_garch_source_unique():
+    assert risk.PARAMS == "reports/risk_ml/parametres_train.csv"
+    table = lire(risk.PARAMS)
+    cible = (table.Modele == "random_forest") & (table.Risque == "GARCH(1,1)")
+    with pytest.raises(ValueError, match="absents ou ambigus"):
+        risk.reglage(table[~cible])
+    with pytest.raises(ValueError, match="absents ou ambigus"):
+        risk.reglage(pd.concat([table, table[cible]]))
+    with pytest.raises(ValueError, match="Colonnes manquantes"):
+        risk.reglage(table.drop(columns="Nu"))
 
 
 def test_refit():

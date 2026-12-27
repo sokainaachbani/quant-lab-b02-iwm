@@ -477,7 +477,9 @@ def backtest():
                         "Coûts $",
                         "Ordres",
                     ]
-                ].round(3),
+                ].round(3).assign(
+                    Sharpe=table.Sharpe.map(lambda x: "—" if pd.isna(x) else fr(x, 3))
+                ),
                 hide_index=True,
                 width="stretch",
             )
