@@ -1,0 +1,98 @@
+{
+  "frozen_at_utc": "2026-12-27T14:10:32+00:00",
+  "sklearn_version": "1.9.1",
+  "config": {
+    "version": "B02-D08-v1",
+    "mode": "paper_only",
+    "asset": "IWM",
+    "market_feature": "SPY",
+    "market_timezone": "America/New_York",
+    "minimum_sessions": 5,
+    "decision": "after_close_t",
+    "execution": "next_session_open",
+    "position": "long_cash_whole_shares",
+    "initial_shares": 0,
+    "signal_transform": "expm1",
+    "rules": {
+      "initial_capital_usd": 100000.0,
+      "fee": 0.0005,
+      "slippage": 0.0005,
+      "entry_threshold": 0.002,
+      "target_volatility": 0.15,
+      "rebalance_band": 0.05,
+      "trading_days": 252
+    },
+    "rf": {
+      "model": "Random Forest",
+      "family": "Machine Learning",
+      "file": "models/optimized/random_forest.joblib",
+      "sha256": "231015fed7897c20edd8e8df49fc59099b54e93f6d0c04424c62846d2761c81c",
+      "default_model_file": "models/initial/defaults/random_forest.joblib",
+      "hyperparameters": {
+        "n_estimators": 150,
+        "max_depth": 6,
+        "min_samples_split": 55,
+        "min_samples_leaf": 99,
+        "max_features": 0.22861730189817397
+      },
+      "default_hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_features": 1.0
+      },
+      "seed": 42,
+      "final_epochs": null,
+      "optuna_study": "d05_random_forest",
+      "best_trial": 25,
+      "cv_mae": 0.01254643075550188,
+      "validation_mae": 0.009932873551972206
+    },
+    "features": [
+      "IWM_Return_Current",
+      "SPY_Return_Current",
+      "IWM_Lag_1",
+      "SPY_Lag_1",
+      "IWM_Lag_2",
+      "SPY_Lag_2",
+      "IWM_Lag_3",
+      "SPY_Lag_3",
+      "IWM_Lag_5",
+      "SPY_Lag_5",
+      "IWM_Lag_10",
+      "SPY_Lag_10",
+      "IWM_MA_5",
+      "SPY_MA_5",
+      "IWM_Vol_5",
+      "SPY_Vol_5",
+      "IWM_Momentum_5",
+      "SPY_Momentum_5",
+      "IWM_MA_10",
+      "SPY_MA_10",
+      "IWM_Vol_10",
+      "SPY_Vol_10",
+      "IWM_Momentum_10",
+      "SPY_Momentum_10",
+      "IWM_MA_20",
+      "SPY_MA_20",
+      "IWM_Vol_20",
+      "SPY_Vol_20",
+      "IWM_Momentum_20",
+      "SPY_Momentum_20"
+    ],
+    "standardize": false,
+    "garch": {
+      "Omega_pct2": 0.04336430962794136,
+      "Alpha": 0.1293575368712263,
+      "Beta": 0.8614102414369909,
+      "Nu": 10.621930455025348
+    },
+    "code_sha256": {
+      "src/strategy.py": "f27425dceea15b4042d612cba0cfe091a5c3db5745d2ebf5485e5813b6f92ffd",
+      "src/backtest.py": "488dfac2fe807bb49861038de4fbb68fd2aeae328857367a52f43abf46aeb506",
+      "src/forecast_volatility_ml.py": "b191e0317bc1aa1195b5220e051283922e84e02e07b860f87daeec3e6a5628e1",
+      "src/ml_common.py": "609b2e941dd975ca91fb304109853b9164a66ab0b3d39b7cd1fc30a240c5c15d"
+    }
+  }
+}

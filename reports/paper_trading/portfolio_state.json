@@ -1,0 +1,12 @@
+{
+  "Cash": 100000.0,
+  "Close": null,
+  "Date": null,
+  "Decision": null,
+  "Equity": 100000.0,
+  "Peak": 100000.0,
+  "Sessions": 0,
+  "Shares": 0,
+  "config_sha256": "3fbc9252e9b686792e577fb2832ea0c1130e2504412101a3ef5918da69d50319",
+  "mode": "paper_only"
+}

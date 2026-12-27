@@ -14,4 +14,4 @@ pytest
 python-dotenv
 optuna
 xgboost
-
+pandas-market-calendars
