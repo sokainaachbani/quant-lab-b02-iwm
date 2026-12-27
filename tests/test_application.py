@@ -160,3 +160,52 @@ def test_journal(cours, modele, tmp_path):
     with pytest.raises(ValueError, match="supplémentaire"):
         save(cours)
     assert c == paper.charger(db)
+
+
+
+def test_suivi_officiel_d08_lecture_seule():
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+
+    app_path = Path(__file__).resolve().parents[1] / "app.py"
+    app = AppTest.from_file(app_path, default_timeout=20).run()
+    next(b for b in app.button if b.label == "Paper trading").click().run()
+    app.segmented_control(key="mode_paper").set_value("Suivi officiel D08").run()
+    assert not app.exception
+    textes = [el.value for el in (*app.info, *app.caption, *app.markdown)]
+    assert any("Suivi prospectif officiel D08" in t for t in textes)
+    assert any("B02-D08-v1" in t and "0 / 5" in t for t in textes)
+    assert any("Aucune séance clôturée" in t for t in textes)
+
+
+def test_suivi_officiel_d08_avec_seance(tmp_path):
+    from streamlit.testing.v1 import AppTest
+
+    cfg = tmp_path / "paper_trading.json"
+    cfg.write_text(
+        '{"frozen_at_utc":"2026-12-27T14:10:32+00:00","config":{"version":"B02-D08-v1","minimum_sessions":5,"rules":{"initial_capital_usd":100000.0}}}',
+        encoding="utf-8",
+    )
+    state = tmp_path / "portfolio_state.json"
+    state.write_text(
+        '{"Cash":99500.0,"Date":"2026-12-28","Equity":100250.0,"Sessions":1,"Shares":5}',
+        encoding="utf-8",
+    )
+    journal = tmp_path / "journal.csv"
+    journal.write_text(
+        "Date,Signal,Trade,Quantity,Shares,Open,Close,Total_Cost,Cash,Net_PnL,Equity,Reason\n"
+        "2026-12-28,BUY,BUY,5,5,210.0,211.0,1.05,99500.0,250.0,100250.0,Prevision > 0.20%\n",
+        encoding="utf-8",
+    )
+
+    script = f"""
+from pathlib import Path
+from ui_b02.vue_paper import suivi_officiel_d08
+suivi_officiel_d08(Path(r"{cfg}"), Path(r"{state}"), Path(r"{journal}"))
+"""
+    app = AppTest.from_string(script, default_timeout=20).run()
+    assert not app.exception
+    textes = [el.value for el in (*app.info, *app.caption, *app.markdown)]
+    assert any("1 / 5" in t for t in textes)
+    assert any("2026-12-28" in t and "BUY" in t for t in textes)
+    assert len(app.dataframe) == 1

@@ -54,6 +54,8 @@ def main():
             next(btn for btn in app.button if btn.label == "Séance suivante").click().run()
             verifier(app, "Capital virtuel")
             assert app.slider(key="rejeu_b02").value == 6
+            app.segmented_control(key="mode_paper").set_value("Suivi officiel D08").run()
+            verifier(app, "B02-D08-v1")
     print("OK · Six vues, quatre graphiques, essai RF, GARCH, deux VaR, deux coûts et rejeu.")
 
 
