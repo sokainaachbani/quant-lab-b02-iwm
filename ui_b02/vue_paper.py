@@ -18,6 +18,10 @@ DB = RACINE / "reports" / "paper" / "portefeuille.sqlite"
 DEMO = "Démo hors ligne"
 SUIVI = "Nouvelles séances"
 DOSSIER = "Journal enregistré"
+D08_OFFICIEL = "Suivi officiel D08"
+D08_CFG = RACINE / "configs" / "paper_trading.json"
+D08_STATE = RACINE / "reports" / "paper_trading" / "portfolio_state.json"
+D08_JOURNAL = RACINE / "reports" / "paper_trading" / "journal.csv"
 
 
 def portefeuille(j):
@@ -292,6 +296,88 @@ def suivi(obj):
         st.success("Journal enregistré. Les exports sont disponibles sous « Journal enregistré ».")
 
 
+def suivi_officiel_d08(cfg_path=D08_CFG, state_path=D08_STATE, journal_path=D08_JOURNAL):
+    """Lecture seule des fichiers officiels D08 (aucune écriture)."""
+    st.info(
+        "Suivi prospectif officiel D08 (lecture seule) · Distinct de la démonstration historique sur Validation (2023–2024)."
+    )
+    if not (cfg_path.is_file() and state_path.is_file() and journal_path.is_file()):
+        st.warning("Fichiers officiels D08 absents ou incomplets.")
+        return
+
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8-sig"))
+    state = json.loads(state_path.read_text(encoding="utf-8-sig"))
+    journal = pd.read_csv(journal_path, encoding="utf-8-sig")
+
+    c_info = cfg.get("config", {})
+    version = c_info.get("version", "—")
+    gel_utc = cfg.get("frozen_at_utc", "—")
+    min_seances = int(c_info.get("minimum_sessions", 5))
+    cap_init = float(c_info.get("rules", {}).get("initial_capital_usd", 100000.0))
+
+    equity = float(state.get("Equity", cap_init))
+    cash = float(state.get("Cash", cap_init))
+    shares = int(state.get("Shares", 0))
+    sessions = int(state.get("Sessions", len(journal)))
+    perf_pct = (equity / cap_init - 1.0) * 100.0 if cap_init > 0 else 0.0
+
+    st.caption(
+        f"Stratégie {version} · Gelée le {gel_utc} · Séances enregistrées : {sessions} / {min_seances}"
+    )
+    cartes(
+        ("Capital initial", usd(cap_init), f"Gel {version}"),
+        (
+            "Capital actuel",
+            usd(equity),
+            f"{fr(perf_pct, 2)} % depuis le gel",
+            VERT if equity >= cap_init else ROUGE,
+        ),
+        ("Liquidités (Cash)", usd(cash), f"{sessions} / {min_seances} séances"),
+        ("Position IWM", f"{shares} parts", state.get("Date") or "En attente de clôture"),
+    )
+
+    if journal.empty:
+        st.info(
+            f"Aucune séance clôturée après le gel n'a encore été enregistrée ({sessions} / {min_seances} séance). "
+            "En attente de la prochaine clôture NYSE admissible."
+        )
+    else:
+        derniere = journal.iloc[-1]
+        st.markdown(
+            f"**Dernière séance : {derniere.get('Date', '—')}** · "
+            f"Signal : `{derniere.get('Signal', '—')}` · "
+            f"Ordre : `{derniere.get('Trade', '—')}` ({derniere.get('Quantity', 0):+.0f} parts) · "
+            f"Résultat net : {usd(float(derniere.get('Net_PnL', 0.0)))}"
+        )
+        cols = [
+            c
+            for c in [
+                "Date",
+                "Signal",
+                "Trade",
+                "Quantity",
+                "Shares",
+                "Open",
+                "Close",
+                "Total_Cost",
+                "Cash",
+                "Net_PnL",
+                "Equity",
+                "Reason",
+            ]
+            if c in journal.columns
+        ]
+        st.dataframe(journal[cols].iloc[::-1], hide_index=True, width="stretch")
+
+    st.download_button(
+        "Exporter le journal officiel D08 (CSV)",
+        journal.to_csv(index=False).encode("utf-8-sig"),
+        "B02_journal_officiel_D08.csv",
+        mime="text/csv",
+        on_click="ignore",
+    )
+
+
 def afficher():
     titre(
         "06",
@@ -303,7 +389,7 @@ def afficher():
         mode = (
             st.segmented_control(
                 "Mode",
-                [DEMO, SUIVI, DOSSIER],
+                [DEMO, SUIVI, DOSSIER, D08_OFFICIEL],
                 default=DEMO,
                 key="mode_paper",
                 label_visibility="collapsed",
@@ -312,6 +398,8 @@ def afficher():
         )
         if mode == DEMO:
             demo()
+        elif mode == D08_OFFICIEL:
+            suivi_officiel_d08()
         else:
             try:
                 obj = paper.charger(DB)
