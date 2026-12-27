@@ -120,3 +120,37 @@ Les deux membres participent conjointement à :
 - L'intégration finale de l'application Streamlit.
 - Les tests, la validation des résultats et la rédaction du rapport.
 
+
+---
+
+## 11. Application Web Streamlit (D07) — Lancement, parcours et tests
+
+L'application Streamlit du livrable D07 intègre les six espaces fonctionnels obligatoires, le mode démonstration hors ligne ainsi que le suivi de paper trading.
+
+### Lancement de l'application (Windows)
+
+Depuis la racine du dépôt, avec l'environnement Python activé :
+
+```powershell
+python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Il est également possible de lancer `Lancer.cmd` (double-clic ou terminal), qui détecte automatiquement un environnement `venv` ou `.venv` local. L'interface s'ouvre sur `http://127.0.0.1:8501`.
+
+Pour une installation légère dédiée à la démonstration hors ligne (sans réentraînement PyTorch/XGBoost) : `pip install -r requirements-demo.txt`. Pour l'environnement complet (incluant D01–D07 et tests) : `pip install -r requirements.txt`.
+
+### Parcours des six espaces fonctionnels (mode démonstration hors ligne)
+
+1. **Marché** (`01`) — Sélection IWM ou SPY, graphiques prix/volume/rendements, contrôles qualité et mise à jour Yahoo Finance facultative.
+2. **Modèles** (`02`) — Entraînement des modèles économétriques, ML et Deep Learning, benchmark sur 501 séances de validation, résidus, matrices de confusion et classement des 19 références.
+3. **Risque** (`03`) — Volatilité conditionnelle ARCH/GARCH, VaR et Expected Shortfall (95 % et 99 %), tests de couverture de Kupiec et contraintes d'exposition.
+4. **Stratégie** (`04`) — Règle décisionnelle explicite, signal daté après clôture, motif, quantité cible et simulateur interactif.
+5. **Backtest** (`05`) — Courbe de capital net, opérations, frais (0,10 % et scénario doublé 0,20 %), drawdown, régimes de volatilité B02 et comparaison Buy & Hold / Cash.
+6. **Paper trading** (`06`) — Rejeu hors ligne, portefeuille virtuel (base locale `reports/paper/portefeuille.sqlite`, non versionnée) et journal exportable.
+
+### Contrôles et suite de tests
+
+```powershell
+python -m ui_b02.verifier
+python -m pytest -q tests
+```

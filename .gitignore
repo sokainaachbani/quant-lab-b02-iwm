@@ -1,10 +1,16 @@
 ./venv
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 *$py.class
 .env
+.streamlit/secrets.toml
 .pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+reports/paper/
+*.sqlite
+*.sqlite3
+*.zip
