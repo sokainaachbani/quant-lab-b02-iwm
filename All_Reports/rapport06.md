@@ -637,23 +637,6 @@ Deux contrôles complémentaires sont réalisés.
 
 Ces contrôles vérifient l'indépendance temporelle du moteur dans les scénarios testés. La disponibilité temporelle des variables utilisées pour entraîner les modèles relève également des contrôles réalisés dans les livrables précédents.
 
-### 10.2. Résultat des tests
-
-Environnement utilisé :
-
-- Windows
-- Python 3.14.2
-- pytest 9.2.0
-
-```text
-9 passed in 0.17s
-```
-
-Les neuf tests du D06 ont été exécutés avec succès.
-
-Fichier de tests : [test_backtest.py](../tests/test_backtest.py).
-
----
 
 ## 11. Organisation des scripts et des résultats
 
@@ -704,42 +687,381 @@ Les sept figures sont disponibles dans le dossier [figures](../reports/backtest/
 
 ---
 
-## 12. Reproduction des résultats
+# 12. Évaluation finale de la stratégie sur les données de Test
 
-Depuis la racine du dépôt, utiliser l'environnement Python du projet avec les dépendances nécessaires et les données préparées dans les livrables précédents.
+## 12.1. Objectif de l'évaluation finale
 
-### 12.1. Installation des dépendances dans le dépôt complet
+Après la conception et l'évaluation de la stratégie sur les données de validation, nous avons réalisé un backtesting final sur les données de Test afin d'évaluer sa capacité de généralisation hors échantillon.
 
-```powershell
-python -m pip install -r requirements.txt
-```
+Cette étape permet de :
 
-Les principales dépendances utilisées dans le D06 sont pandas, NumPy, Matplotlib et pytest.
+- Vérifier la rentabilité de la stratégie sur une période indépendante.
+- Évaluer la robustesse des règles de décision retenues.
+- Comparer les performances avec les stratégies de référence.
+- Étudier le comportement de la stratégie selon les régimes de volatilité.
+- Mesurer la sensibilité aux coûts de transaction.
+- Répondre à la problématique spécifique du binôme B02.
 
-### 12.2. Recalcul des résultats sur Validation
+## 12.2. Gel de la stratégie et protocole expérimental
 
-Exécuter les commandes suivantes dans l’ordre à la racine du dépôt. Les deux CSV d’entrée sont indiqués en section 2. Les sorties de validation sont régénérées. Le contrôle des signaux de la troisième commande est indépendant de la génération des journaux.
+Afin d'éviter toute optimisation rétrospective sur les données de Test, nous avons conservé les modèles, les paramètres et les règles de décision précédemment définis.
 
-```powershell
-python -m src.check_d06_data
-python -m src.prepare_backtest
-python -m src.strategy
-python -m src.backtest
-python -m src.benchmarks
-python -m src.performance
-python -m src.regime_analysis
-python -m src.run_backtest
-python -m src.backtest_figures
-python -m pytest -q tests/test_backtest.py
-```
+Aucun réentraînement ni ajustement des hyperparamètres n'a été effectué sur les données de Test.
 
-Le module `src.backtest` crée le journal et la liste des transactions RF + GARCH. Le module `src.benchmarks` calcule les références. Le module `src.run_backtest` relit ces journaux pour comparer les scénarios de coûts. Lancer ce dernier seul ne suffit pas pour repartir des deux fichiers d’entrée.
+| Paramètre | Valeur |
+|---|---|
+| Version de la stratégie gelée | B02-D08-v1 |
+| Date du gel (UTC) | 27/12/2026 à 14:10:32 |
+| Actif principal | IWM |
+| Modèle de rendement | Random Forest optimisé |
+| Modèle de risque | GARCH(1,1) |
+| Capital initial | 100 000 USD |
+| Fréquence | Journalière |
+| Frais de transaction | 0,05 % |
+| Glissement | 0,05 % |
+| Seuil d'achat | 0,20 % |
+| Volatilité cible annuelle | 15 % |
+| Bande de renforcement | 5 points de pourcentage |
+| Exposition minimale | 0 % |
+| Exposition maximale | 100 % |
+| Taux sans risque | 0 % |
+| Vente à découvert | Interdite |
+| Effet de levier | Interdit |
 
-### 12.3. Contrôles et périmètre
+Les mêmes conventions d'exécution, de valorisation et de calcul des performances sont conservées afin de garantir la comparabilité des résultats.
 
-- Vérifier 501 lignes dans le journal principal, 49 transactions et un capital final de 103 873,11 USD.
-- Vérifier 3 006 lignes dans le journal des coûts pour trois stratégies, deux scénarios et 501 séances.
-- Vérifier la création des sept graphiques et la réussite des neuf tests D06.
-- Dans le dépôt complet, lancer `python -m pytest -q tests` pour les contrôles de l’ensemble du projet.
+## 12.3. Vérification de la reproductibilité
 
-Les contrôles de taille (501 séances) et les effectifs par régime (323 et 178) sont propres à Validation. Pour étendre l’évaluation à une autre période, il faut fournir son calendrier et ses fichiers dédiés, adapter les contrôles de taille et les libellés des graphiques, puis préserver les paramètres de la stratégie fixés avant Test.
+Avant l'évaluation finale, nous avons reproduit les résultats obtenus sur les données de validation afin de vérifier la cohérence du moteur de backtesting et des prévisions utilisées.
+
+| Contrôle | Résultat |
+|---|---:|
+| Variables explicatives | 30 |
+| Prévisions Random Forest vérifiées | 501 |
+| Mises à jour GARCH vérifiées | 500 |
+| Nombre de décisions | 501 |
+| Nombre de transactions | 49 |
+| Capital final (USD) | 103 873,11 |
+| Rendement cumulé | 3,8731 % |
+
+Les résultats obtenus correspondent aux résultats précédemment observés sur la validation. Cette vérification a été réalisée avant l'ouverture du jeu de Test par le script d'évaluation finale.
+
+## 12.4. Préparation des données de Test
+
+Les données de Test correspondent à une période chronologiquement postérieure aux périodes d'apprentissage et de validation.
+
+| Ensemble | Première séance | Dernière séance | Observations |
+|---|---|---|---:|
+| Train | 04/01/2018 | 30/12/2022 | 1 257 |
+| Validation | 03/01/2023 | 31/12/2024 | 502 |
+| Test | 02/01/2025 | 30/10/2026 | 459 |
+
+Les 459 observations du jeu de Test permettent de construire 458 couples de séances consécutives, chaque décision nécessitant une séance suivante pour son exécution et sa valorisation.
+
+La préparation des données comprend les opérations suivantes :
+
+- Vérification de la continuité chronologique des données.
+- Contrôle des valeurs manquantes et des doublons sur les prix utilisés.
+- Vérification du calendrier des séances boursières.
+- Reconstruction des 30 variables explicatives à partir de l'historique disponible.
+- Génération des prévisions de rendement par Random Forest.
+- Actualisation récursive de la volatilité conditionnelle par GARCH(1,1).
+- Conversion des rendements logarithmiques en rendements simples.
+- Classification des séances selon les régimes de volatilité.
+- Synchronisation des prévisions avec les prix d'ouverture et de clôture.
+
+L'historique précédant la période de Test est conservé pour permettre le calcul des indicateurs retardés et assurer la continuité de la volatilité conditionnelle GARCH.
+
+Le seuil de classification des régimes reste celui calculé exclusivement sur les données d'apprentissage, soit environ 1,3513 %.
+
+**Fichier généré :** `reports/backtest_test/backtest_test.csv`.
+
+## 12.5. Exécution du backtesting final
+
+Le backtesting final repose sur le même moteur de simulation et les mêmes règles de décision que ceux utilisés sur la validation.
+
+Pour chaque séance, les opérations suivantes sont réalisées dans l'ordre chronologique :
+
+1. Génération des prévisions de rendement et de volatilité après la clôture de la séance t.
+2. Détermination du signal de trading et de l'exposition cible.
+3. Exécution éventuelle de l'ordre à l'ouverture de la séance t+1.
+4. Déduction des frais de transaction et du glissement.
+5. Actualisation des liquidités et des quantités détenues.
+6. Valorisation du portefeuille à la clôture de la séance t+1.
+7. Enregistrement des décisions, des transactions et des performances.
+
+Les prix futurs ne participent pas à la génération des signaux de trading.
+
+Les trois stratégies RF + GARCH, Buy & Hold et Cash sont évaluées sur le même calendrier, avec le même capital initial et les mêmes conventions de coûts.
+
+**Fichiers générés :**
+
+- `journal_test.csv` : journal complet des 458 séances simulées.
+- `trades_test.csv` : journal des 68 transactions exécutées par RF + GARCH.
+
+## 12.6. Comparaison des performances financières sur Test
+
+### 12.6.1. Résultats globaux
+
+| Indicateur | RF + GARCH | Buy & Hold | Cash |
+|---|---:|---:|---:|
+| Nombre de séances | 458 | 458 | 458 |
+| Capital initial (USD) | 100 000,00 | 100 000,00 | 100 000,00 |
+| Capital final (USD) | 108 869,68 | 127 933,94 | 100 000,00 |
+| Gain net (USD) | 8 869,68 | 27 933,94 | 0,00 |
+| Rendement cumulé | 8,8697 % | 27,9339 % | 0 % |
+| Rendement annualisé | 4,7869 % | 14,5158 % | 0 % |
+| Volatilité annualisée | 5,5979 % | 20,7609 % | 0 % |
+| Ratio de Sharpe | 0,8631 | 0,7564 | N/D |
+| Drawdown maximal | -6,6845 % | -23,7509 % | 0 % |
+| Pire rendement journalier | -1,5637 % | -6,4196 % | 0 % |
+| Nombre de transactions | 68 | 1 | 0 |
+| Coûts totaux (USD) | 3 979,11 | 99,90 | 0,00 |
+| Turnover cumulé | 37,3754 | 0,9990 | 0 |
+| Turnover moyen journalier | 8,1606 % | 0,2181 % | 0 % |
+| Exposition moyenne | 8,3651 % | 99,9993 % | 0 % |
+
+La stratégie RF + GARCH réalise un rendement net cumulé de 8,8697 %, correspondant à un bénéfice de 8 869,68 USD sur la période de Test.
+
+La stratégie Buy & Hold conserve la meilleure rentabilité absolue avec un rendement cumulé de 27,9339 %.
+
+Cependant, la stratégie RF + GARCH présente une volatilité annualisée plus faible et un drawdown maximal moins important. Son ratio de Sharpe atteint 0,8631, contre 0,7564 pour Buy & Hold, ce qui traduit une meilleure performance ajustée au risque sur la période étudiée.
+
+Cette réduction du risque doit être interprétée en tenant compte de la faible exposition moyenne de la stratégie au marché, qui atteint seulement 8,3651 %.
+
+Le ratio de Sharpe de la stratégie Cash reste indéfini en raison de sa volatilité nulle.
+
+### 12.6.2. Analyse des pertes extrêmes
+
+| Indicateur | RF + GARCH | Buy & Hold | Cash |
+|---|---:|---:|---:|
+| VaR 95 % | 0,4187 % | 1,9580 % | 0 % |
+| ES 95 % | 0,8246 % | 2,7604 % | 0 % |
+| VaR 99 % | 0,9666 % | 2,9943 % | 0 % |
+| ES 99 % | 1,3710 % | 4,4469 % | 0 % |
+
+Les mesures historiques de Value at Risk et d'Expected Shortfall sont calculées sur les pertes journalières nettes des portefeuilles.
+
+Les résultats montrent que la stratégie RF + GARCH présente des pertes extrêmes inférieures à celles du Buy & Hold aux deux niveaux de confiance étudiés.
+
+À un niveau de confiance de 99 %, l'Expected Shortfall atteint 1,3710 % pour RF + GARCH, contre 4,4469 % pour Buy & Hold.
+
+**Fichier généré :** `performance_test.csv`.
+
+## 12.7. Analyse des régimes de volatilité sur Test
+
+### 12.7.1. Répartition des régimes
+
+Conformément à l'expérience distinctive du binôme B02, nous avons étudié les performances de la stratégie pendant les périodes de faible et de forte volatilité.
+
+La classification repose sur la volatilité historique d'IWM calculée sur 20 séances, avec un seuil fixé à partir de la médiane des données d'apprentissage.
+
+| Régime | Condition | Séances | Proportion |
+|---|---|---:|---:|
+| Low | Volatilité inférieure ou égale au seuil | 319 | 69,65 % |
+| High | Volatilité supérieure au seuil | 139 | 30,35 % |
+| Total | | 458 | 100 % |
+
+Le régime utilisé est celui connu à la date de décision. Le portefeuille reste continu lors des changements de régime afin de préserver la cohérence des positions et des transactions.
+
+### 12.7.2. Performances de RF + GARCH par régime
+
+| Indicateur | Low | High |
+|---|---:|---:|
+| Nombre de séances | 319 | 139 |
+| Rendement cumulé | 2,3828 % | 6,3359 % |
+| Volatilité annualisée | 4,1737 % | 7,9613 % |
+| Ratio de Sharpe | 0,4664 | 1,4386 |
+| Drawdown maximal | -3,0763 % | -4,7493 % |
+| Pire rendement journalier | -1,3994 % | -1,5637 % |
+| Gain net (USD) | 2 391,50 | 6 478,17 |
+| Nombre de transactions | 32 | 36 |
+| Coûts totaux (USD) | 2 277,80 | 1 701,31 |
+| Turnover cumulé | 21,2856 | 16,0898 |
+| Turnover moyen journalier | 6,6726 % | 11,5754 % |
+| Exposition moyenne | 5,3186 % | 15,3567 % |
+| VaR 95 % | 0,1676 % | 0,8366 % |
+| ES 95 % | 0,5879 % | 1,1309 % |
+| VaR 99 % | 0,8810 % | 1,4383 % |
+| ES 99 % | 1,0749 % | 1,5285 % |
+
+La stratégie réalise ses meilleures performances en période de forte volatilité, avec un rendement cumulé de 6,3359 % et un ratio de Sharpe de 1,4386.
+
+En période de faible volatilité, la stratégie reste rentable avec un rendement cumulé de 2,3828 %.
+
+Le régime High présente également une exposition moyenne et un turnover journalier plus élevés. Les performances observées doivent donc être interprétées en tenant compte du niveau d'investissement et de l'activité de trading.
+
+### 12.7.3. Comparaison avec Buy & Hold par régime
+
+| Indicateur | RF + GARCH Low | Buy & Hold Low | RF + GARCH High | Buy & Hold High |
+|---|---:|---:|---:|---:|
+| Rendement cumulé | 2,3828 % | 1,1464 % | 6,3359 % | 26,4839 % |
+| Ratio de Sharpe | 0,4664 | 0,1415 | 1,4386 | 1,8514 |
+| Drawdown maximal | -3,0763 % | -15,6338 % | -4,7493 % | -17,3443 % |
+
+En régime Low, RF + GARCH présente un rendement cumulé et un ratio de Sharpe supérieurs à ceux du Buy & Hold.
+
+En régime High, Buy & Hold réalise une rentabilité et un ratio de Sharpe supérieurs. La stratégie RF + GARCH limite toutefois davantage le drawdown maximal.
+
+Ces résultats mettent en évidence un compromis entre la participation aux hausses du marché et la maîtrise des pertes.
+
+**Fichier généré :** `regimes_test.csv`.
+
+## 12.8. Analyse de sensibilité aux coûts de transaction sur Test
+
+### 12.8.1. Scénarios étudiés
+
+Afin d'évaluer la robustesse de la stratégie face à une dégradation des conditions d'exécution, nous avons reproduit l'expérience de doublement des coûts sur les données de Test.
+
+| Paramètre | Coûts normaux | Coûts doublés |
+|---|---:|---:|
+| Frais de transaction | 0,05 % | 0,10 % |
+| Glissement | 0,05 % | 0,10 % |
+| Coût total par côté | 0,10 % | 0,20 % |
+| Coût estimé aller-retour | 0,20 % | 0,40 % |
+| Seuil d'achat | 0,20 % | 0,20 % |
+
+Les prévisions, les règles de décision et les paramètres de dimensionnement sont conservés afin de mesurer uniquement l'effet de la modification des coûts d'exécution.
+
+### 12.8.2. Résultats obtenus
+
+| Régime RF + GARCH | Coûts normaux | Coûts doublés |
+|---|---:|---:|
+| Low | 2,3828 % | 0,2241 % |
+| High | 6,3359 % | 4,6418 % |
+| Global | 8,8697 % | 4,8763 % |
+
+Le doublement des coûts entraîne une diminution du rendement cumulé global d'environ 3,9934 points de pourcentage.
+
+La stratégie conserve une rentabilité positive dans les deux régimes de volatilité.
+
+En régime High, le rendement cumulé reste relativement élevé avec 4,6418 %. En régime Low, il diminue fortement pour atteindre seulement 0,2241 %.
+
+Ces résultats confirment la sensibilité de la stratégie aux coûts de transaction, notamment en raison de son turnover élevé.
+
+**Fichiers générés :**
+
+- `performance_test.csv`
+- `regimes_test.csv`
+- `journaux_scenarios_test.csv`
+
+## 12.9. Décomposition des gains et des pertes sur Test
+
+Afin de mieux comprendre l'origine des performances, nous avons décomposé les gains nets entre les variations nocturnes, les variations intrajournalières et les coûts de transaction.
+
+| Composante (USD) | Global | Low | High |
+|---|---:|---:|---:|
+| Gains overnight | 3 559,59 | 1 575,95 | 1 983,64 |
+| Gains intraday | 9 289,20 | 3 093,36 | 6 195,84 |
+| Coûts déduits | -3 979,11 | -2 277,80 | -1 701,31 |
+| Gain net | 8 869,68 | 2 391,50 | 6 478,17 |
+
+Les montants sont arrondis après calcul.
+
+Sur la période de Test, les gains intrajournaliers constituent la principale source de gains bruts de la stratégie.
+
+En régime High, les gains intraday atteignent 6 195,84 USD, contre 1 983,64 USD pour les gains overnight.
+
+Cette répartition diffère de celle observée sur la validation, où les gains du régime High provenaient principalement des variations nocturnes.
+
+Cette évolution souligne la variabilité des sources de performance selon les périodes étudiées. La décomposition comptable ne suffit toutefois pas à démontrer l'existence d'un avantage prédictif intrajournalier du modèle Random Forest.
+
+## 12.10. Comparaison entre Validation et Test
+
+La comparaison entre les deux périodes permet d'étudier la stabilité et la capacité de généralisation de la stratégie retenue.
+
+| Indicateur RF + GARCH | Validation | Test |
+|---|---:|---:|
+| Nombre de séances | 501 | 458 |
+| Capital initial (USD) | 100 000,00 | 100 000,00 |
+| Capital final (USD) | 103 873,11 | 108 869,68 |
+| Gain net (USD) | 3 873,11 | 8 869,68 |
+| Rendement cumulé | 3,8731 % | 8,8697 % |
+| Rendement annualisé | 1,9298 % | 4,7869 % |
+| Volatilité annualisée | 3,1059 % | 5,5979 % |
+| Ratio de Sharpe | 0,6309 | 0,8631 |
+| Drawdown maximal | -5,0367 % | -6,6845 % |
+| Nombre de transactions | 49 | 68 |
+| Coûts totaux (USD) | 2 862,62 | 3 979,11 |
+| Turnover cumulé | 28,2373 | 37,3754 |
+| Turnover moyen journalier | 5,6362 % | 8,1606 % |
+| Exposition moyenne | 5,5856 % | 8,3651 % |
+| Rendement en régime Low | -0,2983 % | 2,3828 % |
+| Rendement en régime High | 4,1839 % | 6,3359 % |
+| Rendement à coûts doublés | 0,9778 % | 4,8763 % |
+
+Les résultats montrent une amélioration du rendement annualisé et du ratio de Sharpe sur la période de Test.
+
+La stratégie conserve également une rentabilité positive en période de forte volatilité et lorsque les coûts de transaction sont doublés.
+
+Cette amélioration s'accompagne toutefois d'une augmentation de la volatilité, du drawdown maximal, de l'exposition moyenne et du turnover.
+
+Les deux périodes ayant des durées et des conditions de marché différentes, les indicateurs annualisés complètent la comparaison des rendements cumulés.
+
+**Fichier généré :** `comparaison_validation_test.csv`.
+
+## 12.11. Implémentation et reproductibilité
+
+L'évaluation finale est réalisée à l'aide d'un script indépendant qui réutilise les modèles gelés et le moteur de backtesting existant.
+
+**Script principal :** `src/d06_test_final.py`.
+
+### Commandes d'exécution
+
+Depuis la racine du projet, dans l'environnement virtuel `.venv-d08`, les commandes suivantes ont été utilisées.
+
+**Vérification de la reproductibilité sur Validation**
+
+    python -m src.d06_test_final --check
+
+**Exécution du backtesting final sur Test**
+
+    python -m src.d06_test_final --test
+
+Le script protège les résultats existants contre tout écrasement. Une nouvelle exécution complète nécessite un répertoire de sortie disponible.
+
+### Organisation des résultats
+
+Les résultats de l'évaluation finale sont enregistrés dans le répertoire `reports/backtest_test/`, indépendamment des résultats de validation et du Paper Trading.
+
+| Fichier | Description |
+|---|---|
+| `backtest_test.csv` | Données préparées et prévisions synchronisées |
+| `journal_test.csv` | Journal complet des 458 séances |
+| `trades_test.csv` | Journal des 68 transactions exécutées |
+| `performance_test.csv` | Performances globales des stratégies selon les coûts |
+| `regimes_test.csv` | Performances selon les régimes de volatilité |
+| `annees_test.csv` | Performances annuelles |
+| `journaux_scenarios_test.csv` | Journaux des stratégies et des scénarios de coûts |
+| `comparaison_validation_test.csv` | Comparaison entre Validation et Test |
+| `protocole.json` | Métadonnées du protocole expérimental |
+| `resume_test.md` | Synthèse des résultats de l'évaluation finale |
+
+# 13. Conclusion générale du livrable D06
+
+Ce livrable a permis de transformer les prévisions de rendement et de volatilité issues des travaux précédents en une stratégie de trading dynamique combinant Random Forest et GARCH(1,1).
+
+Le moteur de backtesting développé intègre les contraintes d'exécution, les coûts de transaction, le glissement, la gestion des liquidités, le dimensionnement dynamique des positions et le respect de la chronologie des informations disponibles.
+
+Sur la période de validation, la stratégie réalise un rendement net cumulé de 3,8731 %, avec un ratio de Sharpe de 0,6309 et un drawdown maximal de -5,0367 %.
+
+L'évaluation finale sur les données de Test confirme une rentabilité positive hors échantillon, avec un rendement cumulé de 8,8697 %, un ratio de Sharpe de 0,8631 et un drawdown maximal de -6,6845 %.
+
+La stratégie Buy & Hold conserve une rentabilité absolue supérieure sur les deux périodes. RF + GARCH présente toutefois une volatilité et un drawdown maximal plus faibles, ainsi qu'un meilleur ratio de Sharpe sur Test.
+
+## 13.1. Réponse à la problématique B02
+
+**Une prévision de rendement exploitable survit-elle aux épisodes de turbulence des petites capitalisations américaines ?**
+
+Les résultats obtenus apportent une réponse favorable, mais nuancée, concernant la rentabilité de la stratégie étudiée.
+
+En période de forte volatilité, RF + GARCH réalise un rendement cumulé de 4,1839 % sur la validation et de 6,3359 % sur le Test.
+
+Même lorsque les coûts de transaction sont doublés, la stratégie conserve un rendement positif en régime High, avec 3,1794 % sur la validation et 4,6418 % sur le Test.
+
+Ces résultats montrent que la stratégie conserve une rentabilité positive pendant les épisodes de turbulence observés.
+
+Cependant, la contribution des variations nocturnes, les différences d'exposition au marché et la variation des sources de gains entre les deux périodes ne permettent pas d'attribuer l'ensemble des performances à la seule qualité prédictive de Random Forest.
+
+
+

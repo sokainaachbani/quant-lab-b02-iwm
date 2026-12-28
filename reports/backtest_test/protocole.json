@@ -1,0 +1,11 @@
+{
+  "date_utc": "2026-12-28T17:26:57.142408+00:00",
+  "gel": "2026-12-27T14:10:32+00:00",
+  "version": "B02-D08-v1",
+  "seuil_regime_train": 0.0135132756171551,
+  "premiere_decision": "2025-01-02",
+  "derniere_cloture": "2026-10-30",
+  "observations": 458,
+  "capital_initial": 100000.0,
+  "taux_sans_risque": 0
+}
