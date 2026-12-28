@@ -127,38 +127,81 @@ Les deux membres participent conjointement à :
 
 L'application Streamlit du livrable D07 intègre les six espaces fonctionnels obligatoires, le mode démonstration hors ligne ainsi que le suivi de paper trading.
 
-### Lancement de l'application (Windows)
+### Prérequis et installation sous Windows
 
-Utiliser Python 3.11 ou 3.12. Depuis la racine du dépôt, dans PowerShell, on peut créer un environnement dédié au D07. Si Python 3.11 est installé, remplacer `-3.12` par `-3.11`.
+L'environnement de référence validé repose sur **Python 3.11.9** (compatible Python 3.11+). Toutes les dépendances exactes sont épinglées dans `requirements.txt` (environnement complet) et `requirements-demo.txt` (démonstration hors ligne légère), incluant notamment `scikit-learn==1.9.1` conformément au manifeste `models/optimized/frozen_models_manifest.json`.
+
+Depuis la racine du dépôt dans PowerShell :
 
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-Si l'environnement est déjà activé, utiliser `python -m pip install -r requirements.txt`, puis `python -m streamlit run app.py --server.address 127.0.0.1`. Sous Windows, `Lancer.cmd` détecte aussi le dossier local `.venv`. L'application s'ouvre sur http://127.0.0.1:8501.
+Pour une installation légère dédiée uniquement à la démonstration hors ligne (sans réentraînement PyTorch/XGBoost, sans téléchargement Yahoo Finance ni suite `pytest`) :
 
-Pour la démonstration légère, installer uniquement `requirements-demo.txt`. Les six espaces, l'essai Random Forest et le rejeu fonctionnent hors ligne après installation. Le réentraînement PyTorch et XGBoost, les téléchargements Yahoo Finance et la suite pytest nécessitent l'environnement complet.
+```powershell
+python -m pip install -r requirements-demo.txt
+```
 
-### Références des calculs
+### Lancement de l'application Streamlit
 
-Le manifeste `models/optimized/frozen_models_manifest.json` indique scikit-learn 1.9.1. Les deux installations utilisent cette version pour relire les modèles D05 et leur normalisation. Les paramètres RF + GARCH de référence proviennent de `reports/risk_ml/parametres_train.csv`, comme dans les scripts de prévision et de calcul de la VaR et de l'ES. Le fichier historique `parametres_rf.csv` reste archivé. Le rejeu du D06 utilise les prévisions gelées. Les essais locaux ne modifient pas ces fichiers.
+Avec l'environnement virtuel activé, depuis la racine du dépôt :
 
-### Parcours des six espaces fonctionnels (mode démonstration hors ligne)
+```powershell
+python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Sous Windows, un double-clic sur `Lancer.cmd` détecte automatiquement un environnement `.venv` ou `venv` local. L'application s'ouvre sur `http://127.0.0.1:8501`.
+
+### Références des calculs, seeds et reproductibilité
+
+- **Graine aléatoire (`seed`)** : `42` (modèles D05 gelés dans `models/optimized/frozen_models_manifest.json`).
+- **Paramètres de risque** : `reports/risk_ml/parametres_train.csv` (GARCH(1,1) Student sur résidus Train de Random Forest).
+- **Contrôle d'intégrité D08** : `configs/paper_trading.json` verrouille les empreintes SHA-256 du modèle Random Forest et des scripts `src/strategy.py`, `src/backtest.py`, `src/forecast_volatility_ml.py` et `src/ml_common.py`.
+- **Séparation des données** : Train (`2018–2022`), Validation (`2023–2024`), Test (`2025–2026`, jamais utilisé pour optimiser ou sélectionner les modèles).
+
+### Guide de navigation des six espaces fonctionnels
 
 1. **Marché** (`01`) — Sélection IWM ou SPY, graphiques prix/volume/rendements, contrôles qualité et mise à jour Yahoo Finance facultative.
-2. **Modèles** (`02`) — Entraînement des modèles économétriques, ML et Deep Learning, benchmark sur 501 séances de validation, résidus, matrices de confusion et classement des 19 références.
-3. **Risque** (`03`) — Volatilité conditionnelle ARCH/GARCH, VaR et Expected Shortfall (95 % et 99 %), tests de couverture de Kupiec et contraintes d'exposition.
-4. **Stratégie** (`04`) — Règle décisionnelle explicite, signal daté après clôture, motif, quantité cible et simulateur interactif.
-5. **Backtest** (`05`) — Courbe de capital net, opérations, frais (0,10 % et scénario doublé 0,20 %), drawdown, régimes de volatilité B02 et comparaison Buy & Hold / Cash.
-6. **Paper trading** (`06`) — Rejeu hors ligne, portefeuille virtuel (base locale `reports/paper/portefeuille.sqlite`, non versionnée) et journal exportable.
+2. **Modèles** (`02`) — Entraînement en session (économétrie, linéaires, arbres, boosting, MLP/LSTM/GRU), benchmark sur 501 séances de validation, résidus, matrices de confusion et classement des 19 références.
+3. **Risque** (`03`) — Volatilité conditionnelle ARCH/GARCH, VaR et Expected Shortfall (95 % et 99 %), tests de couverture de Kupiec et comparaison des 11 modèles.
+4. **Stratégie** (`04`) — Règle décisionnelle explicite, signal daté après clôture, motif, quantité cible et simulateur interactif « Et si… ».
+5. **Backtest** (`05`) — Courbe de capital net, opérations, frais (`0,10 %` et scénario doublé `0,20 %`), drawdown, régimes de volatilité B02 (Forte / Faible) et comparaison Buy & Hold / Cash.
+6. **Paper trading** (`06`) — Quatre onglets :
+   - **Démo hors ligne** : rejeu pas à pas sur Validation (2023–2024) sans réseau.
+   - **Nouvelles séances** & **Journal enregistré** : simulateur local D07 (`reports/paper/portefeuille.sqlite`, non versionné).
+   - **Suivi officiel D08** : vue **strictement en lecture seule** des fichiers officiels D08 (`configs/paper_trading.json`, `reports/paper_trading/portfolio_state.json`, `reports/paper_trading/journal.csv`), affichant la version gelée, le compteur de séances (`0 / 5` à l'initialisation), le capital, les positions, le journal et son export CSV.
 
-### Contrôles et suite de tests
+### Distinction entre analyse historique, démonstration et suivi prospectif officiel
 
-Dans le terminal de l'environnement activé, la première commande vérifie le parcours hors ligne, de l'essai Random Forest au backtest et au rejeu. La seconde vérifie aussi les livrables antérieurs et signale comme erreur toute incompatibilité de version scikit-learn. Le rejeu et les tests n'ajoutent aucune séance au journal D08.
+- **Analyse historique (D02–D06)** : évaluation scientifique figée sur Train (`2018–2022`) et Validation (`2023–2024`).
+- **Démonstration hors ligne (D07)** : exploration interactive et rejeu des 501 séances de Validation dans Streamlit sans modifier aucun fichier officiel.
+- **Suivi prospectif officiel (D08)** : simulation sur de nouvelles séances réelles postérieures au gel `B02-D08-v1` (`27/12/2026 à 14:10:32 UTC`), enregistrée uniquement via les commandes CLI D08 :
 
 ```powershell
-python -m ui_b02.verifier
-python -m pytest -q tests -W error::sklearn.exceptions.InconsistentVersionWarning
+python -m src.paper_daily --check
+python -m src.paper_daily
 ```
+
+*(Exécution autorisée après chaque clôture NYSE : de `21:30` à `14:30` le lendemain ouvré, heure de Casablanca.)*
+
+### Reproduction des tests et contrôles
+
+Depuis la racine du dépôt, avec l'environnement virtuel complet activé :
+
+```powershell
+python -m pip check
+python -m pytest -q tests -W error::sklearn.exceptions.InconsistentVersionWarning
+python -m ui_b02.verifier
+python -m src.paper_daily --check
+```
+
+### Limites connues
+
+- Le mode en ligne (collecte Yahoo Finance dans *Marché* et `src/paper_daily.py`) dépend de la disponibilité réseau de `yfinance` ; le mode démonstration reste entièrement utilisable hors ligne.
+- Aucune connexion à un courtier réel : toutes les opérations sont simulées avec un capital fictif de `100 000 USD`.
+- `src/paper_daily.py` applique un contrôle strict du calendrier NYSE sans rattrapage : toute séance manquée après l'ouverture suivante bloque l'ajout automatique.
+- Le simulateur interactif D07 (`reports/paper/portefeuille.sqlite`) et le suivi officiel D08 (`data/paper_trading/portfolio.sqlite3`) sont volontairement séparés pour protéger l'intégrité du journal officiel.
