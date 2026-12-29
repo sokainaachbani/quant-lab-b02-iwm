@@ -170,14 +170,17 @@ Sous Windows, un double-clic sur `Lancer.cmd` détecte automatiquement un enviro
 3. **Risque** (`03`) — Volatilité conditionnelle ARCH/GARCH, VaR et Expected Shortfall (95 % et 99 %), tests de couverture de Kupiec et comparaison des 11 modèles.
 4. **Stratégie** (`04`) — Règle décisionnelle explicite, signal daté après clôture, motif, quantité cible et simulateur interactif « Et si… ».
 5. **Backtest** (`05`) — Courbe de capital net, opérations, frais (`0,10 %` et scénario doublé `0,20 %`), drawdown, régimes de volatilité B02 (Forte / Faible) et comparaison Buy & Hold / Cash.
-6. **Paper trading** (`06`) — Quatre onglets :
+   - **Test** charge les 458 décisions et les trois portefeuilles de `reports/backtest_test/`. Les essais de modèles restent réservés à la validation.
+   - **Régimes B02** compare les rendements composés par régime et la rotation moyenne par séance. Sur Test, consulter aussi les erreurs RF face à une prévision nulle. **Validation / Test** compare les durées et les performances annualisées à coûts identiques.
+6. **Paper trading** (`06`) comprend cinq onglets.
+   - **Prévision IWM** affiche la dernière prévision archivée. Avec les dépendances complètes, **Recalculer hors ligne** vérifie le résultat sur les cours archivés. **Actualiser depuis Yahoo Finance** utilise les séances NYSE clôturées depuis au moins 30 minutes. Le signal pédagogique part de 100 % de liquidités. Ces actions ne passent aucun ordre et ne créent aucune séance D08.
    - **Démo hors ligne** : rejeu pas à pas sur Validation (2023–2024) sans réseau.
    - **Nouvelles séances** & **Journal enregistré** : simulateur local D07 (`reports/paper/portefeuille.sqlite`, non versionné).
    - **Suivi officiel D08** : vue **strictement en lecture seule** des fichiers officiels D08 (`configs/paper_trading.json`, `reports/paper_trading/portfolio_state.json`, `reports/paper_trading/journal.csv`), affichant la version gelée, le compteur de séances (`0 / 5` à l'initialisation), le capital, les positions, le journal et son export CSV.
 
 ### Distinction entre analyse historique, démonstration et suivi prospectif officiel
 
-- **Analyse historique (D02–D06)** : évaluation scientifique figée sur Train (`2018–2022`) et Validation (`2023–2024`).
+- **Analyse historique (D02–D06)** : évaluation scientifique figée sur Train (`2018–2022`), Validation (`2023–2024`) et Test (`02/01/2025–30/10/2026`).
 - **Démonstration hors ligne (D07)** : exploration interactive et rejeu des 501 séances de Validation dans Streamlit sans modifier aucun fichier officiel.
 - **Suivi prospectif officiel (D08)** : simulation sur de nouvelles séances réelles postérieures au gel `B02-D08-v1` (`27/12/2026 à 14:10:32 UTC`), enregistrée uniquement via les commandes CLI D08 :
 
@@ -186,7 +189,14 @@ python -m src.paper_daily --check
 python -m src.paper_daily
 ```
 
-*(Exécution autorisée après chaque clôture NYSE : de `21:30` à `14:30` le lendemain ouvré, heure de Casablanca.)*
+Uniquement sur le poste responsable du suivi, exécuter le traitement 30 minutes au moins après la clôture et avant l’ouverture suivante selon le calendrier NYSE. Vérifier d’abord que la date, le nombre de séances et le capital SQLite correspondent aux exports dans **Suivi officiel D08**. En cas d’écart, suspendre le traitement et vérifier la base originale. Ne jamais réinitialiser, fusionner deux bases ou rejouer une séance déjà enregistrée.
+
+#### Démonstration reproductible hors ligne
+
+1. Dans **Modèles**, choisir **Arbres**, puis **Random Forest** et lancer un essai. Comparer ses scores dans **Benchmark**. Dans **Risque**, comparer les dépassements à 95 % et 99 %.
+2. Dans **Stratégie**, montrer la clôture du 05/01/2023 puis les 409 parts à l’ouverture du 06/01. Dans **Paper trading → Démo hors ligne**, sélectionner 3, 4 puis 6 séances pour voir achat, réduction et vente.
+3. Dans **Backtest → Test**, afficher le capital, les régimes et la rotation, puis doubler les coûts. Revenir à 0,10 % avant **Validation / Test**.
+4. Dans **Paper trading**, distinguer **Prévision IWM** et **Suivi officiel D08**. Seules les lignes prospectives du journal comptent pour les cinq séances.
 
 ### Reproduction des tests et contrôles
 

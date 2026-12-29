@@ -1,4 +1,4 @@
-"""Stratégie, portefeuille et comparaison sur le calendrier de validation."""
+"""Stratégie sur Validation et comparaison des backtests figés."""
 
 import numpy as np
 import pandas as pd
@@ -302,39 +302,55 @@ def resume(j):
 
 
 def backtest():
-    titre(
-        "05",
-        "Backtest",
-        "100 000 USD fictifs · Validation 2023–2024 · IWM en position longue ou en liquidités",
-    )
+    from . import evaluation_b02 as ev
+
+    titre("05", "Backtest", "IWM · Capital initial de 100 000 USD · Ordres simulés à l’ouverture suivante")
+    periode = st.segmented_control(
+        "Échantillon", ["Validation", "Test", "Validation / Test"],
+        key="bt_periode", default="Validation"
+    ) or "Validation"
+    test = periode == "Test"
+    if periode != "Validation":
+        ref = ev.scenarios()
+        p = ev.protocole()
+        st.caption(f"Test du {jour(pd.Timestamp(p['premiere_decision']))} au {jour(pd.Timestamp(p['derniere_cloture']))} · {p['observations']} décisions · {p['version']} · Paramètres gelés, sans réentraînement.")
+    else:
+        ref = lire(JOURNAL)
+        st.caption("Validation 2023–2024 · 501 décisions · Les essais locaux restent limités à cette période.")
     mult = st.radio(
         "Scénario de coûts",
         [1, 2],
         format_func=lambda x: "0,10 % par côté" if x == 1 else "0,20 % par côté",
         horizontal=True,
     )
-    vue = onglet(
-        ["Capital", "Performance", "Régimes B02", "Coûts", "Transactions", "Autre modèle"], "bt_nav"
-    )
-    j = simuler_validation(mult=mult)
+    if periode == "Validation / Test":
+        ev.comparer(ref, mult)
+        return
+    options = ["Capital", "Performance", "Régimes B02", "Coûts", "Transactions"]
+    if not test:
+        options.append("Autre modèle")
+    vue = onglet(options, "bt_test_nav" if test else "bt_nav")
+    g = ref[ref.Cost_x == mult]
     nom = "RF + GARCH"
+    j = g[g.Strategy == nom].reset_index(drop=True) if test else simuler_validation(mult=mult)
     if vue == "Autre modèle":
         j, nom = exploration(mult)
     resume(j)
-    ref = lire(JOURNAL)
-    g = ref[ref.Cost_x == mult]
     series = {
         nom: j,
         **{n: g[g.Strategy == n].sort_values("Target_Date") for n in ("Buy & Hold", "Cash")},
     }
     with st.container(border=True, key="graphique"):
         if vue == "Transactions":
-            journal(j, f"B02_transactions_x{mult}")
+            journal(j, f"B02_{periode}_transactions_x{mult}")
             return
         if vue == "Coûts":
             st.subheader("Impact du doublement des coûts")
-            q = lire(BT + "cost_sensitivity_validation.csv")
-            q = q[q.Regime == "Global"].copy()
+            if test:
+                q = ev.couts_test(ref)
+            else:
+                q = lire(BT + "cost_sensitivity_validation.csv")
+                q = q[q.Regime == "Global"].copy()
             st.caption(
                 "Les prévisions et les seuils de décision sont fixes. Les parts exécutées sont recalculées selon le coût."
             )
@@ -365,7 +381,7 @@ def backtest():
             st.info(
                 f"Le scénario sélectionné inclut {usd(j.Fees.sum())} de frais et {usd(j.Slippage.sum())} de glissement pour RF + GARCH."
             )
-            exporter(q, "B02_sensibilite.csv")
+            exporter(q, f"B02_{periode}_sensibilite.csv")
             return
         if vue in ("Capital", "Autre modèle"):
             mode = st.selectbox(
@@ -390,7 +406,7 @@ def backtest():
             tracer(fig, 315)
             if vue == "Capital":
                 st.caption(
-                    "Courbes nettes sur les 501 séances. Le filtre ci-dessous porte sur la comparaison des régimes."
+                    f"Courbes nettes sur les {len(j)} séances. Le filtre ci-dessous porte sur la comparaison des régimes."
                 )
                 regime = st.radio(
                     "Comparaison par régime", ["Global", "High", "Low"], horizontal=True
@@ -400,12 +416,14 @@ def backtest():
         elif vue == "Régimes B02":
             st.subheader("Turbulence et rotation du portefeuille")
             st.caption(
-                "Les régimes reposent sur la volatilité à 20 séances à la décision et la médiane de Train. Chaque sous-période compose uniquement ses propres rendements nets."
+                "Les régimes reposent sur la volatilité à 20 séances à la décision et la médiane de Train. Les rendements de chaque régime sont composés séparément. Les deux pourcentages ne s’additionnent pas."
             )
+            if test:
+                st.caption(f"Seuil de forte volatilité · écart-type sur 20 séances supérieur à {fr(100*p['seuil_regime_train'],4)} % à la clôture, seuil fixé sur Train.")
             regime = "Tous"
         else:
             st.subheader("Indicateurs nets et stabilité par année")
-            an = st.radio("Année cible", ["Toutes", 2023, 2024], horizontal=True)
+            an = st.radio("Année cible", ["Toutes", *sorted(j.Target_Date.dt.year.unique().tolist())], horizontal=True)
             if an != "Toutes":
                 series = {n: k[k.Target_Date.dt.year == an] for n, k in series.items()}
             regime = "Global"
@@ -421,10 +439,19 @@ def backtest():
                 )
         tab = pd.DataFrame(rows)
         if vue == "Régimes B02":
+            forte, faible = [stats(j, r) for r in ("High", "Low")]
+            st.markdown(
+                f"**Rotation moyenne par séance** · Forte volatilité **{fr(forte['Avg_Daily_Turnover_Pct'])} %** "
+                f"contre **{fr(faible['Avg_Daily_Turnover_Pct'])} %** en faible volatilité. "
+                "C’est le montant échangé rapporté au capital avant transaction, y compris les jours sans ordre."
+            )
             fig = go.Figure()
             for n, c in zip(series, [VERT, BLEU, "#8599AC"]):
                 s = tab[tab["Stratégie"] == n]
-                fig.add_bar(name=n, x=s["Régime"], y=s.Cumulative_Return_Pct, marker_color=c)
+                fig.add_bar(name=n, x=s["Régime"], y=s.Cumulative_Return_Pct, marker_color=c,
+                            text=[fr(v)+" %" for v in s.Cumulative_Return_Pct],
+                            textposition="outside",cliponaxis=False)
+            fig.update_yaxes(title="Rendement net cumulé")
             fig.update_layout(
                 height=255,
                 margin=dict(l=10, r=10, t=20, b=15),
@@ -473,7 +500,7 @@ def backtest():
                         "Net %",
                         "Sharpe",
                         "Drawdown %",
-                        "Turnover",
+                        "Rotation moyenne par séance (%)",
                         "Coûts $",
                         "Ordres",
                     ]
@@ -484,9 +511,11 @@ def backtest():
                 width="stretch",
             )
         st.caption(
-            "Sharpe et volatilité annualisés sur 252 séances · Taux sans risque nul · Turnover en multiples du capital. Le Sharpe est indéfini si la volatilité est nulle. Les cartes couvrent toute la validation."
+            "Sharpe et volatilité annualisés sur 252 séances · Taux sans risque nul · Rotation en pourcentage du capital par séance. Le Sharpe est indéfini si la volatilité est nulle. Les cartes couvrent toute la période sélectionnée."
         )
         if vue in ("Capital", "Autre modèle"):
-            exporter(j.assign(Strategie=nom, Multiplicateur=mult), f"B02_portefeuille_x{mult}.csv")
+            exporter(j.assign(Strategie=nom, Multiplicateur=mult), f"B02_{periode}_portefeuille_x{mult}.csv")
         else:
-            exporter(tab, f"B02_bilan_x{mult}.csv")
+            exporter(tab, f"B02_{periode}_bilan_x{mult}.csv")
+        if test and vue == "Régimes B02":
+            ev.diagnostic()

@@ -174,8 +174,19 @@ def test_suivi_officiel_d08_lecture_seule():
     assert not app.exception
     textes = [el.value for el in (*app.info, *app.caption, *app.markdown)]
     assert any("Suivi prospectif officiel D08" in t for t in textes)
-    assert any("B02-D08-v1" in t and "0 / 5" in t for t in textes)
-    assert any("Aucune séance clôturée" in t for t in textes)
+    from ui_b02.vue_paper import D08_JOURNAL, D08_STATE, D08_CFG
+    import json
+    journal = pd.read_csv(D08_JOURNAL)
+    state = json.loads(D08_STATE.read_text(encoding="utf-8-sig"))
+    cfg = json.loads(D08_CFG.read_text(encoding="utf-8-sig"))["config"]
+    assert state["Sessions"] == len(journal)
+    compteur = f"{len(journal)} / {cfg['minimum_sessions']}"
+    assert any(cfg["version"] in t and compteur in t for t in textes)
+    if journal.empty:
+        assert any("Aucune séance clôturée" in t for t in textes)
+    else:
+        assert journal.Date.iloc[-1] == state["Date"]
+        assert any(state["Date"] in t and journal.Signal.iloc[-1] in t for t in textes)
 
 
 def test_suivi_officiel_d08_avec_seance(tmp_path):

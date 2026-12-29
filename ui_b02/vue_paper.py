@@ -18,6 +18,7 @@ DB = RACINE / "reports" / "paper" / "portefeuille.sqlite"
 DEMO = "Démo hors ligne"
 SUIVI = "Nouvelles séances"
 DOSSIER = "Journal enregistré"
+PREVISION = "Prévision IWM"
 D08_OFFICIEL = "Suivi officiel D08"
 D08_CFG = RACINE / "configs" / "paper_trading.json"
 D08_STATE = RACINE / "reports" / "paper_trading" / "portfolio_state.json"
@@ -321,6 +322,13 @@ def suivi_officiel_d08(cfg_path=D08_CFG, state_path=D08_STATE, journal_path=D08_
     sessions = int(state.get("Sessions", len(journal)))
     perf_pct = (equity / cap_init - 1.0) * 100.0 if cap_init > 0 else 0.0
 
+    if sessions != len(journal) or (sessions and (
+        journal.Date.iloc[-1] != state["Date"] or not journal.Date.is_unique
+        or not journal.Date.is_monotonic_increasing or abs(float(journal.Equity.iloc[-1])-equity)>0.01
+        or int(journal.Shares.iloc[-1])!=shares or abs(float(journal.Cash.iloc[-1])-cash)>0.01
+    )):
+        st.error("Le journal et l’état D08 divergent. Vérifie les exports du poste de suivi.")
+        return
     st.caption(
         f"Stratégie {version} · Gelée le {gel_utc} · Séances enregistrées : {sessions} / {min_seances}"
     )
@@ -344,17 +352,22 @@ def suivi_officiel_d08(cfg_path=D08_CFG, state_path=D08_STATE, journal_path=D08_
     else:
         derniere = journal.iloc[-1]
         st.markdown(
-            f"**Dernière séance : {derniere.get('Date', '—')}** · "
-            f"Signal : `{derniere.get('Signal', '—')}` · "
-            f"Ordre : `{derniere.get('Trade', '—')}` ({derniere.get('Quantity', 0):+.0f} parts) · "
-            f"Résultat net : {usd(float(derniere.get('Net_PnL', 0.0)))}"
+            f"**Séance du {derniere.Date}** · À l’ouverture, opération `{derniere.Trade}` "
+            f"({derniere.Quantity:+.0f} parts) · Résultat net {usd(float(derniere.Net_PnL))}"
         )
+        if {"Target_Date", "Prevision_simple", "Sigma", "Target_Weight"} <= set(journal):
+            from .prevision_iwm import chiffres
+            st.markdown(f"**Signal du {derniere.Date} après clôture · {derniere.Signal}** pour l’ouverture du **{derniere.Target_Date}**")
+            chiffres(derniere.Prevision_simple, derniere.Sigma, derniere.Signal, derniere.Target_Weight)
+            st.caption(f"{derniere.Reason} · Seuil d’entrée strict de {pourcent(c_info['rules']['entry_threshold'])}. "
+                       "L’opération à l’ouverture dépend du signal de la veille.")
         cols = [
             c
             for c in [
                 "Date",
-                "Signal",
                 "Trade",
+                "Signal",
+                "Target_Date",
                 "Quantity",
                 "Shares",
                 "Open",
@@ -367,8 +380,26 @@ def suivi_officiel_d08(cfg_path=D08_CFG, state_path=D08_STATE, journal_path=D08_
             ]
             if c in journal.columns
         ]
-        st.dataframe(journal[cols].iloc[::-1], hide_index=True, width="stretch")
+        table = journal[cols].iloc[::-1].rename(columns={
+            "Date":"Séance", "Trade":"Ordre à l’ouverture", "Signal":"Signal à la clôture",
+            "Target_Date":"Séance visée", "Quantity":"Variation", "Shares":"Parts", "Open":"Ouverture $",
+            "Close":"Clôture $", "Total_Cost":"Coûts $","Cash":"Liquidités $","Net_PnL":"Résultat $",
+            "Equity":"Capital $","Reason":"Motif"
+        })
+        st.dataframe(table, hide_index=True, width="stretch")
 
+    if state_path == D08_STATE:
+        with st.expander("Contrôler la base SQLite de ce poste"):
+            from src import paper_state
+            try:
+                local = paper_state.load_state()
+                if local != state:
+                    st.warning(f"Base locale · {local['Sessions']} séance(s). Exports D08 · {sessions}. "
+                               "Ne lance pas le traitement quotidien sur cette copie. Vérifie la base du poste qui a enregistré la dernière séance.")
+                else:
+                    st.success("L’état SQLite local correspond au fichier d’état officiel.")
+            except (ValueError, OSError, sqlite3.Error, KeyError) as exc:
+                st.warning(f"Base locale non vérifiée · {exc}")
     st.download_button(
         "Exporter le journal officiel D08 (CSV)",
         journal.to_csv(index=False).encode("utf-8-sig"),
@@ -389,7 +420,7 @@ def afficher():
         mode = (
             st.segmented_control(
                 "Mode",
-                [DEMO, SUIVI, DOSSIER, D08_OFFICIEL],
+                [DEMO, SUIVI, DOSSIER, D08_OFFICIEL, PREVISION],
                 default=DEMO,
                 key="mode_paper",
                 label_visibility="collapsed",
@@ -398,6 +429,9 @@ def afficher():
         )
         if mode == DEMO:
             demo()
+        elif mode == PREVISION:
+            from .prevision_iwm import afficher as apercu
+            apercu()
         elif mode == D08_OFFICIEL:
             suivi_officiel_d08()
         else:

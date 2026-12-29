@@ -164,11 +164,14 @@ les modifications des archives et les décisions antidatées.
 
 ## 8. Journal des cinq séances de Paper Trading
 
-Les séances suivantes sont prévues après le gel de la stratégie.
+Le [journal exporté](../reports/paper_trading/journal.csv) documente la séance du 28 décembre.
+À la clôture, le RF prévoit +0,0253 % pour le 29 décembre et GARCH estime une volatilité
+journalière de 1,1921 %. Le seuil de 0,20 % n’est pas franchi. Le portefeuille reste en liquidités.
+Le signal vise l’ouverture suivante. Aucune décision antérieure n’était à exécuter le 28.
 
 | Séance | Date prévue | Signal | Transaction | Capital (USD) | Statut |
 |---|---|---|---|---:|---|
-| 1 | 28/12/2026 | — | — | — | En attente |
+| 1 | 28/12/2026 | CASH | Aucune | 100 000,00 | Documentée |
 | 2 | 29/12/2026 | — | — | — | En attente |
 | 3 | 30/12/2026 | — | — | — | En attente |
 | 4 | 31/12/2026 | — | — | — | En attente |

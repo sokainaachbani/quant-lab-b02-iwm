@@ -1,0 +1,4 @@
+# Conserver les octets Windows des archives D08 déjà signées lors d'un nouveau clone.
+configs/paper_trading.json text eol=crlf
+data/paper_trading/snapshots/20261229T003841057070Z/*.csv text eol=crlf
+reports/paper_trading/forecasts/2026-12-28.json text eol=crlf

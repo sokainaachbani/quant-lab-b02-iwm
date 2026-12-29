@@ -42,7 +42,9 @@ with st.sidebar:
     if st.session_state.page == "Marché":
         marche.choisir_periode()
     elif st.session_state.page == "Paper trading":
-        st.markdown("**Portefeuille fictif**  \nDémo et suivi local")
+        st.markdown("**Portefeuille fictif**  \nDémo · D08 · Prévision")
+    elif st.session_state.page == "Backtest":
+        st.markdown("**Validation et Test**  \nCSV locaux · Hors ligne")
     elif (
         st.session_state.page == "Risque"
         and st.session_state.get("risque_vue") == "Diagnostic de volatilité"
@@ -53,7 +55,7 @@ with st.sidebar:
         st.markdown("**Validation 2023–2024**  \nCSV locaux · Hors ligne")
     if st.button("Relire les CSV", icon=":material/refresh:", width="stretch"):
         lire.clear()
-        for cle in ("refit_garch", "paper_rf", "paper_cours"):
+        for cle in ("refit_garch", "paper_rf", "paper_cours", "apercu_yahoo_b02"):
             st.session_state.pop(cle, None)
         st.session_state.pop("nouveaux_cours", None)
         st.toast("Cache vidé. Lecture des fichiers locaux.")
