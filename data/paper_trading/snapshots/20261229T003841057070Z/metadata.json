@@ -1,0 +1,18 @@
+{
+    "source": "Yahoo Finance",
+    "interval": "1d",
+    "auto_adjust": true,
+    "yfinance": "1.8.0",
+    "calendar": "NYSE",
+    "acquired_utc": "2026-12-29T00:38:41.057070+00:00",
+    "frozen_at_utc": "2026-12-27T14:10:32+00:00",
+    "first_date": "2018-01-02",
+    "last_date": "2026-12-28",
+    "rows": 2259,
+    "sessions_opened_after_freeze": 1,
+    "snapshot": "snapshots/20261229T003841057070Z",
+    "sha256": {
+        "IWM": "a4fba0374e41ff7bc81d902cc7a2ccfd033beb3670b3858da888fbc7be2f2848",
+        "SPY": "21e7f571f07cebed6fd7ca7f7a069f3b037ae0a71610a28615060bdeeab67084"
+    }
+}

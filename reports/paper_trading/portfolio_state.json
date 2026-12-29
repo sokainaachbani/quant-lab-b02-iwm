@@ -1,11 +1,21 @@
 {
   "Cash": 100000.0,
-  "Close": null,
-  "Date": null,
-  "Decision": null,
+  "Close": 267.2099914550781,
+  "Date": "2026-12-28",
+  "Decision": {
+    "Date": "2026-12-28",
+    "Prevision_simple": 0.00025263392779869745,
+    "Reason": "Prevision insuffisante pour acheter",
+    "Risk_Weight": 0.792644777199576,
+    "Sigma": 0.011920991719158877,
+    "Signal": "CASH",
+    "Target_Date": "2026-12-29",
+    "Target_Weight": 0.0,
+    "decision_utc": "2026-12-29T00:38:42.998120+00:00"
+  },
   "Equity": 100000.0,
   "Peak": 100000.0,
-  "Sessions": 0,
+  "Sessions": 1,
   "Shares": 0,
   "config_sha256": "3fbc9252e9b686792e577fb2832ea0c1130e2504412101a3ef5918da69d50319",
   "mode": "paper_only"
